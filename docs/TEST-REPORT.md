@@ -47,7 +47,8 @@ Both runs used a key-free environment (`env -i` with only `HOME`, `PATH`, `LANG`
 
 ## gitleaks
 
-- After Mission 004 is committed, scan `359ce6f..atlas-mvp` and the `runner/` directory. Expected: no leaks in the new commits (same as the earlier M1–M5-prep scan).
+- `gitleaks git --log-opts='359ce6f..atlas-mvp'` on commit `8a7e856`: **no leaks found** (6 commits).
+- `gitleaks dir runner docs`: **no leaks found**.
 - Full-history scan of `main` still reports a known false positive in commit `827bb0a` on the phrase “credentials requested” in `docs/thataibloke/digital-employees/launch/api-setup-option-2026-11-08.md`. That wording was later changed in `1e86895`. No secret is involved.
 
 ## Feed tests (Mission 004)
