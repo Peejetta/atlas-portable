@@ -93,19 +93,22 @@ class BudgetGuard:
             maximum is None or (maximum in tiers and tiers.index(tier) <= tiers.index(maximum))
         )
 
-    def total_run(self, run_id: str) -> int:
-        return self.conn.execute(_TOTAL + " WHERE c.run_id = ?", (run_id,)).fetchone()[0]
+    def total_run(self, run_id: str, *, uncertain_only: bool = False) -> int:
+        return self._total("c.run_id = ?", (run_id,), uncertain_only)
 
-    def total_day(self, now: datetime | None = None) -> int:
-        return self._total_period(now if now is not None else self.clock.now(), month=False)
+    def total_day(self, now: datetime | None = None, *, uncertain_only: bool = False) -> int:
+        bounds = _period(now if now is not None else self.clock.now(), month=False)
+        return self._total("c.ts >= ? AND c.ts < ?", bounds, uncertain_only)
 
-    def total_month(self, now: datetime | None = None) -> int:
-        return self._total_period(now if now is not None else self.clock.now(), month=True)
+    def total_month(self, now: datetime | None = None, *, uncertain_only: bool = False) -> int:
+        bounds = _period(now if now is not None else self.clock.now(), month=True)
+        return self._total("c.ts >= ? AND c.ts < ?", bounds, uncertain_only)
 
-    def _total_period(self, now: datetime, month: bool) -> int:
-        return self.conn.execute(
-            _TOTAL + " WHERE c.ts >= ? AND c.ts < ?", _period(now, month)
-        ).fetchone()[0]
+    def _total(self, condition: str, values: tuple[str, ...], uncertain_only: bool) -> int:
+        query = _TOTAL + " WHERE " + condition
+        if uncertain_only:
+            query += " AND c.status = 'uncertain'"
+        return self.conn.execute(query, values).fetchone()[0]
 
     def reserve(
         self, run_id: str, step_id: str, tier: str, model: str,

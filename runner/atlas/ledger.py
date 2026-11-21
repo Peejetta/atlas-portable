@@ -7,9 +7,28 @@ WAL permits concurrent readers, while BEGIN IMMEDIATE serializes writers.
 import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
+from datetime import UTC, datetime, timedelta
+from hashlib import sha256
 from pathlib import Path
 
-_SCHEMA = """
+_APPROVALS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS approvals (
+    id TEXT PRIMARY KEY NOT NULL,
+    run_id TEXT NOT NULL REFERENCES runs(id),
+    kind TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('pending','approved','denied','expired')),
+    decided_at TEXT,
+    decided_by TEXT,
+    reason TEXT,
+    payload_sha256 TEXT NOT NULL,
+    consumed INTEGER NOT NULL DEFAULT 0 CHECK (consumed IN (0,1))
+)"""
+
+_SCHEMA = f"""
 BEGIN IMMEDIATE;
 CREATE TABLE IF NOT EXISTS runs (
     id TEXT PRIMARY KEY NOT NULL,
@@ -60,15 +79,7 @@ CREATE TABLE IF NOT EXISTS tool_hops (
     target TEXT NOT NULL,
     PRIMARY KEY (tool_call_id, hop)
 );
-CREATE TABLE IF NOT EXISTS approvals (
-    id INTEGER PRIMARY KEY,
-    run_id TEXT NOT NULL REFERENCES runs(id),
-    kind TEXT NOT NULL,
-    payload_json TEXT NOT NULL,
-    status TEXT NOT NULL CHECK (status IN ('pending','approved','denied','expired')),
-    created_at TEXT NOT NULL,
-    decided_at TEXT
-);
+{_APPROVALS_SCHEMA};
 CREATE TABLE IF NOT EXISTS flags (
     key TEXT PRIMARY KEY NOT NULL,
     value TEXT NOT NULL
@@ -92,6 +103,7 @@ def connect(path: str | Path) -> sqlite3.Connection:
                 columns = {row["name"] for row in conn.execute("PRAGMA table_info(tool_calls)")}
                 if "blocked_reason" not in columns:
                     conn.execute("ALTER TABLE tool_calls ADD COLUMN blocked_reason TEXT")
+        _migrate_approvals(conn)
     except BaseException:
         conn.close()
         raise
@@ -107,3 +119,39 @@ def immediate(conn: sqlite3.Connection) -> Iterator[None]:
     except BaseException:
         conn.rollback()
         raise
+
+
+def _migrate_approvals(conn: sqlite3.Connection) -> None:
+    def columns() -> set[str]:
+        return {row["name"] for row in conn.execute("PRAGMA table_info(approvals)")}
+
+    if "consumed" in columns():
+        return
+    with immediate(conn):
+        existing = columns()
+        if "consumed" in existing:
+            return
+        if "expires_at" in existing:
+            conn.execute(
+                "ALTER TABLE approvals ADD COLUMN consumed INTEGER NOT NULL "
+                "DEFAULT 0 CHECK (consumed IN (0,1))"
+            )
+            return
+        conn.execute("ALTER TABLE approvals RENAME TO old_approvals")
+        conn.execute(_APPROVALS_SCHEMA)
+        for row in conn.execute("SELECT * FROM old_approvals"):
+            created = datetime.fromisoformat(row["created_at"])
+            if created.utcoffset() is None:
+                created = created.replace(tzinfo=UTC)
+            expires = created.astimezone(UTC) + timedelta(hours=48)
+            payload = row["payload_json"]
+            conn.execute(
+                """INSERT INTO approvals
+                   (id, run_id, kind, summary, payload_json, status, created_at,
+                    expires_at, decided_at, payload_sha256)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (str(row["id"]), row["run_id"], row["kind"], row["kind"], payload,
+                 row["status"], row["created_at"], expires.isoformat(timespec="microseconds"),
+                 row["decided_at"], sha256(payload.encode("utf-8")).hexdigest()),
+            )
+        conn.execute("DROP TABLE old_approvals")

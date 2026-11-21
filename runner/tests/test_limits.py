@@ -52,7 +52,10 @@ def test_ledger_schema_and_rollback(guard):
         "reservations": "id run_id call_id usd_micro state created_at settled_at",
         "tool_calls": "id run_id tool target bytes ok ts blocked_reason",
         "tool_hops": "tool_call_id hop target",
-        "approvals": "id run_id kind payload_json status created_at decided_at",
+        "approvals": (
+            "id run_id kind summary payload_json created_at expires_at status decided_at "
+            "decided_by reason payload_sha256 consumed"
+        ),
         "flags": "key value",
     }
     for table, columns in expected.items():
