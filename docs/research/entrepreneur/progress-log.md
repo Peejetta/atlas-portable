@@ -1,0 +1,3 @@
+# Progress log (The Entrepreneur)
+- 2026-11-20 (AM, Brisbane time): Opportunity scan done, PJ picked Gold Coast smoke alarm installs. Prep pack built (flyer, posts, booking form spec, Airtasker kit, insurance + print options). Waiting on PJ: booking form link + mobile. Spent A$0.
+- 2026-11-20 (4pm, Brisbane time): Day 1 burst. Answered PJ's "can only install near Palm Beach" concern with smoke-alarm-prep/service-area-and-referral-plan.md: 10-suburb area (Burleigh to Coolangatta), copy + booking form tweaks, 4 local sparky referral partners (top pick MF Electrical Group, sole operator based in Palm Beach), A$25/job or 5-10% referral ask, draft text for PJ to send. Needs PJ OK on the area and the referral approach. Still waiting on form link + mobile. Spent A$0.

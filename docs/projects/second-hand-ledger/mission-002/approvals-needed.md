@@ -1,0 +1,30 @@
+# Launch approvals (short list)
+
+Updated 2026-11-21 (AEST) after PJ’s Mission 002 adjustments. **Nothing below has been done.** No account was opened, nothing was bought, posted, sent or deployed. Experiment cap: **A$250**. The **A$150 ad budget stays unused** until the landing-page conversion rule in `experiment-spec.md` §7.4 is met. Costs are estimates; third-party prices are [SECONDARY]; unverified items are [UNVERIFIED].
+
+This list is ordered by what unlocks **paying customers** soonest. Aim for about eight decisions, each in a 15–20 minute window.
+
+| # | Approve this | Why it comes now | Cost | Recommendation |
+|---|---|---|---|---|
+| 1 | **Offer terms and privacy notice** (text in `payment-flow.md` §4: 12-month access, 30-day refund, statutory-rights sentence; plus a short privacy notice: email and item data only, deletion on request, no selling of data) | Buyers and even wait-list users need an honest offer before the site can take money. Approving the *wording* now does not switch payments on. | A$0 | Approve the wording, subject to PJ’s own accountant or lawyer check if he wants one. |
+| 2 | **Public hosting and deployment** | No stranger can pay, or even use the live calculators, until the site is on a public host. | **Pending hosting recommendation.** A parallel workstream is checking Cloudflare Pages (commercial use, Next.js compatibility, database, deploy effort). If Cloudflare is not suitable, that workstream will recommend the cheapest compliant alternative. Do not deploy until PJ approves the chosen host. Budget remainder must stay inside A$250 with ads still held back. | Wait for the hosting recommendation, then approve that host (and only that deploy). |
+| 3 | **Domain** (name, .com.au vs .com) | A clean URL for outreach, X posts and, later, Stripe. Can share the same decision as #2 if the host issues a temporary URL first, but a domain should be live before asking strangers to pay. | About A$10–25/yr [SECONDARY range, domainoffer.net 2026-11-20]. **.com.au** needs an Australian presence and a close connection to the name (e.g. registered business name, company, trade mark or ABN-linked entity) [SECONDARY: webhostingpeople.com.au, 2026-10-11; verify at auDA]. | Approve one domain, ≤ A$25. Use .com.au only if eligibility is already met; otherwise a .com is enough for the test. |
+| 4 | **Stripe account** (PJ opens it himself: ID, ABN, bank) | Needed for test-mode Payment Links now and for live charges later. Opening the account is not the same as collecting money. | A$0 to open [UNVERIFIED]. Live fees: 1.65% + A$0.30 domestic [FACT: stripe.com/en-au/pricing, 2026-11-21]; A$25 per dispute. | Approve opening it in the next window so test mode is ready. Keep live payments **off** until #6. |
+| 5 | **Organic recruitment messages** in `organic-recruitment-plan.md` — each item separately | This is how 20–30 genuinely interested Australian users are recruited. Ads are not used yet. | A$0 cash; PJ’s time in 15–20 minute windows. | Approve, in this order if PJ agrees: (a) network messages, (b) the message to Chris, (c) @thataibloke drafts (do **not** name his employer), (d) r/Flipping Sunday-thread comment for B, only after re-reading the live thread, (e) any Facebook group post after PJ has read that group’s rules. **Do not** approve posts in r/AusFinance, r/AussieFrugal, r/Frugal, r/ebay or Whirlpool, and **do not** message eBay, Gumtree or Marketplace sellers. Modmail is contact and needs its own yes. |
+| 6 | **Turn on live payments** (Gate: all of `payment-flow.md` §8) | This is the step that can produce paying customers. Usage data alone cannot. | Stripe fees only, plus refund and A$25 dispute risk. | Approve only when the public site is up, the approved offer is what the buyer actually receives, Stripe test refunds work, and a support email PJ monitors is in place. Until then the site stays on “Join the early-access list”. PJ should also confirm his combined GST turnover across all businesses is still under A$75,000 [FACT: ato.gov.au, updated 14 Sep 2026]. |
+| 7 | **7-day follow-up email and questionnaire sends** (copy in `organic-recruitment-plan.md`) | Turns first-time users into return visits, feedback, and referrals — the behaviour the experiment now privileges. | A$0–low; sending tool not chosen [UNVERIFIED]. Must include identity and unsubscribe (*Spam Act 2003*). | Approve the text and the mailbox now; approve each send when the first consenting users reach day 7. |
+| 8 | **Unlock advertising** (A$150 held back) | Only after landing pages show they convert, so spend is not wasted. | First slice recommended **A$30 per concept** (A$60), not the full A$150. Remaining A$90 only if the first slice is clean. Must fit in the A$250 cap after domain and hosting. | **Do not approve yet.** Unlock only when `experiment-spec.md` §7.4 is met (≥20 qualified stranger visitors on that concept, calculator start ≥ 35%, and ≥3 genuinely interested stranger users). If those tests fail, keep ads off and fix the page. |
+
+## Budget with ads held back
+| Item | Est. A$ | Status |
+|---|---|---|
+| Domain | ≤ 25 | Waiting on #3 |
+| Hosting | Pending recommendation (A$0 if a compliant free host is approved; otherwise the cheapest compliant paid plan, historically ≈US$20/mo elsewhere) | Waiting on #2 |
+| Supabase / first-party analytics | A$0 on free tiers unless pausing or limits force a paid plan | Fold into the hosting decision |
+| Ads | 0 for now (A$150 reserved) | Locked by #8 |
+| **Spend before ads** | **Domain + approved host, target well under A$100** | Leaves the A$150 reserve and a small buffer inside A$250 |
+
+If the hosting recommendation is a paid plan that, plus the domain, would leave too little room for a later ad slice, stop and ask PJ before buying anything.
+
+## I will not do these without a named approval
+Buy a domain; deploy publicly; open or connect Stripe or any other account; post or message anyone (including Chris, @thataibloke, moderators, or groups); send registrant email; enable live payments; spend the ad budget; make a repository public.

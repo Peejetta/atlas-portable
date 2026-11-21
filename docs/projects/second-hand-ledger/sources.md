@@ -1,0 +1,23 @@
+# Sources (URL | date | reliability H/M/L)
+- https://static.ebayinc.com/static/assets/Uploads/PressRoom/Local/eBay-State-of-Australian-Resale-Report-2026.pdf | Nov 2026 | M (eBay-commissioned, Deloitte; survey n~1,900; extrapolated) - local copy ebay-au-resale-2026.pdf/.txt
+- https://www.ebayinc.com/stories/press-room/au/ebays-state-of-australian-resale-report-... | Nov 2026 | M
+- https://au.lifestyle.yahoo.com/aussies-make-30-billion-in-growing-cost-of-living-side-hustle-takes-of-like-never-before-070000092.html | 9 Nov 2026 | M-L (news; includes Vinted-commissioned stats 67%/88%/13%)
+- https://www.listcorp.com/asx/gum/gumtree-australia-markets-limited/news/appendix-4e-3235230.html | 29 Aug 2025 | H (ASX filing)
+- https://moneysmart.gov.au/home-insurance/home-underinsurance | 18 Aug 2026 | H (regulator)
+- https://www.racv.com.au/royalauto/property/insurance/how-to-make-a-home-inventory.html | 25 Mar 2025 | M
+- https://www.finder.com.au/news/fibbing-on-insurance-to-save-2026 | 8 Oct 2026 | M (Finder survey n=631; 9% misrepresented value of home/contents)
+- https://newsroom.thredup.com/news/thredup-14th-resale-report | 2 Apr 2026 | M (ThredUp/GlobalData; apparel)
+- https://www.revenuecat.com/sosa-26-insights/ | 2026 | H
+- App Store pages/iTunes API (competitors.md) | 21 Nov 2026 | H for price/rating facts
+- https://itunes.apple.com/us/rss/customerreviews/id=<id>/... | 21 Nov 2026 | H (real reviews)
+- https://hunted.space/product/chirastock-home-inventory | 14 Nov 2026 | L (single founder anecdote)
+- https://www.getitemlist.app/encircle-home-inventory-alternative/ | 2026 | M-L (competitor blog)
+- https://dev.to/itsmarcandrew/ebay-sold-listings-api-in-2026-what-replaced-findcompleteditems-tested-45cf | 21 Oct 2026 | M-L (vendor-authored)
+- https://facebook.com/apps/site_scraping_tos_terms.php | eff. 7 Oct 2024 | H (Meta terms)
+- https://developer.ebay.com/join/api-license-agreement | current | H
+- https://www.valueaddedresource.net/ebay-bans-ai-agents-updates-arbitration-user-agreement-feb-2026/ | 21 Jan 2026 | M
+- https://4it.com.au/compliance/privacy-act-small-business-exemption-2026/ | Sep 2026 | M ; https://www.allens.com.au/insights-news/insights/2026/06/automated-decision-making-transparency-what-app-entities-need-to-know-about-the-app-1-amendments/ | Jun 2026 | H-M ; https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/statutory-tort-for-serious-invasions-of-privacy | 19 Jun 2025 | H
+- https://www.rossaccounting.com.au/guides/income-tax-rates-2026-27/ | 2026 | M (AU rates 2026-27)
+- https://www.sortly.com/pricing/ | 2026 | H
+- https://esidehustles.com/ebay-partner-network/ | 12 Nov 2026 | L-M (EPN ~1-4%)
+- https://www.underpriced.app/blog/best-reseller-apps-2026 ; https://www.flipsail.io/blog/list-perfectly-vs-vendoo | Oct-Nov 2026 | L-M

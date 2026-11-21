@@ -1,0 +1,17 @@
+# SEO tidy-up: deploy check (6 Nov 2026, about 8:10 AEST)
+- **Approval:** PJ said "Yep go ahead and" (pt88u). This deploy covers only the reviewed scope.
+- **Deploy:** 6aecfe491e2fab313209c5f1, production at https://thataibloke.com
+- **Backup:** /workspace/funnel/site-backup-seo-20261106-080758. It has site/, site-v2/, index.tpl.html and tools.tpl.html as they were before the change.
+- **Edits:** the originals matched the staged orig/ copies, so there were no concurrent edits. Each change was an exact string swap, and nothing else in any file changed.
+  - **site/:** 4 titles, 2 descriptions and the demo-bot sitemap record. The edited files are byte-identical to the staged copies.
+  - **site-v2/:** the same 13 diff lines.
+  - **redesign-src-v2:** index.tpl.html (title and description) and tools.tpl.html (title).
+  - **Not edited:** no build scripts were run, and there's no source copy of about.html or sitemap.xml in redesign-src-v2. Those two live only in site/ and site-v2/.
+- **Live checks (cache-busted):**
+  - All 4 titles and both descriptions match exactly.
+  - Every page returns 200.
+  - The live sitemap is byte-identical to the local one: 13 URLs, no demo-bot, and the other records are unchanged.
+  - /demo-bot returns 200 and still has noindex.
+  - Home prices ($990, $1,490, $149) are the same as the local file.
+  - The only other live-vs-local differences are link rewrites Netlify was already making (/free-prompts.html becomes /free-prompts, and so on). They are not part of this change.
+- **Remaining risk:** /workspace/thataibloke/blog/build.py builds titles from post metadata. Re-running it on the photo or prompt post would bring back the old titles. Re-apply the short titles after any rebuild of those posts.

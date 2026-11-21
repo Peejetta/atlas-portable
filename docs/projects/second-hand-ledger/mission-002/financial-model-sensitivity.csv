@@ -1,0 +1,19 @@
+concept,case,m36_arr,m36_active_payers,cum_contribution_36m
+A,base,16638.0,426.6,15095.13
+A,SEO cap x0.5 (traffic is the biggest HYP),9430.0,241.8,4413.21
+A,visitor->payer conv x0.5,8293.0,212.6,1826.76
+A,visitor->payer conv x1.5,25038.0,642.0,28435.6
+A,year-1 retention x0.7,15548.0,398.7,13733.8
+A,no paid ads,15081.0,386.7,21675.88
+A,community rr = 0 (rules block organic posting),15980.0,409.7,13348.04
+A,price A$29,12372.0,426.6,8190.53
+A,price A$59,25171.0,426.6,28904.33
+B,base,23954.0,242.0,27349.63
+B,SEO cap x0.5 (traffic is the biggest HYP),13999.0,141.4,12506.51
+B,visitor->payer conv x0.5,11946.0,120.7,7947.25
+B,visitor->payer conv x1.5,36025.0,363.9,46837.63
+B,year-1 retention x0.7,22218.0,224.4,25146.4
+B,no paid ads,20673.0,208.8,30262.09
+B,community rr = 0 (rules block organic posting),23205.0,234.4,25378.64
+B,price A$79,19115.0,242.0,19474.17
+B,price A$149,36052.0,242.0,47038.28

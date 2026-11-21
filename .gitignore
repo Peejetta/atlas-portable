@@ -1,0 +1,42 @@
+# ATLAS strict ignore: nothing secret, personal or customer-related belongs here
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*secret*
+*token*
+*credential*
+*cookie*
+auth.json
+*.sqlite
+*.sqlite3
+*.db
+*.csv
+!docs/projects/second-hand-ledger/**/*.csv
+*.log
+node_modules/
+__pycache__/
+.venv/
+dist/
+.wrangler/
+# customer / client / lead data
+clients/
+client-*/
+customers/
+leads/
+lead-tracker*
+warm-list*
+prospects/
+outreach/
+delivery/
+resumes/
+*.docx
+*.pdf
+*.zip
+# media
+*.mp4
+*.mov
+*.png
+*.jpg
+*.jpeg

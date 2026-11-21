@@ -1,0 +1,28 @@
+# "The $1M+ Solo Grok Bot Business (Full Course)": The Startup Ideas Podcast
+- Spotify: https://open.spotify.com/episode/2Y5VnHe2NHyouRUH1hxldR (it's a video episode)
+- Host: Greg Isenberg. Guest: Nick Vasilescu, co-founder of Orgo, a computer-use infrastructure company.
+- Published: Mon 2 Nov 2026, 19:15 UTC, which is Tue 3 Nov, 5:15am Brisbane time (AEST). Length: 49:36.
+- **What I got:** the full audio, from the show's public RSS feed (flightcast). I transcribed it on the box with Whisper base.en, so the transcript has errors. It's in spotify-episode-2026-11-03-transcript.txt. I also have the official show notes. The voice-activity filter dropped part of the screen-demo section (about 07:30–13:00), and a few other short bits are missing. Those stretches are mostly screen demo, and the show notes cover them.
+
+## Key points
+1. **The idea.** Take a personal agent platform like Grok Bot, rebuild it for one industry (dental, insurance, marketing agencies), and sell it as "AI employees". Busy owners want the problem solved for them. They don't want a platform they have to set up.
+2. **The offer for small and medium businesses.** $25k (USD) up front for a system the owner keeps, plus an optional $3k/month retainer for maintenance. Nick says owners hate feeling "held by the neck" by AI retainers. Selling it as something they own removes that friction.
+3. **Stacking up value.** He throws in a free website redesign, worth about $25k by his framing. He also adds a money-back guarantee tied to a specific pain point, e.g. "if you're not getting back to people quicker, I refund the $3k/month". Free lead-magnet tools go in too, like a cost calculator on the website.
+4. **Price it against wages.** Show the owner one bot and ask, "What do you pay the person who does your bookings?" Then frame the whole system as roughly $12/hour.
+5. **How he builds.** First research competing products, then design in Paper (generate several versions, then narrow down), then pick a stack and have the agent read the docs and API references. Every bot gets its own email (AgentMail), phone number (Agent Phone), computer (Orgo) and connectors (Composio). He feeds screenshots back to the agent to fix things and keeps a "swipe file" of designs and copy he likes. He built Bops, his version, in a 36-hour weekend and open-sourced it.
+6. **Finding your first client.** Don't pick a niche and build a whole brand first. Call 50 people you know, find the few who are interested, and do the first build free. In return, ask for text introductions to 3 peers in the same industry and area. Optionally sweeten it with a credit. That way you never have to sell cold.
+7. **Selling in person.** Owners only "get it" when they see it, and the inspiration does the selling. Only about 2% of people in the US pay for AI tools, so builders undervalue what they can do. Your edge is the relationship plus the value you deliver.
+
+## Ideas for That AI Bloke, fastest cash first
+1. **A free case study for referrals (this week).** Offer one tradie mate or warm contact a free Never Miss a Job Setup. The catch is they text intros to 3 tradie mates if it catches a missed enquiry, and you give them a credit (e.g. 2 months of Care free) for each intro that signs. This is the episode's core tactic, and it suits PJ's "find mates" plan. Draft the ask for PJ to send himself.
+2. **Show them instead of explaining (this week).** Make a 60-second screen recording or Loom of a missed call coming in, the text-back going out and the quote follow-up. Add it to cold emails, follow-ups (batch 04 on 7 Nov) and posts in the Reddit and Facebook groups. Better still, build each prospect a tiny personalised demo, e.g. "here's the text your customers would get from [Business]". The episode keeps saying owners need to *see* it.
+3. **Bundle free extras instead of discounting (next 1–2 weeks).** Keep $990/$1,490, but add a bonus: a free Google Profile Tune-Up (the $199 draft) or a one-page quote-request site or website fix. Make the guarantee sharper: "every missed call gets a text back within 60 seconds, or the setup's free". That's cheap for us to deliver and makes the price feel bigger.
+4. **Price it against a receptionist.** On calls and on the site, use "an answering service costs $X a month and a part-time receptionist costs about $X a year, vs $990 once". The AU figures need checking before we publish them, because I haven't sourced them yet. It also argues for a "you own it" framing, with Care kept optional, which we already do.
+5. **Go deeper on one niche later (after mid-Dec).** Their 10–20x pricing claim for niche products suggests a FIFO/mining version or a single trade, like plumbers or air-con. That's only worth doing after we have 1–2 case studies, which is the episode's own advice: test with people you know first.
+
+## What to be sceptical about
+- $25k up front plus $3k/month is US pricing, framed around replacing 15 staff. Aussie tradies won't pay that. The structure (own it, optional care, guarantee, bonuses) carries over, but the numbers don't.
+- Nick co-founded Orgo and the stack is partly his own products, so the episode is partly content marketing. It also says "not affiliated" for some other tools.
+- The "$1M+" in the title is a headline. Nobody in the episode shows real revenue from this model.
+- "Built in a weekend" is about the product, not about getting customers. Getting in front of people is still the hard part for PJ.
+- A free build costs PJ time, and he only has 15–20 minute windows. Cap it at one free build with clear terms (the 3 intros), or it eats into cash-now.

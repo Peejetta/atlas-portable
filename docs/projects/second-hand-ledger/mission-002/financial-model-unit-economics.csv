@@ -1,0 +1,5 @@
+concept,offer,price_aud,stripe_fee,fee_pct_of_price,refund_loss_expected,dispute_cost_expected,net_per_payer,support_hours,net_time_adjusted,paid_cost_per_visitor,breakeven_visitor_to_payer_conv_pct,cac_at_1_5pct_conv
+A,early-access one-time,19.0,0.63,3.3,0.95,0.07,17.34,0.083,14.01,1.84,10.6,122.0
+A,annual subscription yr-1 (post-validation HYP),39.0,0.98,2.5,1.95,0.07,36.0,0.083,32.66,1.84,5.1,122.0
+B,early-access one-time,29.0,0.81,2.8,1.45,0.07,26.67,0.083,23.34,1.84,6.9,122.0
+B,annual subscription yr-1 (post-validation HYP),99.0,2.03,2.0,4.95,0.07,91.95,0.083,88.62,1.84,2.0,122.0

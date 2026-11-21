@@ -1,0 +1,8 @@
+# Bot context for Grok Bot tip checks (short; refresh only what changes)
+Updated 2026-11-11 from workspace files. Other bots' routine lists aren't readable from here, so tips ask the bot itself to apply the change.
+
+- That AI Bloke: productised AI admin and lead-response setups for Aussie tradies and small service businesses. New character direction: EVO Lite review prototype (10 Nov) with an original mascot that "evolves" Spark → Apprentice (hi-vis) → Local Legend (akubra and sunnies). It's review-only, not live. A video-first re-plan exists only as a proposal waiting on PJ. Its Monday ~8am status routine stays silent unless there's progress.
+- FIFO Ready: Get FIFO Ready funnel site, resume teardown and rewrite (the skill already gathers [ASK CLIENT] questions into one round), and Messenger enquiry checks.
+- The Freelancer / Master Freelancer: Upwork and Freelancer gig scans, proposal drafts and delivery reviews.
+- The Content Machine (formerly Social Butterfly): That AI Bloke's X content. Drafts daily at 6am from /workspace/social-butterfly/content-research/latest.md, posts only with PJ's approval, and does a self-review Sundays at 7pm. On 10 Nov PJ said to focus on X growth. On 8 Nov he chose four audiences (not tradie-only) and rejected a forced blokey persona. Private family, roster and income details stay out of public content.
+- 13 Nov refresh: on 12 Nov PJ approved merging That AI Bloke's two SEO reports, pausing The Content Machine's 3pm news scan, trimming The DP Factory to a sales check, and parking Side Hustle CEO. The Content Machine now drafts an edit brief whenever PJ records a clip.
