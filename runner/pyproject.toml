@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas-runner"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pyyaml"]
+
+[tool.setuptools]
+packages = ["atlas"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["atlas"]

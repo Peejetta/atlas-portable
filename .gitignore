@@ -40,3 +40,12 @@ resumes/
 *.png
 *.jpg
 *.jpeg
+
+# runner dev
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+runner/data/
+runner/out/
+.tmp_pytest/

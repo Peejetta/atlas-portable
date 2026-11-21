@@ -1,0 +1,193 @@
+"""Strict YAML loaders for the MVP configuration."""
+
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from .money import MICRO_PER_USD
+
+
+class ConfigError(ValueError):
+    pass
+
+
+class _Loader(yaml.SafeLoader):
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict:
+        mapping = {}
+        for key_node, value_node in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            if not isinstance(key, str) or key in mapping:
+                raise ConfigError("mapping keys must be unique strings")
+            mapping[key] = self.construct_object(value_node, deep=deep)
+        return mapping
+
+
+_Loader.add_constructor(
+    "tag:yaml.org,2002:float",
+    lambda loader, node: Decimal(loader.construct_scalar(node).replace("_", "")),
+)
+
+
+@dataclass(frozen=True)
+class Limits:
+    per_run_micro: int
+    per_day_micro: int
+    per_month_micro: int
+
+
+@dataclass(frozen=True)
+class ModelTier:
+    model: str
+    price_in_micro: int
+    price_out_micro: int
+    max_out: int
+    manual_only: bool = False
+
+
+@dataclass(frozen=True)
+class Models:
+    tiers: dict[str, ModelTier]
+    fallbacks: dict[str, str]
+
+
+@dataclass(frozen=True)
+class Step:
+    id: str
+    tier: str
+    tools: tuple[str, ...]
+    sources: tuple[str, ...]
+    prompt: str | None
+
+
+@dataclass(frozen=True)
+class Job:
+    name: str
+    schedule: str
+    tier: str
+    steps: tuple[Step, ...]
+    output_type: str
+    output_path: str
+    per_run_micro: int
+    max_tool_calls: int
+    max_fetch_bytes: int
+    external_actions: str
+
+
+def _read(path: str | Path) -> Any:
+    try:
+        return yaml.load(Path(path).read_text(encoding="utf-8"), Loader=_Loader)
+    except (OSError, UnicodeError, yaml.YAMLError, InvalidOperation) as exc:
+        raise ConfigError(f"cannot load {path}: {exc}") from exc
+
+
+def _mapping(value: Any, where: str, required: str = "", optional: str = "") -> dict:
+    if not isinstance(value, dict):
+        raise ConfigError(f"{where} must be a mapping")
+    missing = set(required.split()) - value.keys()
+    unknown = value.keys() - set((required + " " + optional).split())
+    if missing or unknown:
+        raise ConfigError(f"{where}: missing keys {sorted(missing)}, unknown keys {sorted(unknown)}")
+    return value
+
+
+def _named_mapping(value: Any, where: str) -> dict:
+    if not isinstance(value, dict):
+        raise ConfigError(f"{where} must be a mapping")
+    return value
+
+
+def _string(value: Any, field: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ConfigError(f"{field} must be a nonempty string")
+    return value
+
+
+def _strings(value: Any, field: str) -> tuple[str, ...]:
+    if not isinstance(value, list):
+        raise ConfigError(f"{field} must be a list")
+    return tuple(_string(item, field) for item in value)
+
+
+def _integer(value: Any, field: str, minimum: int = 0) -> int:
+    if type(value) is not int or value < minimum:
+        raise ConfigError(f"{field} must be an integer >= {minimum}")
+    return value
+
+
+def _cap(value: Any, field: str) -> int:
+    if type(value) not in (int, Decimal) or not Decimal(value).is_finite() or value < 0:
+        raise ConfigError(f"{field} must be a nonnegative USD amount")
+    micro = Fraction(value) * MICRO_PER_USD
+    if micro.denominator != 1:
+        raise ConfigError(f"{field} must be a whole number of micro-dollars")
+    return micro.numerator
+
+
+def load_limits(path: str | Path) -> Limits:
+    fields = "per_run_usd per_day_usd per_month_usd"
+    data = _mapping(_read(path), "limits", fields)
+    return Limits(*(_cap(data[field], field) for field in fields.split()))
+
+
+def load_models(path: str | Path) -> Models:
+    data = _mapping(_read(path), "models", "tiers fallbacks")
+    tiers = {}
+    for name, raw in _named_mapping(data["tiers"], "tiers").items():
+        _string(name, "tier name")
+        row = _mapping(raw, name, "model in out max_out", "manual_only")
+        manual = row.get("manual_only", False)
+        if type(manual) is not bool:
+            raise ConfigError("manual_only must be a boolean")
+        tiers[name] = ModelTier(
+            _string(row["model"], "model"),
+            _integer(row["in"], "in"),
+            _integer(row["out"], "out"),
+            _integer(row["max_out"], "max_out", 1),
+            manual,
+        )
+    if not tiers:
+        raise ConfigError("at least one model tier is required")
+    fallbacks = _named_mapping(data["fallbacks"], "fallbacks")
+    for source, target in fallbacks.items():
+        if source not in tiers or _string(target, "fallback tier") not in tiers or source == target:
+            raise ConfigError(f"invalid fallback for {source}")
+    return Models(tiers, fallbacks)
+
+
+def load_job(path: str | Path, limits: Limits, models: Models | None = None) -> Job:
+    data = _mapping(_read(path), "job", "name schedule tier steps output limits approval")
+    tier = _string(data["tier"], "tier")
+    if not isinstance(data["steps"], list) or not data["steps"]:
+        raise ConfigError("steps must be a nonempty list")
+    steps = []
+    for raw in data["steps"]:
+        row = _mapping(raw, "step", "id", "tier tools sources prompt")
+        steps.append(Step(
+            _string(row["id"], "step id"),
+            _string(row.get("tier", tier), "step tier"),
+            _strings(row.get("tools", []), "tools"),
+            _strings(row.get("sources", []), "sources"),
+            _string(row["prompt"], "prompt") if "prompt" in row else None,
+        ))
+    if len({step.id for step in steps}) != len(steps):
+        raise ConfigError("step ids must be unique")
+    if models is not None and any(name not in models.tiers for name in (tier, *(s.tier for s in steps))):
+        raise ConfigError("unknown job or step tier")
+    output = _mapping(data["output"], "output", "type path")
+    caps = _mapping(data["limits"], "job limits", "max_tool_calls max_fetch_bytes", "per_run_usd")
+    approval = _mapping(data["approval"], "approval", "external_actions")
+    if output["type"] != "markdown" or approval["external_actions"] != "require":
+        raise ConfigError("MVP jobs require markdown output and external-action approval")
+    cap = _cap(caps["per_run_usd"], "per_run_usd") if "per_run_usd" in caps else limits.per_run_micro
+    if cap > limits.per_run_micro:
+        raise ConfigError("job per_run_usd exceeds global per-run cap")
+    return Job(
+        _string(data["name"], "name"), _string(data["schedule"], "schedule"),
+        tier, tuple(steps), output["type"], _string(output["path"], "output path"),
+        cap, _integer(caps["max_tool_calls"], "max_tool_calls"),
+        _integer(caps["max_fetch_bytes"], "max_fetch_bytes"), approval["external_actions"],
+    )
