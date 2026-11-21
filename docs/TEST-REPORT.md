@@ -154,3 +154,21 @@ PJ would need to approve, before anyone sets this up:
 - No credentials in the tree.
 
 The first live weekly-brief run still needs PJ’s explicit approval, a reviewed allowlist, and a provider-side spending limit on the OpenRouter key.
+
+## Mission 005 — Controlled live-test preparation
+
+Added `.github/workflows/atlas-live-test.yml` on `atlas-mvp` only (not merged to `main`). Setup instructions are in `docs/LIVE-TEST-SETUP.md`.
+
+- Trigger is `workflow_dispatch` only, with a fixed job-name allowlist. No push, pull_request, or cron triggers.
+- Permissions are `contents: read` and `actions: write` (the latter only so the 7-day brief + ledger artifact can be uploaded).
+- Concurrency group `atlas-live` with `cancel-in-progress: false`. Job timeout is 10 minutes.
+- Actions are pinned by full commit SHA. `persist-credentials: false`. pip installs with `--require-hashes` from `runner/requirements-ci.txt`.
+- Offline pytest runs first. The live step is skipped if tests fail. `ATLAS_ALLOW_LIVE=1` and `OPENROUTER_API_KEY` (from `secrets.ATLAS_OPENROUTER_DEV_KEY`) are set only on the live step. Caps remain US$0.30 / US$1 / US$20 from `limits.yaml`.
+- Guards refuse a ref other than `refs/heads/atlas-mvp` and refuse an empty secret. Scripts use `set +x` and do not echo the environment.
+- Artifact and job summary are the brief markdown plus `atlas spend` ledger summary only.
+
+Static checks: `runner/tests/test_live_workflow.py` asserts triggers, permissions, timeout, concurrency, SHA pins, and secret isolation. `actionlint` v1.7.12 reported no findings on the workflow file.
+
+This work did **not** store a GitHub secret, trigger the workflow, merge to `main`, deploy, or enable scheduling.
+
+Official constraint: a `workflow_dispatch` workflow must exist on the default branch (`main`) before the Run workflow button or the first API/`gh` dispatch will work. See `docs/LIVE-TEST-SETUP.md`. Changing the default branch is not recommended or approved.
