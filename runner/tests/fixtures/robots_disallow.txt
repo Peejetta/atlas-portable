@@ -1,2 +1,2 @@
 User-agent: *
-Disallow: /category/artificial-intelligence/feed/
+Disallow: /feed/

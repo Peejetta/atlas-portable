@@ -1,7 +1,17 @@
-# UNVERIFIED offline. PJ must review and approve these feeds before the first live run.
+# Australian RSS sources for the That AI Bloke weekly brief.
+# Tested with free HTTPS GETs on 21 Nov 2026 (Australia/Brisbane).
+# Robots.txt allows AtlasBot/0.1 and a generic UA on each feed path.
+# PJ should still review and approve these sources before the first live run.
+# Placeholder TechCrunch and HousingWire feeds have been removed.
 tradie_ai:
-  domains: [techcrunch.com]
-  feeds: [https://techcrunch.com/category/artificial-intelligence/feed/]
+  domains: [masterbuilders.com.au, architectureau.com, sourceable.net]
+  feeds:
+    - https://masterbuilders.com.au/feed/
+    - https://architectureau.com/news/rss.xml
+    - https://sourceable.net/feed/
 real_estate_ai:
-  domains: [www.housingwire.com]
-  feeds: [https://www.housingwire.com/feed/]
+  domains: [eliteagent.com, www.api.org.au, thefifthestate.com.au]
+  feeds:
+    - https://eliteagent.com/feed/
+    - https://www.api.org.au/feed/
+    - https://thefifthestate.com.au/feed/

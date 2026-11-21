@@ -65,6 +65,13 @@ class Step:
 
 
 @dataclass(frozen=True)
+class Priorities:
+    max_items: int
+    terms: tuple[str, ...]
+    per_feed: int = 40
+
+
+@dataclass(frozen=True)
 class Job:
     name: str
     schedule: str
@@ -78,6 +85,7 @@ class Job:
     external_actions: str
     max_tier: str | None = None
     allow_fallback: bool = False
+    priorities: Priorities | None = None
 
 
 def _read(path: str | Path) -> Any:
@@ -164,7 +172,7 @@ def load_models(path: str | Path) -> Models:
 def load_job(path: str | Path, limits: Limits, models: Models | None = None) -> Job:
     data = _mapping(
         _read(path), "job", "name schedule tier steps output limits approval",
-        "max_tier allow_fallback",
+        "max_tier allow_fallback priorities",
     )
     tier = _string(data["tier"], "tier")
     if not isinstance(data["steps"], list) or not data["steps"]:
@@ -197,13 +205,23 @@ def load_job(path: str | Path, limits: Limits, models: Models | None = None) -> 
     allow_fallback = data.get("allow_fallback", False)
     if type(allow_fallback) is not bool:
         raise ConfigError("allow_fallback must be a boolean")
+    priorities = _priorities(data["priorities"]) if "priorities" in data else None
     return Job(
         _string(data["name"], "name"), _string(data["schedule"], "schedule"),
         tier, tuple(steps), output["type"], _string(output["path"], "output path"),
         cap, _integer(caps["max_tool_calls"], "max_tool_calls"),
         _integer(caps["max_fetch_bytes"], "max_fetch_bytes"), approval["external_actions"],
-        max_tier, allow_fallback,
+        max_tier, allow_fallback, priorities,
     )
+
+
+def _priorities(raw: object) -> Priorities:
+    data = _mapping(raw, "priorities", "max_items terms", "per_feed")
+    if not isinstance(data["terms"], list) or not data["terms"]:
+        raise ConfigError("priorities.terms must be a nonempty list")
+    terms = tuple(_string(term, "priority term") for term in data["terms"])
+    per_feed = _integer(data["per_feed"], "per_feed", 1) if "per_feed" in data else 40
+    return Priorities(_integer(data["max_items"], "max_items", 1), terms, per_feed)
 
 
 @dataclass(frozen=True)

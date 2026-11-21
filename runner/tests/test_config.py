@@ -104,3 +104,29 @@ def test_job_routing_options(tmp_path, fields, expected):
     else:
         job = load_job(path, limits, models)
         assert (job.max_tier, job.allow_fallback) == expected
+
+
+
+def test_job_priorities():
+    limits = load_limits(CONFIG / "limits.yaml")
+    models = load_models(CONFIG / "models.yaml")
+    weekly = Path(__file__).resolve().parents[1] / "jobs" / "tai_weekly_tradie_ai_brief.yaml"
+    job = load_job(weekly, limits, models)
+    assert job.priorities is not None
+    assert job.priorities.max_items == 20
+    assert job.priorities.per_feed == 40
+    assert "ai" in job.priorities.terms
+    assert "property management" in job.priorities.terms
+
+
+@pytest.mark.parametrize("block", [
+    "priorities: {max_items: 20}\n",
+    "priorities: {max_items: 20, terms: [], per_feed: 10}\n",
+    "priorities: {max_items: 20, terms: [ai], extra: 1}\n",
+    "priorities: {max_items: 0, terms: [ai]}\n",
+])
+def test_invalid_job_priorities(tmp_path, block):
+    path = tmp_path / "job.yaml"
+    path.write_text(JOB + block)
+    with pytest.raises(ConfigError):
+        load_job(path, load_limits(CONFIG / "limits.yaml"))

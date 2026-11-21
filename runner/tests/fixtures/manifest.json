@@ -1,10 +1,22 @@
 {
   "http": {
-    "https://techcrunch.com/category/artificial-intelligence/feed/": {
+    "https://masterbuilders.com.au/feed/": {
       "file": "tradie.xml", "content_type": "application/rss+xml"
     },
-    "https://www.housingwire.com/feed/": {
+    "https://architectureau.com/news/rss.xml": {
+      "file": "feed_architectureau.xml", "content_type": "application/rss+xml"
+    },
+    "https://sourceable.net/feed/": {
+      "file": "feed_sourceable.xml", "content_type": "application/rss+xml"
+    },
+    "https://eliteagent.com/feed/": {
       "file": "weekly_property.xml", "content_type": "application/rss+xml"
+    },
+    "https://www.api.org.au/feed/": {
+      "file": "feed_api.xml", "content_type": "application/rss+xml"
+    },
+    "https://thefifthestate.com.au/feed/": {
+      "file": "feed_thefifthestate.xml", "content_type": "application/rss+xml"
     }
   },
   "chat": [

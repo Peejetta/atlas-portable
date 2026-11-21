@@ -11,7 +11,8 @@ from uuid import uuid4
 
 from .clock import Clock, brisbane_day_key
 from .config import ConfigError, Job, Limits, Models, SourceGroup
-from .fetch import FetchBlocked, SafeFetcher
+from .fetch import FetchBlocked, FetchLimits, SafeFetcher
+from .priority import prioritise
 from .limits import BudgetBlocked, BudgetGuard
 from .netsafe import DomainRule
 from .router import Router
@@ -74,13 +75,13 @@ def _is_web_link(link: str) -> bool:
 
 
 def _gather(
-    registry: ToolRegistry, feeds: tuple[str, ...], call_limit: int,
+    registry: ToolRegistry, feeds: tuple[str, ...], call_limit: int, per_feed: int,
 ) -> tuple[list[str], dict[str, dict[str, str]]]:
     wrapped_feeds = []
     items: dict[str, dict[str, str]] = {}
     for feed in feeds[:call_limit]:
         try:
-            wrapped = registry.rss_read(feed)
+            wrapped = registry.rss_read(feed, max_items=per_feed)
         except FetchBlocked:
             continue
         wrapped_feeds.append(wrapped)
@@ -92,6 +93,18 @@ def _gather(
     if not wrapped_feeds:
         raise _JobFailed("no RSS feed succeeded")
     return wrapped_feeds, items
+
+
+def _select_for_model(
+    items: dict[str, dict[str, str]], job: Job,
+) -> tuple[str, dict[str, dict[str, str]]]:
+    """Rank items before any model call. The model only sees the kept set."""
+    if job.priorities is None:
+        selected = list(items.values())
+    else:
+        selected = prioritise(items.values(), job.priorities.terms, job.priorities.max_items)
+    visible = {item["link"]: item for item in selected}
+    return wrap_untrusted("prioritised_rss", json.dumps(selected, ensure_ascii=False)), visible
 
 
 def _unique_object(pairs: list[tuple[str, str]]) -> dict[str, str]:
@@ -170,13 +183,20 @@ def run_job(
             raise BudgetBlocked("paused")
         gather, triage, write = job.steps
         # Narrow a broader fetcher before it can follow redirects.
-        if fetcher.allowlist != domains:
-            fetcher = SafeFetcher(domains, fetcher.resolver, fetcher.connector, clock, fetcher.limits)
+        limits = FetchLimits(
+            max_bytes=max(fetcher.limits.max_bytes, job.max_fetch_bytes),
+            timeout_seconds=fetcher.limits.timeout_seconds,
+        )
+        if fetcher.allowlist != domains or fetcher.limits != limits:
+            fetcher = SafeFetcher(domains, fetcher.resolver, fetcher.connector, clock, limits)
         registry = ToolRegistry(job, run_id, conn, fetcher, config.root,
                                 feeds=feeds, step=gather, clock=clock, cumulative_rss_bytes=True)
-        gathered, items = _gather(registry, feeds, job.max_tool_calls)
+        _gathered, items = _gather(
+            registry, feeds, job.max_tool_calls,
+            job.priorities.per_feed if job.priorities is not None else 10,
+        )
         router = Router(config.models, guard, transport, clock)
-        selections = "\n".join(gathered)
+        selections, visible = _select_for_model(items, job)
         for step in (triage, write):
             assert step.prompt is not None
             prompt = (config.root / step.prompt).resolve()
@@ -189,10 +209,10 @@ def run_job(
             response = router.call(run_id, step.id, step.tier, messages,
                                    config.models.tiers[step.tier].max_out)
             if step == triage:
-                selected = _triage(response.text, items)
+                selected = _triage(response.text, visible)
                 selections = wrap_untrusted("triaged_rss", json.dumps(selected, ensure_ascii=False))
         brief = response.text
-        if not _valid_brief(brief, items):
+        if not _valid_brief(brief, visible):
             rejected = destination.with_suffix(".md.rejected")
             _atomic_write(rejected, brief)
             output = rejected

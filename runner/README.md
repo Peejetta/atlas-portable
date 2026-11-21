@@ -34,3 +34,5 @@ link validation is saved with the `.md.rejected` suffix and reported as
 failed. `run` without fixtures requires `ATLAS_ALLOW_LIVE=1`. The configured
 feeds are unverified and PJ must review and approve them before the first
 live run.
+
+The weekly brief allowlist is in `config/allowlist.yaml` (Australian RSS sources tested 21 Nov 2026). Offline dry runs use `--mock-fixtures tests/fixtures`. Keyword pre-filtering is configured on the job as `priorities` and happens before any model call.

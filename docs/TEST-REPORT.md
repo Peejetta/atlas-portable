@@ -1,0 +1,121 @@
+# ATLAS MVP test report
+
+Date: 21 November 2026 (Australia/Brisbane). Branch: `atlas-mvp`. Scope: milestones M1–M4, mocked M5 prep, and Mission 004 feed preparation. No live model calls, no merge to `main`, no deploy, and no scheduling were performed.
+
+## Offline test summary
+
+| Run | Result |
+|---|---|
+| `python -m pytest -q --disable-socket -p no:cacheprovider --cov=atlas --cov-fail-under=85` | **216 passed**, 0 failed, 0 skipped |
+| Same suite inside a network-less namespace (`unshare -rn`) | **216 passed**, 0 failed, 0 skipped |
+| Coverage | **92.47%** of `atlas` (goal 85%) |
+
+At backup commit `359ce6f`, `runner/` contained only a README, so there were no tests to run then.
+
+### Per-module coverage
+
+| Module | Stmts | Miss | Cover |
+|---|---:|---:|---:|
+| `atlas/__init__.py` | 0 | 0 | 100% |
+| `atlas/__main__.py` | 3 | 3 | 0% |
+| `atlas/_fixtures.py` | 35 | 4 | 89% |
+| `atlas/approvals.py` | 71 | 1 | 99% |
+| `atlas/cli.py` | 138 | 6 | 96% |
+| `atlas/clock.py` | 12 | 0 | 100% |
+| `atlas/config.py` | 185 | 14 | 92% |
+| `atlas/fetch.py` | 233 | 28 | 88% |
+| `atlas/jobs.py` | 161 | 15 | 91% |
+| `atlas/ledger.py` | 57 | 7 | 88% |
+| `atlas/limits.py` | 191 | 11 | 94% |
+| `atlas/money.py` | 12 | 0 | 100% |
+| `atlas/netsafe.py` | 75 | 9 | 88% |
+| `atlas/priority.py` | 33 | 0 | 100% |
+| `atlas/reconcile.py` | 18 | 0 | 100% |
+| `atlas/router.py` | 72 | 1 | 99% |
+| `atlas/tools.py` | 160 | 13 | 92% |
+| `atlas/transport.py` | 125 | 7 | 94% |
+| **TOTAL** | **1581** | **119** | **92%** |
+
+`__main__.py` is uncovered in-process (the CLI is exercised via `atlas.cli.main`; `python -m atlas --help` is tested as a subprocess). Lowest coverage remains `fetch.py`, `netsafe.py` and `ledger.py` at 88%.
+
+### Concurrency
+
+- `test_concurrent_last_reservation` (multiprocess and threaded variants): with US$0.25 remaining and a US$0.20 reservation, exactly one worker succeeds.
+- `test_concurrent_routers_send_only_one_request`: still passes.
+
+Both runs used a key-free environment (`env -i` with only `HOME`, `PATH`, `LANG` and `TERM`). `OPENROUTER_API_KEY`, `ATLAS_GITHUB_TOKEN` and other `*KEY*`/`*TOKEN*` variables were unset in the test process. Tests use `MockTransport` and recorded HTTP fixtures only.
+
+## gitleaks
+
+- After Mission 004 is committed, scan `359ce6f..atlas-mvp` and the `runner/` directory. Expected: no leaks in the new commits (same as the earlier M1–M5-prep scan).
+- Full-history scan of `main` still reports a known false positive in commit `827bb0a` on the phrase “credentials requested” in `docs/thataibloke/digital-employees/launch/api-setup-option-2026-11-08.md`. That wording was later changed in `1e86895`. No secret is involved.
+
+## Feed tests (Mission 004)
+
+Free HTTPS GETs only (curl/Python/`feedparser`). User-Agents: `AtlasBot/0.1` and a generic research UA. Public IPs were checked with DNS-over-HTTPS (Cloudflare) and ATLAS `validate_ip` / `validate_url`. This box’s system resolver returns `198.18.0.1` (RFC 2544 / proxy fake-IP) for every host, which ATLAS would reject, so the safety check used public A/AAAA records rather than `socket.getaddrinfo` on the box.
+
+### Candidate sources
+
+| Feed | Result | HTTPS / TLS | Status / redirects | Type | Items | Newest (UTC) | Recent (≤14d) | Robots `*` and AtlasBot | Reliability (3 fetches) | ATLAS URL + public IP | Notes |
+|---|---|---|---|---|---:|---|---|---|---|---|---|
+| `https://masterbuilders.com.au/feed` | **Kept** as `…/feed/` | OK | 301 → `/feed/`, 200 | RSS 2.0, ~50 KB | 10 | 2026-11-20 | Yes | Allowed | 200/200/200; ~1.5–3.5 s; titles stable, body hash varies | Public `54.66.230.228`, valid | Leading newlines before `<?xml` make feedparser set `bozo`; items still parse. Use the trailing-slash URL. |
+| `https://architectureau.com/news/rss.xml` | **Kept** | OK | 200, no redirect | RSS 2.0, ~9 KB | 15 | 2026-11-18 | Yes | Allowed; `Crawl-delay: 5`; GPTBot/ClaudeBot/CCBot disallowed | 200/200/200; ~45–90 ms; identical hashes | Cloudflare IPs, valid | Behind Cloudflare, no challenge. ATLAS does not yet honour crawl-delay. |
+| `https://eliteagent.com/feed` | **Kept** as `…/feed/` | OK | 301 → `/feed/`, 200 | RSS 2.0, ~990 KB | 100 | 2026-11-20 | Yes | Allowed | 200/200/200; ~1.4–1.9 s; identical hashes | Cloudflare IPs, valid | Category subfeeds 404. Just under the 1 MB default fetch cap; job `max_fetch_bytes` raised to 2 MB. |
+| `https://www.realestate.com.au/news/feed/` | **Dropped** | OK | 200 | RSS 2.0, ~710 KB | 50 | 2026-11-21 | Yes | Formal `*` allows the path; preamble prohibits automated access except general search engines | 200/200/200; consistent | Akamai IPs, valid | Dropped for the robots/ToS preamble and size. GPTBot and other AI crawlers are disallowed. |
+| `https://www.realestate.com.au/insights/feed/` | **Dropped** | OK | 200 | RSS 2.0, ~1.24 MB | 50 | 2026-11-17 | Yes | Same as above | 200/200/200; consistent | Akamai IPs, valid | Also exceeds the 1 MB default fetch cap. |
+
+### Replacements tested
+
+| Feed | Result | Why |
+|---|---|---|
+| `https://sourceable.net/feed/` | **Added** (tradie/construction) | RSS 2.0, 10 items, ~15 KB, newest 2026-11-16, robots allow, reliable, Cloudflare IPs valid. |
+| `https://www.api.org.au/feed/` | **Added** (real estate / property professionals) | RSS 2.0, 12 items, ~52 KB, newest 2026-11-18, robots allow, ~60 ms, Cloudflare IPs valid. |
+| `https://thefifthestate.com.au/feed/` | **Added** (property / built environment) | RSS 2.0, 30 items, ~135 KB, newest 2026-11-19, robots allow, reliable, Automattic IPs `192.0.78.180/200` valid. |
+| `https://hia.com.au/feed` and `/news/feed` | Dropped | HTTP 404. |
+| `https://www.buildaustralia.com.au/feed/` | Dropped | Valid RSS shell with **0 items**. |
+| `https://www.realestatebusiness.com.au/feed` and `/rss` | Dropped | HTTP 404. |
+| `https://www.reiq.com/feed` | Dropped | Redirects to an HTML 404 page. |
+| `https://www.propertymanagementinsider.com/feed` | Dropped | TLS unexpected-EOF; no public A/AAAA records. |
+| `https://www.domain.com.au/news/feed` and related paths | Dropped | HTTP 403. |
+| `https://www.theurbandeveloper.com/feed` | Dropped | HTTP 404. |
+| `https://www.propertycouncil.com.au/feed` | **Tested, not added** | Valid RSS, 10 items, ~568 KB, newest 2026-11-17, robots `Allow: /`, but `Content-Signal: search=yes,ai-train=no,use=reference`. Held as a spare rather than auto-added. |
+| `https://www.smartcompany.com.au/feed/` | **Tested, not added** | Valid RSS, 10 items, recent, robots allow. General small-business news; three on-topic tradie feeds already kept. |
+| `https://www.itnews.com.au/RSS/rss.ashx` | **Tested, not added** | Valid RSS, 20 items, recent, robots allow `/RSS/rss.ashx`. `/rss` returns HTML. General tech news; off-category once tradie sources were filled. Body hash varied, titles stable. |
+
+No untested feed was added. Placeholder TechCrunch and HousingWire entries were removed.
+
+### Allowlist now on `atlas-mvp`
+
+Tradie/construction: Master Builders Australia, ArchitectureAU, Sourceable.
+
+Real estate / property: Elite Agent, Australian Property Institute, The Fifth Estate.
+
+The job still needs PJ’s approval of these sources before any live run. ArchitectureAU’s 5-second crawl-delay is not implemented in the fetcher yet.
+
+## Keyword pre-filter (before any model call)
+
+`runner/atlas/priority.py` scores each gathered item’s title and summary against the job’s `priorities.terms` (AI adoption, admin bottlenecks, missed leads/calls, customer communication, quoting, scheduling, property-management workflows). Up to `per_feed` items are read per feed (40), then the top `max_items` (20) are passed to the model inside a single untrusted wrapper. Hyphens are treated as spaces (`property-management` matches `property management`). Offline tests cover word-boundary scoring, ranking, and that a tight cap drops off-topic awards and low-score items before the model sees them. A prompt-injection string in a high-scoring fixture item is still wrapped and must not be followed.
+
+`max_fetch_bytes` for the weekly job is 2,000,000 so the ~990 KB Elite Agent feed plus the smaller Australian feeds can be downloaded. `run_job` raises the fetcher byte cap to at least the job cap.
+
+## Known deviations from spec v0.2
+
+1. Money is stored as integer micro-USD (`_micro` suffix). Spec §5 does not name this unit.
+2. Extra ledger pieces: `flags` table; approval rows gained summary, expiry, `decided_by`, payload hash, `consumed` and reason; approval IDs are random tokens.
+3. Job `external_actions` accepts `none` as well as `require`. The weekly brief uses `none`.
+4. The router escalates only to the next configured tier, once. A t2→t1 fallback example in the spec is skipped.
+5. Redirect hops resolve DNS again and re-validate; the first hop and its robots fetch share one lookup. Connections pin the first validated IP. Host/SNI preservation is tested through a fake connector, not a live TLS session.
+6. A fetch deadline bounds the caller’s wait, but an in-flight blocking DNS or transport call may take longer to unwind.
+7. Live OpenRouter, the system resolver and the HTTPS connector refuse to run unless `ATLAS_ALLOW_LIVE=1`. CLI `run` exits 3 without it. `--mock-fixtures DIR` is the offline dry-run mode.
+8. `Crawl-delay` in robots.txt is not honoured (ArchitectureAU sets 5 seconds).
+9. This development box’s system DNS is a fake-IP (`198.18.0.1`) and would fail ATLAS IP checks. A future VPS with normal public DNS should not have that problem. Public DoH records for the kept hosts are ordinary global addresses.
+10. Provider-side OpenRouter key limits, and the first live run, remain manual approvals for PJ.
+
+## What this branch does not include
+
+- No live OpenRouter or other paid API calls.
+- No merge to `main`, no deploy, no cron or scheduler.
+- No social posting or customer outreach.
+- No credentials in the tree.
+
+The first live weekly-brief run still needs PJ’s explicit approval, a reviewed allowlist, and a provider-side spending limit on the OpenRouter key.
