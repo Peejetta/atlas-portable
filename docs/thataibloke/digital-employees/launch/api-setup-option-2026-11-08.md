@@ -25,4 +25,4 @@ No public-documentation blocker remains for the model recommendation. Account ac
 - Rejected model-specific deprecated evidence from original search: https://developers.openai.com/api/docs/models/gpt-5.4-nano
 - Prepaid minimum, payment step, default auto-reload, expiry and delayed cutoff (fetched): https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing
 - Data use/retention and store setting (fetched): https://developers.openai.com/api/docs/guides/your-data
-No signup/login pages opened, accounts created, credentials requested, purchases/activation/API calls/sends/live changes or repository edits.
+No signup or login pages opened, and no accounts created, credential prompts, purchases, activation, API calls, sends, live changes or repository edits.
