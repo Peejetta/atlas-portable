@@ -242,14 +242,19 @@ def load_allowlist(path: str | Path) -> dict[str, SourceGroup]:
                 if isinstance(entry, str):
                     rules.append(DomainRule(entry))
                     continue
-                row = _mapping(entry, "domain", "domain", "include_subdomains ports")
+                row = _mapping(entry, "domain", "domain", "include_subdomains ports min_interval_s")
                 subdomains = row.get("include_subdomains", False)
                 ports = row.get("ports", [443])
+                interval = row.get("min_interval_s", 0)
                 if type(subdomains) is not bool or not isinstance(ports, list) or not ports:
                     raise ConfigError("invalid domain options")
                 if any(_integer(port, "port", 1) > 65535 for port in ports):
                     raise ConfigError("port exceeds 65535")
-                rules.append(DomainRule(_string(row["domain"], "domain"), subdomains, tuple(ports)))
+                if type(interval) not in (int, float) or not 0 <= interval < float("inf"):
+                    raise ConfigError("invalid min_interval_s")
+                rules.append(DomainRule(
+                    _string(row["domain"], "domain"), subdomains, tuple(ports), float(interval),
+                ))
             feeds = tuple(
                 validate_url(feed, rules).geturl() for feed in _strings(group["feeds"], "feeds")
             )

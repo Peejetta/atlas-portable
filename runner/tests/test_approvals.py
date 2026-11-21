@@ -17,6 +17,9 @@ class FixedClock:
     def now(self) -> datetime:
         return self.instant
 
+    def sleep(self, seconds: float) -> None:
+        self.instant = self.instant + timedelta(seconds=seconds)
+
 
 @pytest.fixture
 def queue(tmp_path):

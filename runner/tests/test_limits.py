@@ -25,6 +25,9 @@ class FixedClock:
     def now(self) -> datetime:
         return self.current
 
+    def sleep(self, seconds: float) -> None:
+        self.current = self.current + timedelta(seconds=seconds)
+
 
 @pytest.fixture
 def guard(tmp_path):

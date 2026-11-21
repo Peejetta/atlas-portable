@@ -86,12 +86,19 @@ CREATE TABLE IF NOT EXISTS flags (
 );
 CREATE INDEX IF NOT EXISTS calls_run_id ON calls(run_id);
 CREATE INDEX IF NOT EXISTS calls_ts ON calls(ts);
+CREATE TABLE IF NOT EXISTS host_fetches (
+    host TEXT PRIMARY KEY NOT NULL,
+    last_fetch_at TEXT NOT NULL
+);
 COMMIT;
 """
 
 
 def connect(path: str | Path) -> sqlite3.Connection:
-    conn = sqlite3.connect(path, isolation_level=None)
+    # Fetch workers use this connection for host cooldown while the caller is
+    # blocked on the fetch, so the same object is touched from two threads,
+    # never at the same time. BEGIN IMMEDIATE still serialises writers.
+    conn = sqlite3.connect(path, isolation_level=None, check_same_thread=False)
     try:
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA busy_timeout = 10000")

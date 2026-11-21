@@ -1,4 +1,5 @@
 import json
+import time
 import re
 from contextlib import closing
 from dataclasses import replace
@@ -10,7 +11,7 @@ import pytest
 from atlas import cli
 from atlas._fixtures import recorded_transports
 from atlas.config import load_allowlist, load_job, load_limits, load_models
-from atlas.fetch import SafeFetcher
+from atlas.fetch import FetchLimits, SafeFetcher
 from atlas.jobs import JobConfig, gather_sources, run_job
 from atlas.ledger import connect
 from atlas.limits import BudgetGuard
@@ -276,3 +277,24 @@ def test_priority_filters_before_the_model(setup):
     # The recorded triage list is longer than the three kept items.
     assert result.status == "failed" and "invalid triage JSON" in result.reason
     assert len(options["transport"].requests) == 1
+
+
+
+def test_hanging_fetch_does_not_reserve(setup):
+    job, options = setup
+    domains, _ = gather_sources(job, options["config"])
+
+    def hang(host):
+        time.sleep(10)
+        return ["8.8.8.8"]
+
+    options["fetcher"] = SafeFetcher(
+        domains, hang, options["fetcher"].connector, options["clock"],
+        FetchLimits(timeout_seconds=0.25),
+    )
+    result = run_job(job, **options)
+    assert result.status == "failed"
+    assert options["transport"].requests == []
+    conn = options["conn"]
+    assert conn.execute("SELECT COUNT(*) FROM calls").fetchone()[0] == 0
+    assert conn.execute("SELECT COUNT(*) FROM reservations").fetchone()[0] == 0

@@ -1,13 +1,13 @@
 # ATLAS MVP test report
 
-Date: 21 November 2026 (Australia/Brisbane). Branch: `atlas-mvp`. Scope: milestones M1–M4, mocked M5 prep, and Mission 004 feed preparation. No live model calls, no merge to `main`, no deploy, and no scheduling were performed.
+Date: 21 November 2026 (Australia/Brisbane). Branch: `atlas-mvp`. Scope: milestones M1–M4, mocked M5 prep, Mission 004 feed preparation, and the review-feedback follow-up (crawl-delay, bounded DNS/HTTPS timeouts, SSRF/TLS tests, live-test environment research). No live model calls, no merge to `main`, no deploy, and no scheduling were performed.
 
 ## Offline test summary
 
 | Run | Result |
 |---|---|
-| `python -m pytest -q --disable-socket -p no:cacheprovider --cov=atlas --cov-fail-under=85` | **216 passed**, 0 failed, 0 skipped |
-| Same suite inside a network-less namespace (`unshare -rn`) | **216 passed**, 0 failed, 0 skipped |
+| `python -m pytest -q --disable-socket -p no:cacheprovider --cov=atlas --cov-fail-under=85` | **228 passed**, 0 failed, 0 skipped |
+| Same suite inside a network-less namespace (`unshare -rn`) | **228 passed**, 0 failed, 0 skipped |
 | Coverage | **92.47%** of `atlas` (goal 85%) |
 
 At backup commit `359ce6f`, `runner/` contained only a README, so there were no tests to run then.
@@ -21,20 +21,21 @@ At backup commit `359ce6f`, `runner/` contained only a README, so there were no 
 | `atlas/_fixtures.py` | 35 | 4 | 89% |
 | `atlas/approvals.py` | 71 | 1 | 99% |
 | `atlas/cli.py` | 138 | 6 | 96% |
-| `atlas/clock.py` | 12 | 0 | 100% |
-| `atlas/config.py` | 185 | 14 | 92% |
-| `atlas/fetch.py` | 233 | 28 | 88% |
-| `atlas/jobs.py` | 161 | 15 | 91% |
+| `atlas/clock.py` | 16 | 2 | 88% |
+| `atlas/config.py` | 188 | 14 | 93% |
+| `atlas/fetch.py` | 288 | 32 | 89% |
+| `atlas/jobs.py` | 163 | 15 | 91% |
 | `atlas/ledger.py` | 57 | 7 | 88% |
 | `atlas/limits.py` | 191 | 11 | 94% |
 | `atlas/money.py` | 12 | 0 | 100% |
-| `atlas/netsafe.py` | 75 | 9 | 88% |
+| `atlas/netsafe.py` | 80 | 9 | 89% |
 | `atlas/priority.py` | 33 | 0 | 100% |
 | `atlas/reconcile.py` | 18 | 0 | 100% |
 | `atlas/router.py` | 72 | 1 | 99% |
+| `atlas/throttle.py` | 36 | 2 | 94% |
 | `atlas/tools.py` | 160 | 13 | 92% |
 | `atlas/transport.py` | 125 | 7 | 94% |
-| **TOTAL** | **1581** | **119** | **92%** |
+| **TOTAL** | **1686** | **127** | **92%** |
 
 `__main__.py` is uncovered in-process (the CLI is exercised via `atlas.cli.main`; `python -m atlas --help` is tested as a subprocess). Lowest coverage remains `fetch.py`, `netsafe.py` and `ledger.py` at 88%.
 
@@ -60,7 +61,7 @@ Free HTTPS GETs only (curl/Python/`feedparser`). User-Agents: `AtlasBot/0.1` and
 | Feed | Result | HTTPS / TLS | Status / redirects | Type | Items | Newest (UTC) | Recent (≤14d) | Robots `*` and AtlasBot | Reliability (3 fetches) | ATLAS URL + public IP | Notes |
 |---|---|---|---|---|---:|---|---|---|---|---|---|
 | `https://masterbuilders.com.au/feed` | **Kept** as `…/feed/` | OK | 301 → `/feed/`, 200 | RSS 2.0, ~50 KB | 10 | 2026-11-20 | Yes | Allowed | 200/200/200; ~1.5–3.5 s; titles stable, body hash varies | Public `54.66.230.228`, valid | Leading newlines before `<?xml` make feedparser set `bozo`; items still parse. Use the trailing-slash URL. |
-| `https://architectureau.com/news/rss.xml` | **Kept** | OK | 200, no redirect | RSS 2.0, ~9 KB | 15 | 2026-11-18 | Yes | Allowed; `Crawl-delay: 5`; GPTBot/ClaudeBot/CCBot disallowed | 200/200/200; ~45–90 ms; identical hashes | Cloudflare IPs, valid | Behind Cloudflare, no challenge. ATLAS does not yet honour crawl-delay. |
+| `https://architectureau.com/news/rss.xml` | **Kept** | OK | 200, no redirect | RSS 2.0, ~9 KB | 15 | 2026-11-18 | Yes | Allowed; `Crawl-delay: 5`; GPTBot/ClaudeBot/CCBot disallowed | 200/200/200; ~45–90 ms; identical hashes | Cloudflare IPs, valid | Behind Cloudflare, no challenge. ATLAS now honours the 5s crawl-delay and allowlist `min_interval_s`. |
 | `https://eliteagent.com/feed` | **Kept** as `…/feed/` | OK | 301 → `/feed/`, 200 | RSS 2.0, ~990 KB | 100 | 2026-11-20 | Yes | Allowed | 200/200/200; ~1.4–1.9 s; identical hashes | Cloudflare IPs, valid | Category subfeeds 404. Just under the 1 MB default fetch cap; job `max_fetch_bytes` raised to 2 MB. |
 | `https://www.realestate.com.au/news/feed/` | **Dropped** | OK | 200 | RSS 2.0, ~710 KB | 50 | 2026-11-21 | Yes | Formal `*` allows the path; preamble prohibits automated access except general search engines | 200/200/200; consistent | Akamai IPs, valid | Dropped for the robots/ToS preamble and size. GPTBot and other AI crawlers are disallowed. |
 | `https://www.realestate.com.au/insights/feed/` | **Dropped** | OK | 200 | RSS 2.0, ~1.24 MB | 50 | 2026-11-17 | Yes | Same as above | 200/200/200; consistent | Akamai IPs, valid | Also exceeds the 1 MB default fetch cap. |
@@ -91,7 +92,7 @@ Tradie/construction: Master Builders Australia, ArchitectureAU, Sourceable.
 
 Real estate / property: Elite Agent, Australian Property Institute, The Fifth Estate.
 
-The job still needs PJ’s approval of these sources before any live run. ArchitectureAU’s 5-second crawl-delay is not implemented in the fetcher yet.
+The job still needs PJ’s approval of these sources before any live run. ArchitectureAU’s 5-second crawl-delay is now enforced (`min_interval_s` plus robots `Crawl-delay`).
 
 ## Keyword pre-filter (before any model call)
 
@@ -108,9 +109,42 @@ The job still needs PJ’s approval of these sources before any live run. Archit
 5. Redirect hops resolve DNS again and re-validate; the first hop and its robots fetch share one lookup. Connections pin the first validated IP. Host/SNI preservation is tested through a fake connector, not a live TLS session.
 6. A fetch deadline bounds the caller’s wait, but an in-flight blocking DNS or transport call may take longer to unwind.
 7. Live OpenRouter, the system resolver and the HTTPS connector refuse to run unless `ATLAS_ALLOW_LIVE=1`. CLI `run` exits 3 without it. `--mock-fixtures DIR` is the offline dry-run mode.
-8. `Crawl-delay` in robots.txt is not honoured (ArchitectureAU sets 5 seconds).
-9. This development box’s system DNS is a fake-IP (`198.18.0.1`) and would fail ATLAS IP checks. A future VPS with normal public DNS should not have that problem. Public DoH records for the kept hosts are ordinary global addresses.
+8. ~~`Crawl-delay` in robots.txt is not honoured.~~ **Fixed:** robots `Crawl-delay` and allowlist `min_interval_s` (ArchitectureAU = 5s) are honoured per host, persisted in SQLite, and shared across concurrent jobs. If the required wait would exceed the remaining fetch deadline, the source is skipped with `crawl_delay` rather than hammered.
+9. This development box’s system DNS is a fake-IP (`198.18.0.1`) and would fail ATLAS IP checks. The range is explicitly rejected (including IPv4-mapped form). TLS certificate verification is mandatory (`VERIFY_TLS = True`) and cannot be turned off in config. See the live-test environment section below.
 10. Provider-side OpenRouter key limits, and the first live run, remain manual approvals for PJ.
+
+
+## Review follow-up: crawl-delay and bounded timeouts
+
+- ArchitectureAU is configured with `min_interval_s: 5` in `config/allowlist.yaml`. The fetcher also honours `Crawl-delay` from the selected robots group. The effective interval is the maximum of the two.
+- Last-fetch timestamps are stored in the `host_fetches` SQLite table and reserved under `BEGIN IMMEDIATE`, so two jobs cannot both fetch the same host inside the interval. Tests use an injectable clock (no real 5-second waits).
+- DNS lookups run in a worker with a hard `Queue.get` deadline. HTTPS connect/read use the remaining total deadline as the httpx timeout, and a stalled transport is covered by the same overall fetch deadline. Tests with a hanging resolver and a stalling connector return `FetchBlocked("timeout")` in well under 1.2s for a 0.3s budget. A timed-out gather creates no model `calls` or `reservations`.
+- Remaining limitation: a hung OS `getaddrinfo` or a stuck TLS handshake in a daemon thread **cannot be killed**. The caller still returns a timeout, but the thread may linger until the OS call finishes. That does not leak a spend reservation.
+
+## First live test: where to run it (research only, nothing set up)
+
+This box is **not** suitable for the first live run: `getaddrinfo` returns `198.18.0.1` (RFC 2544 / proxy fake-IP). ATLAS correctly rejects that address. A DoH lookup whose answers are still passed through `validate_ip` would be a legitimate way to *resolve* names without weakening SSRF checks, but egress from this box still goes through the proxy. Pinning a connection to a public IP would likely still be tunnelled, and may fail if the proxy only intercepts the fake-IP range. That is a connectivity question, not a reason to allowlist `198.18.0.0/15` or to disable TLS verification. Recommendation: do not use this box for the first live test.
+
+PJ works from an iPhone and has not pointed to a home always-on PC, so that option is unverified and is not recommended unless PJ has one.
+
+Ranked options (no accounts or machines were created):
+
+| Rank | Environment | Cost | DNS | Recommendation |
+|---|---|---|---|---|
+| 1 | GitHub Actions hosted `ubuntu-latest` on the private repo, **manual `workflow_dispatch` only** | Included compute is **US$12/month on GitHub Free** and **US$18 on Pro** ([official product usage](https://docs.github.com/en/billing/reference/product-usage-included), current as of 21 Nov 2026). Standard Linux is **US$0.006/minute** ([runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)), so the Free allowance is about 2,000 minutes. One short live job should cost a few cents of that allowance if a budget is set to stop at the included amount. | Normal public DNS on GitHub-hosted runners. | **Preferred**, but only after PJ approves the items below. No workflow was added in this branch. |
+| 2 | A free-tier cloud VM PJ already owns, or a new Oracle Cloud Always Free / GCP e2-micro instance | Listed as always-free, but sign-up often needs a credit card and overage is possible. Still “new infrastructure”. | Usually normal DNS. | Only if PJ prefers not to put an OpenRouter key in GitHub Secrets. Needs a separate infrastructure approval. Not set up. |
+| 3 | Cursor / this development box | Already paid as part of the existing environment. | Fake-IP DNS; live ATLAS fetch would be blocked. DoH-for-resolution does not fix proxy egress. | Not suitable. |
+| — | Cloudflare Workers | Free/paid Workers plans exist. | N/A | Unsuitable for the Python/SQLite runner, as previously reported. |
+
+**Recommendation:** after explicit approval, run the first live weekly-brief test once on a GitHub-hosted Ubuntu runner with `workflow_dispatch` (no cron), spending caps still US$0.30 / US$1 / US$20, and a GitHub billing budget that **stops usage when the included compute is reached**.
+
+PJ would need to approve, before anyone sets this up:
+
+1. Adding a **manual** GitHub Actions workflow to the private repo (no schedule).
+2. Storing the existing OpenRouter key as a **GitHub Actions secret** (new credential placement).
+3. Using the included Actions compute (Free US$12 or Pro US$18 per month) and turning on a stop-at-budget limit so a runaway workflow cannot bill extra.
+4. The live run itself (still not authorised).
+5. Not approving: paid VPS, automatic scheduling, or any weakening of SSRF/TLS checks.
 
 ## What this branch does not include
 

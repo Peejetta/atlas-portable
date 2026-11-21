@@ -16,6 +16,7 @@ from atlas.netsafe import DomainRule, UnsafeAddress, validate_ip, validate_url
     "203.0.113.1", "2001:db8::1", "3fff::1", "::ffff:127.0.0.1", "::ffff:169.254.169.254",
     "2002:7f00:1::", "64:ff9b::a9fe:a9fe", "64:ff9b:1::1",
     "2001:0:808:808:0:0:f5ff:fffe", "2001:0:a00:1:0:0:f7f7:f7f7", "fe80::1%eth0",
+    "198.18.0.1", "198.19.1.1",
 ])
 def test_unsafe_addresses(address):
     with pytest.raises(UnsafeAddress):
@@ -221,3 +222,141 @@ def test_relative_robots_redirect_is_pinned_and_checked():
         fake.fetcher().fetch("https://news.example/private")
     assert [req.url.path for req in fake.requests] == ["/robots.txt", "/rules"]
     assert fake.lookups == ["news.example", "news.example"]
+
+
+import inspect
+import time
+from contextlib import closing
+from pathlib import Path
+
+from atlas.fetch import VERIFY_TLS, https_connector, system_resolver
+from atlas.ledger import connect
+from atlas.throttle import HostCooldown
+
+
+class AdvanceClock:
+    def __init__(self, start=None):
+        self.current = start or datetime(2026, 11, 21, tzinfo=UTC)
+        self.slept = []
+
+    def now(self):
+        return self.current
+
+    def sleep(self, seconds: float):
+        self.slept.append(seconds)
+        self.current += timedelta(seconds=seconds)
+
+
+def test_benchmark_and_proxy_fake_ips_are_rejected():
+    for address in ("198.18.0.1", "198.19.255.255", "::ffff:198.18.0.1"):
+        with pytest.raises(UnsafeAddress):
+            validate_ip(address)
+
+
+def test_tls_verification_cannot_be_disabled():
+    assert VERIFY_TLS is True
+    source = inspect.getsource(https_connector)
+    assert "verify=VERIFY_TLS" in source
+    assert "verify=False" not in source
+    assert "verify=VERIFY_TLS" in inspect.getsource(https_connector)
+    # There is no configuration switch that turns verification off.
+    root = Path(__file__).resolve().parents[1] / "atlas"
+    for path in root.glob("*.py"):
+        text = path.read_text()
+        assert "verify=False" not in text
+        assert "VERIFY_TLS = False" not in text
+        assert "ssl=False" not in text
+    # Live resolver and connector still refuse to run without the live flag.
+    with pytest.raises(FetchBlocked, match="live_disabled"):
+        system_resolver("example.com")
+
+
+def test_crawl_delay_and_min_interval_use_fake_clock(tmp_path):
+    clock = AdvanceClock()
+    robots = b"User-agent: *\nCrawl-delay: 5\nDisallow:\n"
+    fake = Fake({"/robots.txt": reply(200, (robots,), **{"content-type": "text/plain"})})
+    with closing(connect(tmp_path / "ledger.sqlite")) as conn:
+        cooldown = HostCooldown(conn, clock)
+        fetcher = SafeFetcher(
+            [DomainRule("news.example", min_interval_s=5)],
+            fake.resolver, fake.connector, clock, cooldown=cooldown,
+        )
+        first = fetcher.fetch("https://news.example/feed")
+        assert first.body == b"hello"
+        # robots.txt is the first request (interval 0 until a last-fetch exists),
+        # the document request must wait the five-second minimum.
+        assert clock.slept
+        assert sum(clock.slept) == pytest.approx(5, abs=0.06)
+        second_start = clock.now()
+        fetcher.fetch("https://news.example/other")
+        assert (clock.now() - second_start).total_seconds() == pytest.approx(5, abs=0.06)
+
+
+def test_crawl_delay_skips_when_wait_exceeds_deadline(tmp_path):
+    clock = AdvanceClock()
+    with closing(connect(tmp_path / "ledger.sqlite")) as conn:
+        cooldown = HostCooldown(conn, clock)
+        fake = Fake()
+        long = SafeFetcher(
+            [DomainRule("news.example", min_interval_s=5)],
+            fake.resolver, fake.connector, clock,
+            FetchLimits(timeout_seconds=15), cooldown,
+        )
+        long.fetch("https://news.example/")
+        short = SafeFetcher(
+            [DomainRule("news.example", min_interval_s=5)],
+            fake.resolver, fake.connector, clock,
+            FetchLimits(timeout_seconds=2), cooldown,
+        )
+        before = len(fake.requests)
+        with pytest.raises(FetchBlocked, match="crawl_delay"):
+            short.fetch("https://news.example/again")
+        assert [request.url.path for request in fake.requests[before:]] == []
+
+
+def test_concurrent_jobs_share_host_cooldown(tmp_path):
+    clock = AdvanceClock()
+    path = tmp_path / "ledger.sqlite"
+    with closing(connect(path)) as first_conn, closing(connect(path)) as second_conn:
+        first, second = HostCooldown(first_conn, clock), HostCooldown(second_conn, clock)
+        deadline = clock.now() + timedelta(seconds=30)
+        assert first.claim("news.example", 5, deadline) == 0
+        wait = second.claim("news.example", 5, deadline)
+        assert wait == pytest.approx(5)
+        with pytest.raises(FetchBlocked, match="crawl_delay"):
+            first.claim("news.example", 5, clock.now() + timedelta(seconds=2))
+
+
+def test_hanging_dns_times_out_within_deadline():
+    def hang(host):
+        time.sleep(10)
+        return ["8.8.8.8"]
+
+    fake = Fake(resolve=hang)
+    start = time.perf_counter()
+    with pytest.raises(FetchBlocked, match="timeout"):
+        fake.fetcher(limits=FetchLimits(timeout_seconds=0.3)).fetch("https://news.example/")
+    elapsed = time.perf_counter() - start
+    assert elapsed < 1.2
+    assert fake.requests == []
+
+
+def test_stalling_transport_times_out_within_deadline():
+    class Stall:
+        def resolver(self, host):
+            return ["8.8.8.8"]
+
+        @contextmanager
+        def connector(self, request):
+            time.sleep(10)
+            yield reply()
+
+    stall = Stall()
+    start = time.perf_counter()
+    with pytest.raises(FetchBlocked, match="timeout"):
+        SafeFetcher(
+            ["news.example"], stall.resolver, stall.connector,
+            limits=FetchLimits(timeout_seconds=0.3),
+        ).fetch("https://news.example/")
+    elapsed = time.perf_counter() - start
+    assert elapsed < 1.2

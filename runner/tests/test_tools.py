@@ -3,7 +3,7 @@ import json
 import os
 import sqlite3
 from dataclasses import replace
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -19,8 +19,14 @@ FIXTURES = Path(__file__).parent / "fixtures"
 
 
 class FixedClock:
+    def __init__(self):
+        self.current = datetime(2026, 11, 21, tzinfo=UTC)
+
     def now(self):
-        return datetime(2026, 11, 21, tzinfo=UTC)
+        return self.current
+
+    def sleep(self, seconds: float):
+        self.current = self.current + timedelta(seconds=seconds)
 
 
 @pytest.fixture

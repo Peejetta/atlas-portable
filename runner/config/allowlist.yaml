@@ -4,7 +4,11 @@
 # PJ should still review and approve these sources before the first live run.
 # Placeholder TechCrunch and HousingWire feeds have been removed.
 tradie_ai:
-  domains: [masterbuilders.com.au, architectureau.com, sourceable.net]
+  domains:
+    - masterbuilders.com.au
+    - domain: architectureau.com
+      min_interval_s: 5
+    - sourceable.net
   feeds:
     - https://masterbuilders.com.au/feed/
     - https://architectureau.com/news/rss.xml

@@ -130,3 +130,22 @@ def test_invalid_job_priorities(tmp_path, block):
     path.write_text(JOB + block)
     with pytest.raises(ConfigError):
         load_job(path, load_limits(CONFIG / "limits.yaml"))
+
+
+
+def test_allowlist_min_interval():
+    from atlas.config import load_allowlist
+    groups = load_allowlist(CONFIG / "allowlist.yaml")
+    rules = {rule.domain: rule.min_interval_s for rule in groups["tradie_ai"].domains}
+    assert rules["architectureau.com"] == 5
+    assert rules["masterbuilders.com.au"] == 0
+
+
+def test_invalid_min_interval(tmp_path):
+    from atlas.config import load_allowlist
+    path = tmp_path / "allowlist.yaml"
+    path.write_text(
+        "news:\n  domains: [{domain: example.com, min_interval_s: -1}]\n  feeds: []\n"
+    )
+    with pytest.raises(ConfigError):
+        load_allowlist(path)

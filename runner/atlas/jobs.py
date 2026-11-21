@@ -12,6 +12,7 @@ from uuid import uuid4
 from .clock import Clock, brisbane_day_key
 from .config import ConfigError, Job, Limits, Models, SourceGroup
 from .fetch import FetchBlocked, FetchLimits, SafeFetcher
+from .throttle import HostCooldown
 from .priority import prioritise
 from .limits import BudgetBlocked, BudgetGuard
 from .netsafe import DomainRule
@@ -187,8 +188,14 @@ def run_job(
             max_bytes=max(fetcher.limits.max_bytes, job.max_fetch_bytes),
             timeout_seconds=fetcher.limits.timeout_seconds,
         )
-        if fetcher.allowlist != domains or fetcher.limits != limits:
-            fetcher = SafeFetcher(domains, fetcher.resolver, fetcher.connector, clock, limits)
+        cooldown = fetcher.cooldown or HostCooldown(conn, clock)
+        if (
+            fetcher.allowlist != domains or fetcher.limits != limits
+            or fetcher.cooldown is not cooldown
+        ):
+            fetcher = SafeFetcher(
+                domains, fetcher.resolver, fetcher.connector, clock, limits, cooldown,
+            )
         registry = ToolRegistry(job, run_id, conn, fetcher, config.root,
                                 feeds=feeds, step=gather, clock=clock, cumulative_rss_bytes=True)
         _gathered, items = _gather(

@@ -14,7 +14,7 @@ class UnsafeAddress(ValueError):
 _NAT64 = ipaddress.IPv6Network("64:ff9b::/96")
 _LOCAL_NAT64 = ipaddress.IPv6Network("64:ff9b:1::/48")
 # Keep these special-use checks consistent across ipaddress versions.
-_SPECIAL_V4 = tuple(map(ipaddress.IPv4Network, ("192.0.0.0/24", "192.88.99.0/24")))
+_SPECIAL_V4 = tuple(map(ipaddress.IPv4Network, ("192.0.0.0/24", "192.88.99.0/24", "198.18.0.0/15")))
 _SPECIAL_V6 = tuple(map(ipaddress.IPv6Network, (
     "100::/64", "100:0:0:1::/64", "2001::/23", "2001:db8::/32",
     "3fff::/20", "fec0::/10",
@@ -72,9 +72,14 @@ class DomainRule:
     domain: str
     include_subdomains: bool = False
     ports: tuple[int, ...] = (443,)
+    min_interval_s: float = 0
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "domain", normalize_domain(self.domain))
+        interval = self.min_interval_s
+        if type(interval) not in (int, float) or not 0 <= interval < float("inf"):
+            raise UnsafeAddress("invalid_interval")
+        object.__setattr__(self, "min_interval_s", float(interval))
 
 
 def validate_url(url: str, allowlist: Iterable[DomainRule | str]) -> SplitResult:
