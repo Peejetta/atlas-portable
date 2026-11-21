@@ -50,7 +50,8 @@ def test_ledger_schema_and_rollback(guard):
             "reservation_usd_micro status provider_generation_id client_request_id ts"
         ),
         "reservations": "id run_id call_id usd_micro state created_at settled_at",
-        "tool_calls": "id run_id tool target bytes ok ts",
+        "tool_calls": "id run_id tool target bytes ok ts blocked_reason",
+        "tool_hops": "tool_call_id hop target",
         "approvals": "id run_id kind payload_json status created_at decided_at",
         "flags": "key value",
     }

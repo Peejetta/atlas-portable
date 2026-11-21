@@ -51,7 +51,14 @@ CREATE TABLE IF NOT EXISTS tool_calls (
     target TEXT NOT NULL,
     bytes INTEGER NOT NULL,
     ok INTEGER NOT NULL,
-    ts TEXT NOT NULL
+    ts TEXT NOT NULL,
+    blocked_reason TEXT
+);
+CREATE TABLE IF NOT EXISTS tool_hops (
+    tool_call_id INTEGER NOT NULL REFERENCES tool_calls(id),
+    hop INTEGER NOT NULL,
+    target TEXT NOT NULL,
+    PRIMARY KEY (tool_call_id, hop)
 );
 CREATE TABLE IF NOT EXISTS approvals (
     id INTEGER PRIMARY KEY,
@@ -80,6 +87,11 @@ def connect(path: str | Path) -> sqlite3.Connection:
         conn.execute("PRAGMA journal_mode = WAL")
         conn.execute("PRAGMA foreign_keys = ON")
         conn.executescript(_SCHEMA)
+        if not any(row["name"] == "blocked_reason" for row in conn.execute("PRAGMA table_info(tool_calls)")):
+            with immediate(conn):
+                columns = {row["name"] for row in conn.execute("PRAGMA table_info(tool_calls)")}
+                if "blocked_reason" not in columns:
+                    conn.execute("ALTER TABLE tool_calls ADD COLUMN blocked_reason TEXT")
     except BaseException:
         conn.close()
         raise

@@ -9,6 +9,7 @@ from typing import Any
 import yaml
 
 from .money import MICRO_PER_USD
+from .netsafe import DomainRule, UnsafeAddress, validate_url
 
 
 class ConfigError(ValueError):
@@ -203,3 +204,38 @@ def load_job(path: str | Path, limits: Limits, models: Models | None = None) -> 
         _integer(caps["max_fetch_bytes"], "max_fetch_bytes"), approval["external_actions"],
         max_tier, allow_fallback,
     )
+
+
+@dataclass(frozen=True)
+class SourceGroup:
+    domains: tuple[DomainRule, ...]
+    feeds: tuple[str, ...]
+
+
+def load_allowlist(path: str | Path) -> dict[str, SourceGroup]:
+    groups = {}
+    for name, raw in _named_mapping(_read(path), "allowlist").items():
+        group = _mapping(raw, name, "domains feeds")
+        if not isinstance(group["domains"], list):
+            raise ConfigError("domains must be a list")
+        rules = []
+        try:
+            for entry in group["domains"]:
+                if isinstance(entry, str):
+                    rules.append(DomainRule(entry))
+                    continue
+                row = _mapping(entry, "domain", "domain", "include_subdomains ports")
+                subdomains = row.get("include_subdomains", False)
+                ports = row.get("ports", [443])
+                if type(subdomains) is not bool or not isinstance(ports, list) or not ports:
+                    raise ConfigError("invalid domain options")
+                if any(_integer(port, "port", 1) > 65535 for port in ports):
+                    raise ConfigError("port exceeds 65535")
+                rules.append(DomainRule(_string(row["domain"], "domain"), subdomains, tuple(ports)))
+            feeds = tuple(
+                validate_url(feed, rules).geturl() for feed in _strings(group["feeds"], "feeds")
+            )
+        except UnsafeAddress as exc:
+            raise ConfigError(f"invalid allowlist in {name}: {exc}") from None
+        groups[name] = SourceGroup(tuple(rules), feeds)
+    return groups

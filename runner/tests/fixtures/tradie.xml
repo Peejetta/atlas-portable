@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Workshop Dispatch</title>
+    <link>https://news.example/</link>
+    <description>Tools for small workshops</description>
+    <item>
+      <title>Digital quoting reaches small workshops</title>
+      <link>https://news.example/quoting</link>
+      <pubDate>Fri, 20 Nov 2026 01:00:00 GMT</pubDate>
+      <description><![CDATA[<p>A new <strong>quote template</strong> cuts admin time.</p>]]></description>
+    </item>
+    <item>
+      <title>Mobile scheduling update</title>
+      <link>https://news.example/scheduling</link>
+      <description>Schedule changes now sync between devices.</description>
+    </item>
+  </channel>
+</rss>
