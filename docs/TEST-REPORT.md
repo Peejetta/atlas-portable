@@ -160,7 +160,7 @@ The first live weekly-brief run still needs PJ’s explicit approval, a reviewed
 Added `.github/workflows/atlas-live-test.yml` on `atlas-mvp` only (not merged to `main`). Setup instructions are in `docs/LIVE-TEST-SETUP.md`.
 
 - Trigger is `workflow_dispatch` only, with a fixed job-name allowlist. No push, pull_request, or cron triggers.
-- Permissions are `contents: read` only. upload-artifact uses the runner's runtime token, so no `actions: write` is needed.
+- Permissions are `contents: read` and `actions: read` (read-only, for the 24-hour one-run guard). 234 tests pass offline.
 - Concurrency group `atlas-live` with `cancel-in-progress: false`. Job timeout is 10 minutes.
 - Actions are pinned by full commit SHA. `persist-credentials: false`. pip installs with `--require-hashes` from `runner/requirements-ci.txt`.
 - Offline pytest runs first. The live step is skipped if tests fail. `ATLAS_ALLOW_LIVE=1` and `OPENROUTER_API_KEY` (from `secrets.ATLAS_OPENROUTER_DEV_KEY`) are set only on the live step. Caps remain US$0.30 / US$1 / US$20 from `limits.yaml`.

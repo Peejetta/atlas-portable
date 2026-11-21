@@ -12,11 +12,12 @@ on:
         options:
           - tai_weekly_tradie_ai_brief
 
-# contents: read only (approved minimum). upload-artifact authenticates with the
-# runner's own runtime token, not GITHUB_TOKEN, so no actions: write is needed.
-# No contents: write, so this workflow cannot push commits.
+# Read-only permissions. contents: read for checkout; actions: read only so the
+# 24-hour guard can list earlier runs of this workflow. upload-artifact uses the
+# runner's own runtime token, so no write permission of any kind is granted.
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: atlas-live
@@ -36,6 +37,29 @@ jobs:
           set -euo pipefail
           if [ "${GITHUB_REF}" != "refs/heads/atlas-mvp" ]; then
             echo "Refused: this workflow may only run on atlas-mvp (got ${GITHUB_REF})." >&2
+            exit 1
+          fi
+
+      - name: Guard one live run per 24 hours
+        timeout-minutes: 1
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +x
+          set -euo pipefail
+          # Concurrency stops parallel runs but a queued dispatch would still run
+          # after the first finishes. Refuse re-runs, and refuse if any EARLIER run
+          # of this workflow was created in the last 24 hours (any outcome).
+          if [ "${GITHUB_RUN_ATTEMPT}" != "1" ]; then
+            echo "Refused: re-runs are not allowed for live tests." >&2
+            exit 1
+          fi
+          since=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          recent=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/atlas-live-test.yml/runs?per_page=50" \
+            --jq "[.workflow_runs[] | select(.run_number < ${GITHUB_RUN_NUMBER}) | select(.created_at >= \"${since}\")] | length")
+          if [ "${recent}" != "0" ]; then
+            echo "Refused: another live-test run started in the last 24 hours." >&2
             exit 1
           fi
 

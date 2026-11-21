@@ -47,7 +47,7 @@ def test_triggers_are_workflow_dispatch_only():
 def test_permissions_timeout_and_concurrency():
     _text, data = _load()
     assert data["permissions"]["contents"] == "read"
-    assert data["permissions"] == {"contents": "read"}
+    assert data["permissions"] == {"contents": "read", "actions": "read"}
     assert data["concurrency"] == {
         "group": "atlas-live",
         "cancel-in-progress": False,
@@ -105,3 +105,23 @@ def test_guards_live_flag_and_no_secret_echo():
         assert "OPENROUTER_API_KEY" not in env
         assert "ATLAS_ALLOW_LIVE" not in env
         assert "ATLAS_OPENROUTER_DEV_KEY" not in str(env)
+
+
+
+def test_24h_guard_precedes_checkout_and_secret_use():
+    _, data = _load()
+    steps = data["jobs"]["live-test"]["steps"]
+    names = [st.get("name", "") for st in steps]
+    g = names.index("Guard one live run per 24 hours")
+    assert g < names.index("Check out repository")
+    guard = steps[g]
+    assert set(guard["env"]) == {"GH_TOKEN"}
+    run = guard["run"]
+    assert "GITHUB_RUN_ATTEMPT" in run and "24 hours ago" in run
+    assert "run_number < ${GITHUB_RUN_NUMBER}" in run
+    # no step before or at the guard sees the OpenRouter secret
+    for st in steps[: g + 1]:
+        assert "ATLAS_OPENROUTER_DEV_KEY" not in str(st)
+    # actions permission is read-only, never write
+    assert data["permissions"].get("actions") == "read"
+    assert "write" not in str(data["permissions"])

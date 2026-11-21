@@ -176,8 +176,13 @@ a separate approval. The first live run itself is still not approved.
 
 - Trigger: `workflow_dispatch` only, with a fixed job-name allowlist
   (no free-text reaching the shell).
-- Permissions: `contents: read` only. upload-artifact uses the runner's
-  runtime token, so no `actions: write` is needed.
+- Permissions: `contents: read` and `actions: read` (read-only; the 24-hour
+  guard lists earlier runs). No write permission of any kind.
+- Guard: refuses re-runs and refuses if an earlier run of this workflow was
+  created in the last 24 hours, so a queued second dispatch cannot go live.
+- Note: on GitHub-hosted runners the SQLite ledger is fresh each run, so the
+  daily/monthly ATLAS caps do not persist between runs; the OpenRouter dev-key
+  credit limit (US$2) is the cross-run hard stop until ledger persistence lands.
 - Concurrency group `atlas-live` with `cancel-in-progress: false`
   (a second live run waits; it does not cancel the first).
 - Job timeout 10 minutes, plus shorter step timeouts.
