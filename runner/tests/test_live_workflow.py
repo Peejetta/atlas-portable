@@ -108,20 +108,30 @@ def test_guards_live_flag_and_no_secret_echo():
 
 
 
-def test_24h_guard_precedes_checkout_and_secret_use():
-    _, data = _load()
+def test_24h_guard_runs_after_checkout_before_secrets():
+    text, data = _load()
     steps = data["jobs"]["live-test"]["steps"]
     names = [st.get("name", "") for st in steps]
-    g = names.index("Guard one live run per 24 hours")
-    assert g < names.index("Check out repository")
-    guard = steps[g]
-    assert set(guard["env"]) == {"GH_TOKEN"}
-    run = guard["run"]
-    assert "GITHUB_RUN_ATTEMPT" in run and "24 hours ago" in run
-    assert "run_number < ${GITHUB_RUN_NUMBER}" in run
-    # no step before or at the guard sees the OpenRouter secret
-    for st in steps[: g + 1]:
+    checkout = names.index("Check out repository")
+    guard_i = names.index("Guard one live run per 24 hours")
+    setup = names.index("Set up Python")
+    install = names.index("Install hashed dependencies")
+    live = names.index("Guard secret and run ATLAS job")
+    assert checkout < guard_i < setup < install < live
+    guard = steps[guard_i]
+    assert set(guard["env"]) == {"GITHUB_TOKEN", "ATLAS_WORKFLOW_FILE"}
+    assert guard["env"]["ATLAS_WORKFLOW_FILE"] == "atlas-live-test.yml"
+    assert "github.token" in str(guard["env"]["GITHUB_TOKEN"])
+    assert "live_guard.py" in guard["run"]
+    assert "gh api" not in text
+    assert "GH_TOKEN" not in text
+    # no step at or before the 24h guard sees the OpenRouter secret
+    for st in steps[: guard_i + 1]:
         assert "ATLAS_OPENROUTER_DEV_KEY" not in str(st)
-    # actions permission is read-only, never write
-    assert data["permissions"].get("actions") == "read"
+        assert "OPENROUTER_API_KEY" not in str(st)
+        assert "ATLAS_ALLOW_LIVE" not in str(st)
+    assert data["permissions"] == {"contents": "read", "actions": "read"}
     assert "write" not in str(data["permissions"])
+    # no write permission anywhere in the workflow
+    assert "actions: write" not in text
+    assert "contents: write" not in text

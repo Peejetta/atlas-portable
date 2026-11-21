@@ -160,14 +160,16 @@ The first live weekly-brief run still needs PJ’s explicit approval, a reviewed
 Added `.github/workflows/atlas-live-test.yml` on `atlas-mvp` only (not merged to `main`). Setup instructions are in `docs/LIVE-TEST-SETUP.md`.
 
 - Trigger is `workflow_dispatch` only, with a fixed job-name allowlist. No push, pull_request, or cron triggers.
-- Permissions are `contents: read` and `actions: read` (read-only, for the 24-hour one-run guard). 234 tests pass offline.
+- Permissions are `contents: read` and `actions: read` only (no write). 270 offline tests pass (`--disable-socket` and `unshare -rn`), coverage 92.47% of `atlas`.
 - Concurrency group `atlas-live` with `cancel-in-progress: false`. Job timeout is 10 minutes.
-- Actions are pinned by full commit SHA. `persist-credentials: false`. pip installs with `--require-hashes` from `runner/requirements-ci.txt`.
-- Offline pytest runs first. The live step is skipped if tests fail. `ATLAS_ALLOW_LIVE=1` and `OPENROUTER_API_KEY` (from `secrets.ATLAS_OPENROUTER_DEV_KEY`) are set only on the live step. Caps remain US$0.30 / US$1 / US$20 from `limits.yaml`.
-- Guards refuse a ref other than `refs/heads/atlas-mvp` and refuse an empty secret. Scripts use `set +x` and do not echo the environment.
+- The 24-hour one-run guard is `.github/scripts/live_guard.py` (stdlib only). It runs after checkout (`persist-credentials: false`) and before setup-python, pip, or the OpenRouter secret, using the ephemeral `github.token` only in that step. It paginates every run of this workflow, including queued, failed and cancelled, excludes the current run by id, refuses re-runs, and fails closed on API errors, timeouts, bad JSON, missing fields or incomplete pagination. Offline tests cover a queued second dispatch, API failures and multi-page results.
+- Actions are pinned by full commit SHA. pip installs with `--require-hashes` from `runner/requirements-ci.txt`.
+- Offline pytest runs first. The live step is skipped if tests fail. `ATLAS_ALLOW_LIVE=1` and `OPENROUTER_API_KEY` (from `secrets.ATLAS_OPENROUTER_DEV_KEY`) are set only on the live step.
+- **Spending caps on Actions:** each runner starts with a fresh SQLite ledger, so the ATLAS daily (US$1) and monthly (US$20) caps currently reset between runs. Only the US$0.30 per-run cap holds for a single run. The US$2 lifetime OpenRouter `atlas-dev` key limit is the independent provider-side safeguard. A persistent-ledger proposal is in `docs/PERSISTENT-LEDGER-PROPOSAL.md`.
+- Guards also refuse a ref other than `refs/heads/atlas-mvp` and an empty secret. Scripts use `set +x` and do not echo the environment.
 - Artifact and job summary are the brief markdown plus `atlas spend` ledger summary only.
 
-Static checks: `runner/tests/test_live_workflow.py` asserts triggers, permissions, timeout, concurrency, SHA pins, and secret isolation. `actionlint` v1.7.12 reported no findings on the workflow file.
+Static checks: `runner/tests/test_live_workflow.py` asserts triggers, exact read-only permissions, timeout, concurrency, SHA pins, secret isolation and guard step order. `runner/tests/test_live_guard.py` covers the 24-hour guard. `actionlint` v1.7.12 reported no findings on the workflow file.
 
 This work did **not** store a GitHub secret, trigger the workflow, merge to `main`, deploy, or enable scheduling.
 

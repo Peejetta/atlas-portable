@@ -13,8 +13,8 @@ on:
           - tai_weekly_tradie_ai_brief
 
 # Read-only permissions. contents: read for checkout; actions: read only so the
-# 24-hour guard can list earlier runs of this workflow. upload-artifact uses the
-# runner's own runtime token, so no write permission of any kind is granted.
+# 24-hour guard can list earlier runs of this workflow via github.token.
+# No write permission of any kind is granted.
 permissions:
   contents: read
   actions: read
@@ -40,34 +40,25 @@ jobs:
             exit 1
           fi
 
-      - name: Guard one live run per 24 hours
-        timeout-minutes: 1
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set +x
-          set -euo pipefail
-          # Concurrency stops parallel runs but a queued dispatch would still run
-          # after the first finishes. Refuse re-runs, and refuse if any EARLIER run
-          # of this workflow was created in the last 24 hours (any outcome).
-          if [ "${GITHUB_RUN_ATTEMPT}" != "1" ]; then
-            echo "Refused: re-runs are not allowed for live tests." >&2
-            exit 1
-          fi
-          since=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
-          recent=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/atlas-live-test.yml/runs?per_page=50" \
-            --jq "[.workflow_runs[] | select(.run_number < ${GITHUB_RUN_NUMBER}) | select(.created_at >= \"${since}\")] | length")
-          if [ "${recent}" != "0" ]; then
-            echo "Refused: another live-test run started in the last 24 hours." >&2
-            exit 1
-          fi
-
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 2
         with:
           persist-credentials: false
+
+      # Runs after checkout so the reviewed, unit-tested script is present, and
+      # before setup-python, pip, or any step that receives the OpenRouter secret.
+      # ubuntu-latest already has Python 3; the script is stdlib-only.
+      - name: Guard one live run per 24 hours
+        timeout-minutes: 1
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ATLAS_WORKFLOW_FILE: atlas-live-test.yml
+        run: |
+          set +x
+          set -euo pipefail
+          python3 .github/scripts/live_guard.py
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

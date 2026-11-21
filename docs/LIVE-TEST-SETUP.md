@@ -176,15 +176,27 @@ a separate approval. The first live run itself is still not approved.
 
 - Trigger: `workflow_dispatch` only, with a fixed job-name allowlist
   (no free-text reaching the shell).
-- Permissions: `contents: read` and `actions: read` (read-only; the 24-hour
-  guard lists earlier runs). No write permission of any kind.
-- Guard: refuses re-runs and refuses if an earlier run of this workflow was
-  created in the last 24 hours, so a queued second dispatch cannot go live.
-- Note: on GitHub-hosted runners the SQLite ledger is fresh each run, so the
-  daily/monthly ATLAS caps do not persist between runs; the OpenRouter dev-key
-  credit limit (US$2) is the cross-run hard stop until ledger persistence lands.
-- Concurrency group `atlas-live` with `cancel-in-progress: false`
-  (a second live run waits; it does not cancel the first).
+- Permissions: `contents: read` and `actions: read` only. No write
+  permission of any kind.
+- 24-hour guard: after checkout (so the reviewed script
+  `.github/scripts/live_guard.py` is present) and before setup-python,
+  pip, or the OpenRouter secret. It uses the ephemeral `github.token`
+  only in that step, lists every run of this workflow (paginated,
+  every status including queued, failed and cancelled) and fails
+  closed on API errors. It never rejects the current run. A later
+  queued dispatch cannot block the earlier run; when that later run
+  starts, it is refused. Re-runs (`run_attempt != 1`) are refused.
+  Concurrency group `atlas-live` with `cancel-in-progress: false` is
+  kept: overlapping runs still wait, and the guard then stops a
+  second live test inside 24 hours.
+- Spending caps on GitHub-hosted runners: each job starts with a
+  **fresh SQLite ledger**, so the ATLAS **daily (US$1) and monthly
+  (US$20) caps currently reset between Actions runs**. Only the
+  **US$0.30 per-run cap** is enforced for that run. The US$2
+  **lifetime** credit limit on the dedicated OpenRouter `atlas-dev`
+  key is the independent provider-side safeguard across runs. See
+  `docs/PERSISTENT-LEDGER-PROPOSAL.md` before any recurring or
+  scheduled operation.
 - Job timeout 10 minutes, plus shorter step timeouts.
 - Actions pinned by full commit SHA; `persist-credentials: false`.
 - Dependencies installed with `pip --require-hashes`.
