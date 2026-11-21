@@ -1,7 +1,7 @@
 # Google Business Profile: That AI Bloke
 
 ## Basics
-- Business name: That AI Bloke (registered business name, matches ABN 37 114 585 890)
+- Business name: That AI Bloke (registered business name, matches ABN <ABN_REDACTED>)
 - Primary category: Business management consultant
 - Secondary categories: Computer consultant, Business administration service
 - (Each one is on the 2026 GBP category lists at daltonluka.com and localdominator.co. Type it in and pick it from Google's dropdown, because Google won't let you create your own.)

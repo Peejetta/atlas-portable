@@ -1,7 +1,7 @@
 # m4lkxx Grok Bot setup article — what applies to us
 
 Date: Thursday, 19 Nov 2026 (Australia/Brisbane)
-Source: [@m4lkxx, "Grok Bot: 6 Bots, 200+ Agents, a Smaller Bill (Full Setup)"](https://x.com/m4lkxx/status/2115775972536434946)
+Source: [[X-HANDLE-REDACTED], "Grok Bot: 6 Bots, 200+ Agents, a Smaller Bill (Full Setup)"]([X-POST-REDACTED])
 Status: read-only comparison. No routine, bot, or file outside `/workspace/scout` was changed, and no bot was messaged.
 
 ## 2-line summary

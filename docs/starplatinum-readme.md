@@ -52,7 +52,7 @@ This repository contains the core code that determines which posts a viewer sees
 Notable updates:
 
 - **How weights work.** There's a common misconception about how weights related to actions (e.g. Like, Share, Block, Report, etc) work in ranking. The weights scale the predicted probabilities of such actions (or predicted continuous values, e.g. dwell time) — they do *not* scale the raw engagement counts, so e.g. it'd be incorrect to see that a report has 468 times higher weight than a like and conclude that e.g. "1 report cancels out 468 likes". The weights are a multiple on your own predicted probability of Liking, Reporting, etc, which is substantially driven by your own behavior. We've [added comments](home-mixer/params/param.rs) [to the code](xai-value-model/scoring.rs) so that LLMs or people reading it are more likely to understand it correctly.
-- **Brazil 2026 Elections.** As [announced by X](https://x.com/XBR/status/2088341967864320507?s=20), in accordance with Brazilian electoral law, For You began running `Brazil2026ElectionFilter`, which removed posts from accounts reported to Brazil's Electoral Court for the 2026 election, unless the viewer explicitly follows the account. *(Removed after the election; see the [October 26th, 2026](#october-26th-2026) update.)*
+- **Brazil 2026 Elections.** As [announced by X]([X-POST-REDACTED]), in accordance with Brazilian electoral law, For You began running `Brazil2026ElectionFilter`, which removed posts from accounts reported to Brazil's Electoral Court for the 2026 election, unless the viewer explicitly follows the account. *(Removed after the election; see the [October 26th, 2026](#october-26th-2026) update.)*
 
 ### August 13th, 2026
 

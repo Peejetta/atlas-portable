@@ -2,7 +2,7 @@
 
 Approved ladder (17 Oct 2026): $69 Resume Teardown, $249 FIFO Resume Rewrite ($199 founding, first 5 clients), $349 FIFO Application Kit. All AUD, one-off payments. Not GST registered, so no GST is added and Stripe Tax stays off.
 
-Get FIFO Ready is a registered business name of Peter James Adami, ABN 37 114 585 890. Sold through the existing That AI Bloke Stripe account (PJ's decision), so account-level details are shared; see section 2A.
+Get FIFO Ready is a registered business name of Peter James Adami, ABN <ABN_REDACTED>. Sold through the existing That AI Bloke Stripe account (PJ's decision), so account-level details are shared; see section 2A.
 
 Checked against Stripe's Payment Links docs on 17 Oct 2026: links can be capped at a number of payments, can redirect to your own URL after payment, can accept promotion codes, and can require ticking a terms of service box.
 
@@ -78,7 +78,7 @@ These are **account-wide** in Stripe, so FIFO customers will see whatever is set
 | **Customers list, payouts, reports** | Dashboard | Add metadata `brand=getfifoready` to each FIFO link (`metadata` and `payment_intent_data[metadata]`) so PJ can filter. Product names starting with "FIFO" also help. One ABN, one tax return, so no legal split needed |
 | **Business website on the Stripe account** | Stripe's risk checks | If Stripe asks, getfifoready.com is another trading name of the same sole trader. Keep ABN and "registered business name of Peter James Adami" in the site footer (already there) |
 
-Add to every FIFO product description: "Get FIFO Ready is a registered business name of Peter James Adami, ABN 37 114 585 890." So if the receipt says "PJ Adami", it ties back.
+Add to every FIFO product description: "Get FIFO Ready is a registered business name of Peter James Adami, ABN <ABN_REDACTED>." So if the receipt says "PJ Adami", it ties back.
 
 ## 3. Payment link settings (same for all four links)
 

@@ -8,7 +8,7 @@
 | Business name | **Get FIFO Ready** (the registered business name. Not "GetFIFOReady", not "FIFO Ready") |
 | Website | https://getfifoready.com |
 | Owner | PJ Adami (legal: Peter James Adami, sole trader) |
-| ABN | 37 114 585 890. **Verified on ABN Lookup 20 Oct 2026:** Active from 15 Feb 2026, not registered for GST, main business location QLD 4221, business name "Get FIFO Ready" registered from 15 Jul 2026 (also THAT AI BLOKE). This matches the site footer and the "no GST" note on pricing. |
+| ABN | <ABN_REDACTED>. **Verified on ABN Lookup 20 Oct 2026:** Active from 15 Feb 2026, not registered for GST, main business location QLD 4221, business name "Get FIFO Ready" registered from 15 Jul 2026 (also THAT AI BLOKE). This matches the site footer and the "no GST" note on pricing. |
 | Category | Resume service / Career counselling (Google: "Resume service". Secondary: "Career guidance service") |
 | Service area | Australia (online). **Hide the street address.** It's a home-based, service-area business |
 | Short description (use as-is) | "FIFO and mining resume help from PJ, who works in an underground mine in Queensland. Free bottleneck checker, $69 Resume Teardown, $199 FIFO Resume Rewrite, $349 FIFO Application Kit. No made-up experience, no job guarantees." |
@@ -34,7 +34,7 @@
 
 ## Not worth it right now
 - **Paid directories, or "submit to 100 directories" services.** Low value, and they need money (ask-first rule).
-- **Underground Miners group business posts** at $199/month (noted in ops/marketing/facebook-groups.md). They cost money.
+- **[FB-GROUP-REDACTED] group business posts** at $199/month (noted in ops/marketing/facebook-groups.md). They cost money.
 - **Mass citation tools** like BrightLocal and Yext. Paid.
 
 ## Once profiles exist: staged follow-up (needs deploy)

@@ -7,8 +7,8 @@ Two different things get lumped together here:
 2. **Startup directory listings:** submitting an AI tool or startup to "100+" or "180+" launch directories.
 
 Sources:
-- The Researcher's scout note: /workspace/scout/daily/2026-11-03.md item 3 (pointing to [@okarabuilds](https://x.com/okarabuilds/status/2117252157942460915) on robots.txt blocking ChatGPT and [@StackPilotBiz](https://x.com/StackPilotBiz/status/2116912065088827860) on asking AI the 10 questions customers ask).
-- [@AvinashSingh_20, 1 Nov 2026](https://x.com/AvinashSingh_20/status/2116943087012573347): "Startup Submission List: 180+ directories to get your startup discovered." It links an X article I couldn't open. At my read it had 5,822 impressions, 80 bookmarks and 67 likes, so people are interested, but that's founders saving a free list, not proof they'll pay someone.
+- The Researcher's scout note: /workspace/scout/daily/2026-11-03.md item 3 (pointing to [[X-HANDLE-REDACTED]]([X-POST-REDACTED]) on robots.txt blocking ChatGPT and [[X-HANDLE-REDACTED]]([X-POST-REDACTED]) on asking AI the 10 questions customers ask).
+- [[X-HANDLE-REDACTED], 1 Nov 2026]([X-POST-REDACTED]): "Startup Submission List: 180+ directories to get your startup discovered." It links an X article I couldn't open. At my read it had 5,822 impressions, 80 bookmarks and 67 likes, so people are interested, but that's founders saving a free list, not proof they'll pay someone.
 
 ## Demand on Upwork (real search results)
 The connector doesn't give total counts, just pages of 10 with a "more" flag. So these are "at least" numbers.

@@ -29,17 +29,17 @@ Trackers say the AI wave peaked in late October and was already off its second p
 | Nizaritoo, “SPAWN? Hit The Road Dude.” (Minecraft recast) | 3 Nov 2026 | 0:32 | 926,554 | 14,324 | 178 comments | [YouTube](https://www.youtube.com/watch?v=im_nieQOUX0) |
 | Rankzzers, “Ranking Funny AI Versions Of Hit The Road Dude” | 3 Oct 2026 (just before the window) | 0:37 | 167,841 | 3,413 | 40 comments | [YouTube](https://www.youtube.com/watch?v=rXA-SoOV3Eg) |
 | NO FACE, “The ‘Hit the Road Dude’ Meme Is Getting OUT OF HAND” | 23 Oct 2026 | 0:29 | 46,711 | 1,010 | 17 comments | [YouTube](https://www.youtube.com/watch?v=7NGN7Jaail4) |
-| @state__property, “hit the road dude / the best meme to come from 2026 / STATE?” | 27 Oct 2026, 8:30am Brisbane (26 Oct 2026, 22:30 UTC) | video post | 5,608 impressions | 90 | 16 reposts, 8 replies, 19 bookmarks, 5 quotes | [X](https://x.com/state__property/status/2114847154917523708) |
+| [X-HANDLE-REDACTED], “hit the road dude / the best meme to come from 2026 / STATE?” | 27 Oct 2026, 8:30am Brisbane (26 Oct 2026, 22:30 UTC) | video post | 5,608 impressions | 90 | 16 reposts, 8 replies, 19 bookmarks, 5 quotes | [X]([X-POST-REDACTED]) |
 
-An earlier X example, just before the window: [@01Adam12](https://x.com/01Adam12/status/2107145626580619500), “Cat: ‘Who told you you could fish here…hit the road dude⁉️’”, 6 Oct 2026, 2:27am Brisbane (5 Oct 2026, 16:27 UTC) — 8,709 impressions, 123 likes, 21 reposts, 5 replies, 40 bookmarks.
+An earlier X example, just before the window: [[X-HANDLE-REDACTED]]([X-POST-REDACTED]), “Cat: ‘Who told you you could fish here…hit the road dude⁉️’”, 6 Oct 2026, 2:27am Brisbane (5 Oct 2026, 16:27 UTC) — 8,709 impressions, 123 likes, 21 reposts, 5 replies, 40 bookmarks.
 
-Secondary TikTok claim, not independently opened: Jump on the Trend said @zenoxlayla’s dog-in-the-pickup version (posted 25 Sep 2026) had 1.7 million views when they re-read plays on 11 Nov 2026.
+Secondary TikTok claim, not independently opened: Jump on the Trend said [X-HANDLE-REDACTED]’s dog-in-the-pickup version (posted 25 Sep 2026) had 1.7 million views when they re-read plays on 11 Nov 2026.
 
 ### 2. “Grandpa said he’d handle dinner” (giant fish chop)
 
-A deadpan, overly muscular cook hacks a fish that runs the length of a kitchen island, under the line “POV: Grandpa said he’d handle dinner.” EffectDrop, FADEO, TrendTemplate and angles.video all date the breakout to 3 Nov 2026, with @marcel.pectoral’s “Dinner is served” clip as the TikTok version that spread the sound. An earlier same-day Instagram version by AI character account @cowboylew is also cited; that Reel URL was not opened here.
+A deadpan, overly muscular cook hacks a fish that runs the length of a kitchen island, under the line “POV: Grandpa said he’d handle dinner.” EffectDrop, FADEO, TrendTemplate and angles.video all date the breakout to 3 Nov 2026, with [X-HANDLE-REDACTED].pectoral’s “Dinner is served” clip as the TikTok version that spread the sound. An earlier same-day Instagram version by AI character account [X-HANDLE-REDACTED] is also cited; that Reel URL was not opened here.
 
-**Example link (resolves, live counts not readable):** [tiktok.com/@marcel.pectoral/video/7703993545920630049](https://www.tiktok.com/@marcel.pectoral/video/7703993545920630049)  
+**Example link (resolves, live counts not readable):** [tiktok.com/[X-HANDLE-REDACTED].pectoral/video/7703993545920630049]([TIKTOK-PROFILE-REDACTED])  
 TikTok oembed confirmed this as a video on 12 Nov 2026. The full TikTok page was blocked on two attempts, so there is no live count from this scan.
 
 **Secondary counts for that same URL (do not collapse these into one “current” figure — the sources disagree slightly):**
@@ -51,16 +51,16 @@ TikTok oembed confirmed this as a video on 12 Nov 2026. The full TikTok page was
 
 **Remake / template examples (links resolve; live counts blocked):**
 
-- [tiktok.com/@user4167922298370/video/7705361454408420609](https://www.tiktok.com/@user4167922298370/video/7705361454408420609) — FADEO (added 10 Nov): 449.3K views, 3K likes, 145 comments, 742 saves; CapCut template remake.
-- [tiktok.com/@tei6707/video/7704656451230371105](https://www.tiktok.com/@tei6707/video/7704656451230371105) — EffectDrop: posted 5 Nov, 697,800 views when read on 8 Nov; CapCut template of the measuring-then-chopping variant.
+- [tiktok.com/@user4167922298370/video/7705361454408420609]([TIKTOK-PROFILE-REDACTED]) — FADEO (added 10 Nov): 449.3K views, 3K likes, 145 comments, 742 saves; CapCut template remake.
+- [tiktok.com/@tei6707/video/7704656451230371105]([TIKTOK-PROFILE-REDACTED]) — EffectDrop: posted 5 Nov, 697,800 views when read on 8 Nov; CapCut template of the measuring-then-chopping variant.
 
 YouTube Shorts remakes of this exact fish-chop were not found at meaningful scale in this scan. One in-window adjacent Short, “Grandpa said he’d handle the turkey this year” ([watch?v=hLrDxKJ6Rk8](https://www.youtube.com/watch?v=hLrDxKJ6Rk8), 9 Nov 2026) had only 54 views and 0 likes when read on 12 Nov, so it is not a strong example.
 
 ### 3. Flamingo float / “thank you bro”
 
-An 11-second rooftop-pool clip: someone lounges on a giant pink flamingo float, drifts toward the edge, a hand pushes the float back, and the rider says thank you. EffectDrop and ClipVersus both credit @youneszarou, posted 2 Nov 2026, with later one-photo AI remakes.
+An 11-second rooftop-pool clip: someone lounges on a giant pink flamingo float, drifts toward the edge, a hand pushes the float back, and the rider says thank you. EffectDrop and ClipVersus both credit [X-HANDLE-REDACTED], posted 2 Nov 2026, with later one-photo AI remakes.
 
-**Example link (resolves, live counts not readable):** [tiktok.com/@youneszarou/video/7703537758253403424](https://www.tiktok.com/@youneszarou/video/7703537758253403424)  
+**Example link (resolves, live counts not readable):** [tiktok.com/@youneszarou/video/7703537758253403424]([TIKTOK-PROFILE-REDACTED])  
 oembed confirmed a video on 12 Nov 2026. Full page blocked on two attempts.
 
 **Secondary counts for that clip:**
@@ -99,9 +99,9 @@ So: the format is being treated as a current TikTok trend by trackers, but this 
 
 ### 6. Monkey eating apple
 
-A one-photo forest-path clip: a macaque on a wall grabs the apple in your hand. EffectDrop dates the earliest posts it found to @user7453115952617 on 1 Nov 2026, with TikTok’s AI-generated label and a CapCut template link.
+A one-photo forest-path clip: a macaque on a wall grabs the apple in your hand. EffectDrop dates the earliest posts it found to [X-HANDLE-REDACTED] on 1 Nov 2026, with TikTok’s AI-generated label and a CapCut template link.
 
-**Example link (resolves, live counts not readable):** [tiktok.com/@user7453115952617/video/7703201902707723527](https://www.tiktok.com/@user7453115952617/video/7703201902707723527)  
+**Example link (resolves, live counts not readable):** [tiktok.com/@user7453115952617/video/7703201902707723527]([TIKTOK-PROFILE-REDACTED])  
 oembed confirmed a video on 12 Nov 2026.
 
 **Secondary counts (EffectDrop, read 8 Nov 2026):** first post 19 seconds long, 3.3 million views; a second post that evening naming the effect “monkey eating apple,” 1 million views. EffectDrop also warned that the original shows a small child, and that the monkeys are generated — don’t feed or film real ones.
@@ -110,7 +110,7 @@ oembed confirmed a video on 12 Nov 2026.
 
 An older person holds a door while someone in a 1970s-style suit struts in, low and slow. This is one of the few TikTok examples whose full page loaded in this scan.
 
-**Live example, seen 12 Nov 2026 (Brisbane):** [tiktok.com/@mrmiltonfrost/video/7700543964641889550](https://www.tiktok.com/@mrmiltonfrost/video/7700543964641889550)
+**Live example, seen 12 Nov 2026 (Brisbane):** [tiktok.com/@mrmiltonfrost/video/7700543964641889550]([TIKTOK-PROFILE-REDACTED])
 
 As shown on the post page: **612,800 plays, 29,000 likes, 1,154 comments, 10,700 shares.** (A second `diggCount` of 958 also appeared on the page, likely from another object; 29,000 is the figure in the main video stats block.) Caption as shown: “Walked in looking for a burger. Walked out with a restraining order and absolutely no explanation.” EffectDrop, reading the same post on 8 Nov, had 602,900 views, 15 seconds, posted 25 Oct 2026, and said TikTok labelled it AI-generated. That 25 Oct date matches the create-time conversion from the page.
 
@@ -124,7 +124,7 @@ Those are sound-level counts from a tracker, not a single video this scan opened
 
 Not an AI-original format. EffectDrop describes a real family prank that AI two-photo templates later copied.
 
-**Example link (resolves, live counts not readable):** [tiktok.com/@thepadillafamily_/video/7701839577253973262](https://www.tiktok.com/@thepadillafamily_/video/7701839577253973262)  
+**Example link (resolves, live counts not readable):** [tiktok.com/@thepadillafamily_/video/7701839577253973262]([TIKTOK-PROFILE-REDACTED])  
 oembed confirmed a video on 12 Nov 2026.
 
 **Secondary counts (EffectDrop, read 8 Nov 2026):** The Padilla Family, “Closing the door prank on our kids,” 28 Oct 2026, 14 seconds, 11.7 million views. AI versions from two photos followed in November.
@@ -133,7 +133,7 @@ oembed confirmed a video on 12 Nov 2026.
 
 These were repeatedly listed by mid-November trackers, but this scan did not open a solid first-party example for each:
 
-- **Shoulder carry, “cause I’m the one”** — filmed first, then two-photo CapCut templates from about 1 Nov. Tutorial link that resolves: [tiktok.com/@s6um1me5r/video/7703540733390638388](https://www.tiktok.com/@s6um1me5r/video/7703540733390638388). EffectDrop: posted 2 Nov, 47,200 views when read on 8 Nov. Live counts blocked.
+- **Shoulder carry, “cause I’m the one”** — filmed first, then two-photo CapCut templates from about 1 Nov. Tutorial link that resolves: [tiktok.com/@s6um1me5r/video/7703540733390638388]([TIKTOK-PROFILE-REDACTED]). EffectDrop: posted 2 Nov, 47,200 views when read on 8 Nov. Live counts blocked.
 - **Closed on Sunday AI** — one calm figure standing still while a choir or crowd sways around them. Listed as new and rising by VideoIdeas (3 Nov). No example link opened.
 - **Stadium Calm Down / “nonchalant stadium”** — one person in a suit turns their back on a roaring stadium and signals “calm down.” angles.video said the first AI remakes under `#stadiumcalmdown` went up on 4 Nov. No example link or count opened.
 - **I Just Beat The Case** — courthouse-doors flex, then AI remakes from a CapCut template. angles.video said “the upload that spread it passed nine million views.” No URL, so not verified.
@@ -148,7 +148,7 @@ These were repeatedly listed by mid-November trackers, but this scan did not ope
 
 In this window, **the viral numbers sit with photo-to-video meme remakes, not with “make money with AI” Shorts.**
 
-The “I tested N AI side hustles” hook is everywhere on YouTube Shorts, but the in-window Shorts that loaded here had very small reach. Example, seen 12 Nov 2026: [“I Tested 3 AI Side Hustles for 7 Days (Only 1 Made Money)”](https://www.youtube.com/watch?v=Z0V5t58l9rg) by @AISideHustlesTested, posted 9 Nov 2026, 0:30 — **558 views, 4 likes, 0 comments.** The description promises “Full results on Nov 15” and names Etsy printables, Fiverr and prompt packs. That is the format; it is not evidence the format is currently taking off.
+The “I tested N AI side hustles” hook is everywhere on YouTube Shorts, but the in-window Shorts that loaded here had very small reach. Example, seen 12 Nov 2026: [“I Tested 3 AI Side Hustles for 7 Days (Only 1 Made Money)”](https://www.youtube.com/watch?v=Z0V5t58l9rg) by [X-HANDLE-REDACTED], posted 9 Nov 2026, 0:30 — **558 views, 4 likes, 0 comments.** The description promises “Full results on Nov 15” and names Etsy printables, Fiverr and prompt packs. That is the format; it is not evidence the format is currently taking off.
 
 A higher-view Short in the same mould, [“I Tried Every AI Side Hustle to See if It’s a SCAM?”](https://www.youtube.com/watch?v=C6aJ1QtpQOQ) by Dhaval Kataria (45,275 views, 1,114 likes, 15 comments, 0:48), was posted **13 Jun 2025**, so it is outside the window.
 
@@ -158,7 +158,7 @@ The biggest recent “money with AI” video found was **long-form, not a Short*
 
 A public X search for `("AI side hustle" OR "make money with AI" OR "AI shorts" OR "tested AI")` with video, from 15 Oct 2026, did not surface high-engagement posts. Most results were low-reach promo or thread-style pitches (often 0 likes and single-digit or low double-digit impressions). The most engagement in that sample was still small:
 
-- [@riskizo](https://x.com/riskizo/status/2113481718082806179), 23 Oct 2026, 2:04pm Brisbane (04:04 UTC): a sceptical text post with media, arguing most small businesses don’t need a chatbot and that the person who answers ignored email gets paid. **132 impressions, 6 likes, 1 reply, 1 repost.**
+- [[X-HANDLE-REDACTED]]([X-POST-REDACTED]), 23 Oct 2026, 2:04pm Brisbane (04:04 UTC): a sceptical text post with media, arguing most small businesses don’t need a chatbot and that the person who answers ignored email gets paid. **132 impressions, 6 likes, 1 reply, 1 repost.**
 
 That is not a trending video; it is included only to show that the sceptical angle exists on X, at low volume, in this window.
 
@@ -197,7 +197,7 @@ Fit: friendly Aussie bloke who runs AI agents; screen recordings plus a cloned v
 
 ## Data gaps and limits
 
-- **TikTok and Instagram could not be fully read first-hand.** No browser login was used. Most TikTok video pages returned a short, empty shell (about 1.5KB) on two attempts. Exception: the @mrmiltonfrost hold-the-door post loaded and showed live counts. For the blocked posts, TikTok oembed still returned `type: video` on 12 Nov 2026, so the links were kept (not 404s). Live like/view counts for those posts come from named secondary sources, with the date those sources checked them. Where two sources disagree, both are listed.
+- **TikTok and Instagram could not be fully read first-hand.** No browser login was used. Most TikTok video pages returned a short, empty shell (about 1.5KB) on two attempts. Exception: the [X-HANDLE-REDACTED] hold-the-door post loaded and showed live counts. For the blocked posts, TikTok oembed still returned `type: video` on 12 Nov 2026, so the links were kept (not 404s). Live like/view counts for those posts come from named secondary sources, with the date those sources checked them. Where two sources disagree, both are listed.
 - **Instagram Reels:** no Reel URLs were independently opened. The only IG figure in this file is ClipVersus’s secondary claim of 3.1 million likes on the Younes Zarou flamingo reel by 5 Nov 2026.
 - **TikTok Creative Center, Later, Hootsuite and Social Media Today** were not used as primary sources. Creative Center generally needs an in-app or logged-in session. No dated November 2026 Later or Hootsuite list was pulled. The dated trackers that did load were VideoIdeas, angles.video, EffectDrop, FADEO, ClipVersus, Jump on the Trend, ToolTally and AI Reality Checks.
 - **YouTube Shorts discovery was patchy.** The TubeAlfred “trending Shorts” tool returned long-form videos, not a usable Shorts chart. Searches that combined `type=shorts` with a date filter often came back empty; `type=shorts` alone worked. Credits on that connector ran low, so some formats have fewer YouTube examples than would be ideal.

@@ -1,4 +1,4 @@
-# Weekly value post: FIFO Australia + ENTRY LEVEL FIFO JOBS AUSTRALIA (DRAFT, nothing posted)
+# Weekly value post: [FB-GROUP-REDACTED] + ENTRY LEVEL [FB-GROUP-REDACTED] AUSTRALIA (DRAFT, nothing posted)
 
 Prepared Sun 25 Oct 2026 for Mon 26 Oct. Posted from PJ's personal profile (Pj Adami). PJ approves before it goes up.
 

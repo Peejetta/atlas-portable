@@ -1,6 +1,6 @@
 # Email-triggered proposal drafts: setup plan (PLAN ONLY, nothing live)
 Written 3 Nov 2026, 7:30am AEST by Master Freelancer. Source idea: The Researcher, from
-https://x.com/AgentLabTuts/status/2116132826383061081 (30 Oct 2026). The post just says: "your bot has its own email inbox, and an email to it can trigger a routine. Forward a receipt, an invoice or messy meeting notes, and the right workflow runs on it." No extra detail in it.
+[X-POST-REDACTED] (30 Oct 2026). The post just says: "your bot has its own email inbox, and an email to it can trigger a routine. Forward a receipt, an invoice or messy meeting notes, and the right workflow runs on it." No extra detail in it.
 
 ## The idea in one line
 PJ sees an Upwork job he likes, hits Forward to my bot inbox, and a few minutes later he gets a fit check plus a ready-to-approve bid draft in chat. Nothing gets submitted until he says yes, same as now.

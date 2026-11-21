@@ -11,8 +11,8 @@ Built 20 Oct 2026 from these sources:
 | Phrase | Who and where | What it tells us |
 |---|---|---|
 | "won't happen without experience" | Another member's comment (the only one) on CharmingElk2309's post, FIFO Mining Jobs WA, 19 Oct 2026. The poster has an HC licence, MR trucks and a bus background and wants haul truck work | The dismissive "you need experience to get experience" wall people keep hitting. Copy should answer it head-on: "No mine experience? Here's how people actually get in" |
-| "Pray" | The only reply on Michael Donaldson's "keen on a mining career change" post, FIFO Australia, 18 Oct 2026 | Newcomers often get no useful answer in the groups. That's the gap PJ's informative replies fill |
-| "wheelbarrow licence" | A joke post, Mining FIFO jobs and advice, 18 Oct 2026, with 17 mocking comments | The groups mock "what ticket do I need" questions. People are embarrassed to ask, so a judgement-free tickets guide is valuable |
+| "Pray" | The only reply on Michael Donaldson's "keen on a mining career change" post, [FB-GROUP-REDACTED], 18 Oct 2026 | Newcomers often get no useful answer in the groups. That's the gap PJ's informative replies fill |
+| "wheelbarrow licence" | A joke post, [FB-GROUP-REDACTED], 18 Oct 2026, with 17 mocking comments | The groups mock "what ticket do I need" questions. People are embarrassed to ask, so a judgement-free tickets guide is valuable |
 
 ## B. Real search phrasing (Google autocomplete, AU, 20 Oct 2026)
 These are aggregated from real searches. They're not individual quotes, but they're the exact words people type:

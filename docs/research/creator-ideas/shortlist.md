@@ -109,8 +109,8 @@ Budget is about A$1k once the Freelancer payment lands.
   - https://www.skool.com/ai-automation-society-plus
   - https://www.skoolfiles.com/blog/ai-automation-society-plus-nate-herk-skool
   - https://playbuuk.com/communities/ai-automation-society
-- Viral AI Academy (smaller, more realistic): 964 members, US$4,443 MRR in 9 months, 85% retention. It took 1,361 paid signups from Meta ads at US$11.81 each, and the founder ran onboarding, weekly lessons and moderation solo: https://himalayas.app/@stefankuveljic
-- Jeff J Hunter's AI Money Group reportedly hit US$5k MRR with 286 members. This is from a LinkedIn post I couldn't open, so treat it as unverified: https://www.linkedin.com/posts/jeffjhunter_5000month-from-a-community-i-didnt-want-activity-7428101902615138304-0jeo
+- Viral AI Academy (smaller, more realistic): 964 members, US$4,443 MRR in 9 months, 85% retention. It took 1,361 paid signups from Meta ads at US$11.81 each, and the founder ran onboarding, weekly lessons and moderation solo: https://himalayas.app/[X-HANDLE-REDACTED]
+- Jeff J Hunter's AI Money Group reportedly hit US$5k MRR with 286 members. This is from a LinkedIn post I couldn't open, so treat it as unverified: [PROFILE-REDACTED]
 - Ad RPM for AI and tech videos is about US$4–12 per 1,000 views for general tech, and about US$8–20 for AI tools (est. ranges from https://milx.app/en/trends/youtube-cpm-rpm-rates-2026-average-niches-countries-more and https://hypika.com/en/niche/ai-tools). Ads alone are small until views are large.
 
 **Where his hates conflict (candid)**

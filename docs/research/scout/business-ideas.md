@@ -1,21 +1,21 @@
 # Business ideas shown (don't repeat)
-- 2026-11-02 | Honest side-hustle claim grader (X series + newsletter) | 14/20 | https://x.com/backbriefai/status/2116591053197205637
-- 2026-11-02 | Job-post Google Jobs visibility audit for mining/FIFO recruiters | 14/20 | https://x.com/bruteforcearete/status/2116547721838645704
-- 2026-11-02 | Startup directory submission service for AI tool makers | 13/20 | https://x.com/AvinashSingh_20/status/2116943087012573347
+- 2026-11-02 | Honest side-hustle claim grader (X series + newsletter) | 14/20 | [X-POST-REDACTED]
+- 2026-11-02 | Job-post Google Jobs visibility audit for mining/FIFO recruiters | 14/20 | [X-POST-REDACTED]
+- 2026-11-02 | Startup directory submission service for AI tool makers | 13/20 | [X-POST-REDACTED]
 - Dropped (local/physical or seen): 2116923471888568782, 2116174393772499270, 2115871441803505893
-- 2026-11-04 | $9-19 Aussie tradie AI setup template pack on Gumroad (That AI Bloke) | 13/20 | https://x.com/OnePersonAIbiz/status/2117484535852274078 , https://x.com/TheSimonLabs/status/2117638590293283184
+- 2026-11-04 | $9-19 Aussie tradie AI setup template pack on Gumroad (That AI Bloke) | 13/20 | [X-POST-REDACTED] , [X-POST-REDACTED]
 - Dropped 2026-11-04: 2117038357343564055 (copying kids videos, IP risk), 2117081849096794174 (reseller listing tool, weak fit), generic digital product promos
-- 2026-11-06 | Grok Bot chief-of-staff setup guide on Gumroad (Side Hustle CEO) | 15/20 | https://x.com/0xMorlex/status/2118335297146486820 , https://x.com/xelmio/status/2118389474300158151
-- 2026-11-06 | AU GST/ABN Claude SMB toolkit pack (That AI Bloke) | 15/20 | https://x.com/JodyMurfit/status/2117999716193702174
-- 2026-11-06 | Gumroad/Payhip listing kit as productised Grok Bot (Side Hustle CEO) | 17/20 | https://x.com/shawtybee_arii/status/2118123007398826173
+- 2026-11-06 | Grok Bot chief-of-staff setup guide on Gumroad (Side Hustle CEO) | 15/20 | [X-POST-REDACTED] , [X-POST-REDACTED]
+- 2026-11-06 | AU GST/ABN Claude SMB toolkit pack (That AI Bloke) | 15/20 | [X-POST-REDACTED]
+- 2026-11-06 | Gumroad/Payhip listing kit as productised Grok Bot (Side Hustle CEO) | 17/20 | [X-POST-REDACTED]
 - Dropped 2026-11-06: generic Canva→Gumroad spam; Aurora ebook-as-business (crowded); Gumroad tradie template (already 4 Nov)
-- 2026-11-09 | Same-day tradie job-completion report pack (That AI Bloke) | 15/20 | https://x.com/jonleighai/status/2118818257855517125
-- 2026-11-09 | Gmail unused-sub/refund audit (Master Freelancer) | 15/20 | https://x.com/allaboutheKS/status/2118875710802608625
+- 2026-11-09 | Same-day tradie job-completion report pack (That AI Bloke) | 15/20 | [X-POST-REDACTED]
+- 2026-11-09 | Gmail unused-sub/refund audit (Master Freelancer) | 15/20 | [X-POST-REDACTED]
 - Dropped 2026-11-09: after-hours reply kit (already 4 Nov template pack); CoS/fundamentals guides (already 6 Nov); AI visibility checker (already 3 Nov, more competitors this weekend)
-- 2026-11-11 | AI static-ad + UGC creative packs for Aussie small businesses (Master Freelancer) | 13/20 | https://x.com/gregisenberg/status/2119865330210140339
-- 2026-11-11 | Aussie bill/insurance renewal check prompt pack (Side Hustle CEO) | 14/20 | https://x.com/Michael_Fenech_/status/2120177662291542350
+- 2026-11-11 | AI static-ad + UGC creative packs for Aussie small businesses (Master Freelancer) | 13/20 | [X-POST-REDACTED]
+- 2026-11-11 | Aussie bill/insurance renewal check prompt pack (Side Hustle CEO) | 14/20 | [X-POST-REDACTED]
 - Dropped 2026-11-11: selling Claude/Grok skills (overlaps 4 Nov template pack + 6 Nov CoS guide); generic Gumroad template/course spam; kids AI Shorts (IP/quality risk)
-- 2026-11-13 | Side Hustle CEO (parked) | AU Grok Bot usage-saver starter pack PDF | 2/4/5/2 = 13/20 | https://x.com/k1rallik/status/2120596904367247571
-- 2026-11-16 | That AI Bloke | AUD tradie AI-tool review/comparison content + affiliates | 3/4/5/2 = 14/20 | https://x.com/tradietested/status/2121860578125701256
-- 2026-11-18 | That AI Bloke | AU tradie copy-paste AI prompt pack (quotes/invoices/reviews, AUD/GST) | 3/4/5/2 = 14/20 | https://x.com/aiagentsp4u/status/2122272286921175153
-- 2026-11-20 | That AI Bloke | Free Aussie-tradie bot template in Grok Bot directory → paid setups | 3/4/5/2 = 14/20 | https://x.com/SamE1311025/status/2123155102286450819
+- 2026-11-13 | Side Hustle CEO (parked) | AU Grok Bot usage-saver starter pack PDF | 2/4/5/2 = 13/20 | [X-POST-REDACTED]
+- 2026-11-16 | That AI Bloke | AUD tradie AI-tool review/comparison content + affiliates | 3/4/5/2 = 14/20 | [X-POST-REDACTED]
+- 2026-11-18 | That AI Bloke | AU tradie copy-paste AI prompt pack (quotes/invoices/reviews, AUD/GST) | 3/4/5/2 = 14/20 | [X-POST-REDACTED]
+- 2026-11-20 | That AI Bloke | Free Aussie-tradie bot template in Grok Bot directory → paid setups | 3/4/5/2 = 14/20 | [X-POST-REDACTED]

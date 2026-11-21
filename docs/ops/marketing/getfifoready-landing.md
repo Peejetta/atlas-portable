@@ -37,6 +37,6 @@ G'day, I'm PJ. I work FIFO underground at Cannington mine, and I've been into te
 
 ## Footer CTA
 Stop getting ghosted by recruiters. [Get FIFO Ready]
-ABN 37 114 585 890 | Get FIFO Ready is a registered business name of Peter James Adami
+ABN <ABN_REDACTED> | Get FIFO Ready is a registered business name of Peter James Adami
 
 (TODO before deploy: Stripe payment links for $99/$149, intake form, and confirm the revision policy with PJ.)

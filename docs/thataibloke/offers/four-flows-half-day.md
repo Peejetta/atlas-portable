@@ -1,7 +1,7 @@
 # Half-day "4 Flows" Admin Install (DRAFT — for PJ approval)
 
 **Status:** draft only. Nothing priced live, posted or sold.
-**Source signal:** [SystemsByJL, Melbourne](https://x.com/SystemsByJL/status/2117790934926524811) — tradie admin in an afternoon as 4 rules-based flows, no voice AI.
+**Source signal:** [SystemsByJL, Melbourne]([X-POST-REDACTED]) — tradie admin in an afternoon as 4 rules-based flows, no voice AI.
 **Fit:** cheaper, faster entry than Never Miss a Job / Digital Employees. Same tools we already use. Good Gold Coast / SEQ test while the $990 offer is still being tested to mid-December.
 
 ## The offer (working name)

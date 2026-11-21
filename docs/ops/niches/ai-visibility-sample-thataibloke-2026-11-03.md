@@ -98,7 +98,7 @@
 > That AI Bloke is a done-for-you setup service for Aussie tradies and small service businesses. I set up missed-call text-back, after-hours replies, quote follow-ups, invoice reminders and Google review requests in the phone, inbox and job app you already use, like ServiceM8, Tradify, Fergus, Gmail or Xero.
 > I'm PJ Adami. I'm based on the Gold Coast and work with tradies Australia-wide, all online. I work underground driving trucks and loaders, so I know what it's like to miss a call because you're flat out.
 > It's one fixed setup fee, live in 7 business days, and if it hasn't caught or chased at least one enquiry you'd otherwise have missed in the first 30 days, I refund the setup fee. You own everything, there's no lock-in, and Care is optional.
-> That AI Bloke · Gold Coast, QLD · pj@thataibloke.com · ABN 37 114 585 890
+> That AI Bloke · Gold Coast, QLD · pj@thataibloke.com · ABN <ABN_REDACTED>
 
 Every fact in it is already on the live homepage. Nothing new is claimed.
 

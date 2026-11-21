@@ -84,4 +84,4 @@ Then send it within the hour, with "as discussed on the phone today" in the subj
 
 </div>
 
-<p class="fine">Honest advice from someone who works in an underground mine. Nobody can guarantee you a job or an interview, me included. This checklist is general guidance only. Get FIFO Ready is independent and not affiliated with any mine, mining company, recruiter or labour-hire firm. Get FIFO Ready is a registered business name of Peter James Adami, ABN 37 114 585 890.</p>
+<p class="fine">Honest advice from someone who works in an underground mine. Nobody can guarantee you a job or an interview, me included. This checklist is general guidance only. Get FIFO Ready is independent and not affiliated with any mine, mining company, recruiter or labour-hire firm. Get FIFO Ready is a registered business name of Peter James Adami, ABN <ABN_REDACTED>.</p>

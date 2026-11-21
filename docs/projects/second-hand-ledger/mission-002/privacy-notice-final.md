@@ -14,7 +14,7 @@ Text in **[PJ TO CONFIRM]** or **[LAWYER TO CHECK]** needs a decision or profess
 
 ### 1. Who we are
 
-This website is operated by **Peter James Adami**, a sole trader in Queensland, Australia, ABN 37 114 585 890.
+This website is operated by **Peter James Adami**, a sole trader in Queensland, Australia, ABN <ABN_REDACTED>.
 
 “Second Hand Ledger” is the name of this product. **[PJ TO CONFIRM / LAWYER TO CHECK]** It is not currently a registered business name with ASIC. Until a business name is registered, official documents should identify the seller as Peter James Adami. See the early-access offer terms.
 

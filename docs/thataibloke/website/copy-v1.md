@@ -141,7 +141,7 @@ Book a 15-minute call. No pressure, no jargon. If it's not a fit, I'll tell you.
 
 Book a 15-min call → https://calendar.app.google/4WCCZy7TttXJ6reEA  ·  Email: pj@thataibloke.com
 
-That AI Bloke · PJ Adami · ABN 37 114 585 890 · Gold Coast QLD, servicing all of Australia online
+That AI Bloke · PJ Adami · ABN <ABN_REDACTED> · Gold Coast QLD, servicing all of Australia online
 
 ---
 

@@ -11,11 +11,11 @@ Facebook won't show group rules to logged-out visitors, so I can't read any grou
 | Order | Group | What we know about promo | What to post |
 |---|---|---|---|
 | 1 | **FiFo Ready (PJ's own group)** | His group, his rules | **Post A (full version with the $79 offer).** Pin it. |
-| 2 | Mining FIFO jobs and advice (facebook.com/groups/321940409554584, where we've already commented) | Rules unknown. PJ to check the About tab (30 seconds) | Post B (tips only) unless the rules clearly allow service posts, in which case use Post A |
-| 3 | W1N W1N FIFO, Oil and Gas, Mining and Construction | Rules not found. It's run by a business, so tread lightly | Post B, or helpful comments only |
-| 4 | Underground Miners / Aussie Underground Miners | Operators sell business posting at $199/month ex GST, so **assume free promo posts aren't allowed** | **No offer posts.** Helpful comments on resume questions only. Post B only if the rules allow general tips |
-| 5 | Construction Jobs QLD / Australia / Perth & WA | Commercial posts need a paid pass ($99 a post) | **Skip posting.** Comments only |
-| 6 | FIFO JOBS (FIFO Q and A) and "FIFO Australia" | Run by FIFO job-help businesses (competitors) | **Don't post the offer.** Pure help or skip |
+| 2 | [FB-GROUP-REDACTED] ([FB-GROUP-REDACTED], where we've already commented) | Rules unknown. PJ to check the About tab (30 seconds) | Post B (tips only) unless the rules clearly allow service posts, in which case use Post A |
+| 3 | [FB-GROUP-REDACTED] | Rules not found. It's run by a business, so tread lightly | Post B, or helpful comments only |
+| 4 | [FB-GROUP-REDACTED] / [FB-GROUP-REDACTED] | Operators sell business posting at $199/month ex GST, so **assume free promo posts aren't allowed** | **No offer posts.** Helpful comments on resume questions only. Post B only if the rules allow general tips |
+| 5 | [FB-GROUP-REDACTED] | Commercial posts need a paid pass ($99 a post) | **Skip posting.** Comments only |
+| 6 | [FB-GROUP-REDACTED] (FIFO Q and A) and "[FB-GROUP-REDACTED]" | Run by FIFO job-help businesses (competitors) | **Don't post the offer.** Pure help or skip |
 
 Rule of thumb: if the About tab says "no self-promotion", "no business posts" or "promo days only", use Post B (or nothing) and let people find him through his profile. Never post the same thing to 5 groups on the same day. Facebook and admins treat that as spam. **One group a day at most.**
 

@@ -12,7 +12,7 @@ Figures marked **(est.)** are my estimates, not published data. Other figures co
 - Priority: **whatever makes money fastest**. No topic preference.
 - Owner role: hands-off. PJ only approves. No selling calls, no daily work. Fine on camera, but do not rely on it.
 - Budget: startup ideally under about A$100; ongoing marketing about A$200–300/month max. All cost and timing figures below are estimates unless a live price is linked.
-- Owner: PJ Adami, Gold Coast, Queensland. Sole trader, ABN 37 114 585 890, not GST registered.
+- Owner: PJ Adami, Gold Coast, Queensland. Sole trader, ABN <ABN_REDACTED>, not GST registered.
 - Must not overlap: Did The Agent Do It? (didtheagentdoit.com), Get FIFO Ready, That AI Bloke, The DP Factory (digital products for FIFO workers/tradies). Nothing that names or conflicts with his mining employer.
 
 ---

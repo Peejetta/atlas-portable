@@ -83,7 +83,7 @@ Status: research only. Nothing has been sent, posted or bid. Every bid, offer or
 - An optional AI step drafts the quote email from a voice-note transcript (same idea as thataibloke.com/demo).
 - Built in Make.com with Gmail or Outlook and Google Sheets. Includes a 1 page guide.
 - Honest note: ServiceM8 already has built-in quote follow-ups (Automation add-on) and Google review requests. If a tradie is on ServiceM8, the offer is "we'll set up and write the follow-ups you're already paying for", not a new build.
-**Why it's reachable without contacts:** directories are public (Google Maps, hipages profiles, Oneflare, the QBCC licence search for checking, websites with quote forms). ops/tradie-prospects-batch1.csv and ops/tradie-outreach-pack.md are already drafted. There are FB groups (Gold Coast Tradies Network, Tradies Business Toolshed and others, see ops/marketing/facebook-groups.md), but most ban promo, so lead with helpful answers. Bookkeepers can also refer tradies (niche 5).
+**Why it's reachable without contacts:** directories are public (Google Maps, hipages profiles, Oneflare, the QBCC licence search for checking, websites with quote forms). ops/tradie-prospects-batch1.csv and ops/tradie-outreach-pack.md are already drafted. There are FB groups ([FB-GROUP-REDACTED], Tradies Business Toolshed and others, see ops/marketing/facebook-groups.md), but most ban promo, so lead with helpful answers. Bookkeepers can also refer tradies (niche 5).
 **Where buyers post (rarely, but it happens):**
 - Freelancer: "tradie", "trade business automation", "quote follow up", "ServiceM8", "Tradify", "Fergus", "CRM for construction", "lead management".
 - Upwork: "ServiceM8", "Tradify", "contractor CRM", "quote follow up automation", "home services automation".

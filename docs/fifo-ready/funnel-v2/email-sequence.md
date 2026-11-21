@@ -11,7 +11,7 @@
 
 **Spam Act footer (required on every email):**
 > You're getting this because you downloaded the 10-Second Resume Check at getfifoready.com. Reply "stop" or unsubscribe here: [unsubscribe link]
-> Get FIFO Ready, a registered business name of Peter James Adami, ABN 37 114 585 890. [Postal address or PO box, PJ to decide]
+> Get FIFO Ready, a registered business name of Peter James Adami, ABN <ABN_REDACTED>. [Postal address or PO box, PJ to decide]
 
 Links used:
 - Checklist PDF: https://getfifoready.com/downloads/10-second-resume-check.pdf

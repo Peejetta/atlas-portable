@@ -1,4 +1,4 @@
-Quote target: https://x.com/elonmusk/status/2110913107094606330
+Quote target: [X-POST-REDACTED]
 
 C1: Finally one step closer to a hoverboard 🛹 Tesla's new Roadster uses SpaceX cold-gas thrusters + fan suction to jump, flip and climb ramps upside down. Marty McFly would be proud. Now someone tell the council about the potholes.
 C2: Grew up waiting for the Back to the Future hoverboard. Got a Roadster that does kickflips with rocket thrusters instead. Close enough, I'll take it. Production 2028, $50k deposit, and zero chance it's legal on the M1.

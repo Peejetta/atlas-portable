@@ -42,6 +42,6 @@ Prices in AUD. No GST is added.
 ## Notes for PJ
 
 - Headline, offer price and the three bullets are all open to your wording.
-- ABN 37 114 585 890 is already on the website. I’ve left it off the flyer to keep the face clean; easy to add in the footer if you want it.
+- ABN <ABN_REDACTED> is already on the website. I’ve left it off the flyer to keep the face clean; easy to add in the footer if you want it.
 - If we split Palm Beach South and West, print two QR codes / UTMs so we can see which run pulled.
 - Preview files: `flyer-a5.pdf` and `flyer-a5.png` in this folder. Both are marked DRAFT.

@@ -19,7 +19,7 @@ org={"@type":["Organization","ProfessionalService"],"@id":ORG_ID,"name":BRAND,"a
  "url":BASE+"/","logo":BASE+"/images/getfifoready-logo.png","image":IMG,
  "description":"FIFO and mining resume help for Australians trying to break into entry-level FIFO work, from PJ Adami, who works in an underground mine. Free bottleneck checker, $69 Resume Teardown, $199 FIFO Resume Rewrite and $349 FIFO Application Kit.",
  "founder":{"@id":PJ_ID},"areaServed":{"@type":"Country","name":"Australia"},
- "identifier":{"@type":"PropertyValue","propertyID":"ABN","value":"37 114 585 890"},
+ "identifier":{"@type":"PropertyValue","propertyID":"ABN","value":"<ABN_REDACTED>"},
  "legalName":"Peter James Adami (trading as Get FIFO Ready)","priceRange":"$0 to $349 AUD",
  "contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"pj@thataibloke.com","areaServed":"AU","availableLanguage":"en-AU","url":BASE+"/contact"}}
 website={"@type":"WebSite","@id":WEB_ID,"url":BASE+"/","name":BRAND,"alternateName":"GetFIFOReady","publisher":{"@id":ORG_ID},"inLanguage":"en-AU"}

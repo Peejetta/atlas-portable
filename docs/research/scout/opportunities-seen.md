@@ -1,32 +1,32 @@
 # Opportunities seen (don't repeat)
-- 2026-11-02 | That AI Bloke | Lead list from "never called back" Google reviews | https://x.com/zelenityhub/status/2116197517465366895
-- 2026-11-02 | That AI Bloke | Fixed-scope one-niche package, one-off price | https://x.com/newonpolsia/status/2116315609961222650 , https://x.com/noBUSYness/status/2116735950566895818
-- 2026-11-02 | Master Freelancer | AI bottleneck audit gig (1-page roadmap) | https://x.com/PromptLLM/status/2116651374591049732 , https://x.com/maxidotme/status/2116429224881815992
-- Noted, not used: https://x.com/TheLegacyHODL/status/2115613027898736643 (AI receptionist seeking pilots, i.e. competition) and https://x.com/Kai_AIAUTO/status/2116924745249935579 (dental after-hours voice agent example)
-- 2026-11-03 | That AI Bloke | Own-business mock-up sales demo | https://x.com/itsDanielserpa/status/2115167073756414373 , https://x.com/alhoued/status/2116876918981079419
-- 2026-11-03 | That AI Bloke | Google Business Profile AI-messaging tune-up | https://x.com/dan_evolution/status/2116661627034685554
-- 2026-11-03 | Master Freelancer | AI search visibility report gig | https://x.com/okarabuilds/status/2117252157942460915 , https://x.com/StackPilotBiz/status/2116912065088827860
+- 2026-11-02 | That AI Bloke | Lead list from "never called back" Google reviews | [X-POST-REDACTED]
+- 2026-11-02 | That AI Bloke | Fixed-scope one-niche package, one-off price | [X-POST-REDACTED] , [X-POST-REDACTED]
+- 2026-11-02 | Master Freelancer | AI bottleneck audit gig (1-page roadmap) | [X-POST-REDACTED] , [X-POST-REDACTED]
+- Noted, not used: [X-POST-REDACTED] (AI receptionist seeking pilots, i.e. competition) and [X-POST-REDACTED] (dental after-hours voice agent example)
+- 2026-11-03 | That AI Bloke | Own-business mock-up sales demo | [X-POST-REDACTED] , [X-POST-REDACTED]
+- 2026-11-03 | That AI Bloke | Google Business Profile AI-messaging tune-up | [X-POST-REDACTED]
+- 2026-11-03 | Master Freelancer | AI search visibility report gig | [X-POST-REDACTED] , [X-POST-REDACTED]
 - Noted, not used 2026-11-03 (AU competitors/pricing): 2115230314591088757 (AU$49), 2116404870966034738 ($299/mo Perth), 2114999470458847268 (Sydney AI receptionist), 2117129081863147730 (owner wording)
-- 2026-11-04 | That AI Bloke | "AI employee" pricing against hire cost, one job first (passed to That AI Bloke) | https://x.com/gregisenberg/status/2117355427138543629 , https://x.com/ThoughtPlanet/status/2117462399384986016
-- 2026-11-04 | That AI Bloke | Quote follow-up as the first job to sell | https://x.com/theaishortcuts/status/2117663033170546855 , https://x.com/38southdigital/status/2117371719975612425 , https://x.com/pillowtalk_46/status/2117055343364641136
+- 2026-11-04 | That AI Bloke | "AI employee" pricing against hire cost, one job first (passed to That AI Bloke) | [X-POST-REDACTED] , [X-POST-REDACTED]
+- 2026-11-04 | That AI Bloke | Quote follow-up as the first job to sell | [X-POST-REDACTED] , [X-POST-REDACTED] , [X-POST-REDACTED]
 - Noted, not used 2026-11-04: 2117601199776006567 (KPN telco AI voicemail bundle); AI visibility gig reinforced by 2117349636612505723, 2117653858692546822, 2117334602784313392
-- 2026-11-06 | Master Freelancer | AU-localise Anthropic free SMB Claude toolkit (GST/ABN/BAS) | https://x.com/JodyMurfit/status/2117999716193702174
-- 2026-11-06 | That AI Bloke | Half-day "4 flows" rules-first admin install (missed call, quote day-3, calendar, invoice chase) | https://x.com/SystemsByJL/status/2117790934926524811
-- 2026-11-06 | Master Freelancer | Gumroad/Payhip listing kit fixed gig (titles, FAQ, posts) | https://x.com/shawtybee_arii/status/2118123007398826173
+- 2026-11-06 | Master Freelancer | AU-localise Anthropic free SMB Claude toolkit (GST/ABN/BAS) | [X-POST-REDACTED]
+- 2026-11-06 | That AI Bloke | Half-day "4 flows" rules-first admin install (missed call, quote day-3, calendar, invoice chase) | [X-POST-REDACTED]
+- 2026-11-06 | Master Freelancer | Gumroad/Payhip listing kit fixed gig (titles, FAQ, posts) | [X-POST-REDACTED]
 - Noted, not used 2026-11-06: Polsia/Trillet/Viper receptionist spam; 2118137477273661723 (BirdVein agency plan); 2118356191390671219 (Reddit→AI local recs, reinforces AI search gig); 2118342621932487123 (Trillet $49/mo price floor)
-- 2026-11-09 | That AI Bloke | Same-day tradie job-completion report (photos + captions) | https://x.com/jonleighai/status/2118818257855517125
-- 2026-11-09 | Master Freelancer | Gmail unused-sub/refund money-leak audit | https://x.com/allaboutheKS/status/2118875710802608625
-- 2026-11-09 | Master Freelancer | Niche "signals" Grok Bot setup (3x-baseline alerts) | https://x.com/0xMorlex/status/2119427753682379124
-- Noted, not used 2026-11-09: Polsia receptionist spam; after-hours reply kit https://x.com/AIDropDaily/status/2119427872905429300 (overlaps 4 Nov template / 6 Nov 4-flows); Good Guy Plumbing approval-step proof https://x.com/Birostris_77/status/2119240992218091704; AI visibility checkers including https://x.com/Vrajn2005Patel/status/2119232225120231793 (Adelaide, reinforces 3 Nov gig)
-- 2026-11-11 | That AI Bloke | AUD missed-call cost calculator lead magnet ("reply MISSEDCALL") | https://x.com/aiautomationexp/status/2120157697265840595
-- 2026-11-11 | Master Freelancer | Price AI gigs per deliverable, not per hour (model launch shift) | https://x.com/gregisenberg/status/2119889516152414518
+- 2026-11-09 | That AI Bloke | Same-day tradie job-completion report (photos + captions) | [X-POST-REDACTED]
+- 2026-11-09 | Master Freelancer | Gmail unused-sub/refund money-leak audit | [X-POST-REDACTED]
+- 2026-11-09 | Master Freelancer | Niche "signals" Grok Bot setup (3x-baseline alerts) | [X-POST-REDACTED]
+- Noted, not used 2026-11-09: Polsia receptionist spam; after-hours reply kit [X-POST-REDACTED] (overlaps 4 Nov template / 6 Nov 4-flows); Good Guy Plumbing approval-step proof [X-POST-REDACTED] AI visibility checkers including [X-POST-REDACTED] (Adelaide, reinforces 3 Nov gig)
+- 2026-11-11 | That AI Bloke | AUD missed-call cost calculator lead magnet ("reply MISSEDCALL") | [X-POST-REDACTED]
+- 2026-11-11 | Master Freelancer | Price AI gigs per deliverable, not per hour (model launch shift) | [X-POST-REDACTED]
 - Noted, not used 2026-11-11: $300/mo managed receptionist pitch 2119792677579333652 (competition), HVAC "missed calls first" 2120184744960799071, AI-search plumbers 2120184713457668373 (reinforces 3 Nov gig), site-check report agent 2119905385867849735 (overlaps 9 Nov report pack)
-- 2026-11-13 | Master Freelancer | Fixed-price Google review reply system gig | https://x.com/i/status/2120376405536161872
-- 2026-11-13 | That AI Bloke | "How many calls did you miss last month?" opener | https://x.com/Remysgs/status/2120138815704543403 (competition: https://x.com/Spicy_Ape/status/2120699594476777679)
-- 2026-11-16 | That AI Bloke | New AU "Tradie Tested" AI-tool review account (AUD prices): competitor and gap signal, so make an AUD missed-call AI comparison lead magnet | https://x.com/tradietested/status/2121860578125701256
-- 2026-11-16 | That AI Bloke | US$49/mo after-hours AI answering for one-person shops: price benchmark and day-timeline hook | https://x.com/VoxlivoAI/status/2122026846418080053
-- 2026-11-18 | Master Freelancer | Hybrid workflow + AI-only-for-judgement pitch (Zapier: agents ~8x cost for <30 runs/mo) | https://x.com/matt_anderson/status/2122435893915259321
-- 2026-11-18 | That AI Bloke | Price anchor: AI receptionist ~$50-160/mo vs human answering from ~$235/mo | https://x.com/isaacchristn_ai/status/2122691227774841065
-- Noted, not used 2026-11-18: quote follow-up demand https://x.com/RyanKnuppel/status/2122399880123429272 (reinforces 6 Nov 4 flows); LeadRescue missed-call idea 2122347568159916493 (dup); $79/mo receptionist promo 2122218338105405672 (competition)
-- 2026-11-20 | That AI Bloke | Crew WhatsApp group read into parts list/job notes | https://x.com/mk_outofthebox/status/2123442212461556077 | not passed on
-- 2026-11-20 | That AI Bloke | List an Aussie-tradie template in the Grok Bot directory as a lead channel | https://x.com/SamE1311025/status/2123155102286450819 | not passed on
+- 2026-11-13 | Master Freelancer | Fixed-price Google review reply system gig | [X-POST-REDACTED]
+- 2026-11-13 | That AI Bloke | "How many calls did you miss last month?" opener | [X-POST-REDACTED] (competition: [X-POST-REDACTED])
+- 2026-11-16 | That AI Bloke | New AU "Tradie Tested" AI-tool review account (AUD prices): competitor and gap signal, so make an AUD missed-call AI comparison lead magnet | [X-POST-REDACTED]
+- 2026-11-16 | That AI Bloke | US$49/mo after-hours AI answering for one-person shops: price benchmark and day-timeline hook | [X-POST-REDACTED]
+- 2026-11-18 | Master Freelancer | Hybrid workflow + AI-only-for-judgement pitch (Zapier: agents ~8x cost for <30 runs/mo) | [X-POST-REDACTED]
+- 2026-11-18 | That AI Bloke | Price anchor: AI receptionist ~$50-160/mo vs human answering from ~$235/mo | [X-POST-REDACTED]
+- Noted, not used 2026-11-18: quote follow-up demand [X-POST-REDACTED] (reinforces 6 Nov 4 flows); LeadRescue missed-call idea 2122347568159916493 (dup); $79/mo receptionist promo 2122218338105405672 (competition)
+- 2026-11-20 | That AI Bloke | Crew WhatsApp group read into parts list/job notes | [X-POST-REDACTED] | not passed on
+- 2026-11-20 | That AI Bloke | List an Aussie-tradie template in the Grok Bot directory as a lead channel | [X-POST-REDACTED] | not passed on

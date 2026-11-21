@@ -167,8 +167,8 @@ Record on a box browser without PJ's private accounts? Yes. Use a staged photo t
 Evidence:
 - YouTube how-to: https://www.youtube.com/watch?v=eOhuDK17YSk
 - Recurring practical round-up: https://usefulaiweekly.beehiiv.com/p/dinner-from-your-fridge-a-less-confusing-medical-bill-and-3-more-free-ai-tricks
-- X: https://x.com/ivanainai/status/2105685693817045165 (2 Oct 2026, 1:46 am AEST; 945 impressions, 8 likes, 2 bookmarks)
-- X: https://x.com/ChrisImken/status/2114033179174613325 (lists fridge, bills and contractor quotes as the bigger household win)
+- X: [X-POST-REDACTED] (2 Oct 2026, 1:46 am AEST; 945 impressions, 8 likes, 2 bookmarks)
+- X: [X-POST-REDACTED] (lists fridge, bills and contractor quotes as the bigger household win)
 
 ### 2. A confusing bill or letter, in plain English
 Hook: "Got a bill you keep putting off? Snap it, then ask this."
@@ -177,7 +177,7 @@ What's on screen: a made-up, redacted bill or letter (fake name, fake account nu
 Record without private accounts? Yes, with a mocked-up document. Never use a real bill.
 Evidence:
 - Same Useful AI Weekly round-up as above
-- X examples of the exact prompt pattern: https://x.com/AiPuls3/status/2110743007033217357 , https://x.com/CoachFerg25/status/2118373599316775097 , https://x.com/NickValmores/status/2111192173395992670 , https://x.com/iphonegalaxymd/status/2115171945897456096
+- X examples of the exact prompt pattern: [X-POST-REDACTED] , [X-POST-REDACTED] , [X-POST-REDACTED] , [X-POST-REDACTED]
 - Image-upload how-tos also push invoices and contracts as a top use: https://www.ai-toolbox.co/chatgpt-management-and-productivity/chatgpt-vision-image-analysis-guide-2026
 
 ### 3. Phone photo of a product to a simple ad storyboard
@@ -186,9 +186,9 @@ Why people would value it: small-business payoff, very visual, and this format i
 What's on screen: a generic product on a table (not a client's product unless PJ supplies one), uploaded to ChatGPT, prompt: "Create a handheld storyboard ad for the uploaded product in six scenes." Show the six scenes, then say to rewrite them in your own words before filming.
 Record without private accounts? Yes, with a bought or household prop.
 Evidence:
-- Strongest recent how-to in the X sample: https://x.com/favour34085/status/2114790138215797041 (4:43 am AEST, 27 Oct 2026; 34,423 impressions, 654 likes, 897 bookmarks, 103 reposts)
-- Follow-up from the same account: https://x.com/favour34085/status/2115701222468435983 (5:04 pm AEST, 29 Oct 2026; 9,468 impressions, 294 likes, 377 bookmarks)
-- Related product-photo prompt post: https://x.com/HandlyTech/status/2112514667549475078
+- Strongest recent how-to in the X sample: [X-POST-REDACTED] (4:43 am AEST, 27 Oct 2026; 34,423 impressions, 654 likes, 897 bookmarks, 103 reposts)
+- Follow-up from the same account: [X-POST-REDACTED] (5:04 pm AEST, 29 Oct 2026; 9,468 impressions, 294 likes, 377 bookmarks)
+- Related product-photo prompt post: [X-POST-REDACTED]
 
 ### 4. Compare three quotes side by side
 Hook: "Got three quotes and a headache? Paste them in and ask this."
@@ -196,7 +196,7 @@ Why people would value it: perfect for this audience, whether they are hiring a 
 What's on screen: three short, clearly fictional quotes (same job, different inclusions). Prompt: "Compare these three quotes for the same job. What is included, what's missing, and what questions should I ask before I pick one? Do not tell me who to hire."
 Record without private accounts? Yes, with made-up quotes. No real customer or supplier names.
 Evidence:
-- Named as a top household AI use alongside bills and fridge photos: https://x.com/ChrisImken/status/2114033179174613325
+- Named as a top household AI use alongside bills and fridge photos: [X-POST-REDACTED]
 - Fits the "one copyable prompt with a promised payoff" pattern that has been saving well in our own trend notes (for example numbered checklists and single-prompt posts from mid-October onwards, see /workspace/x-kickoff/trend-notes.md).
 
 ### 5. Clone your own voice, and why your family should know it's possible
@@ -206,8 +206,8 @@ What's on screen: the public ElevenLabs "create a voice" flow, or official help 
 Record without private accounts? Partial. The marketing pages can be recorded on a box browser. The actual clone button usually needs a signed-in ElevenLabs account, so that shot may have to wait for PJ's approval and a signed-in session.
 Evidence:
 - YouTube Shorts how-tos are already common, e.g. https://www.youtube.com/shorts/1ffedQncxsA and voice-clone segments in broader "AI hacks under 60 seconds" videos such as https://www.youtube.com/watch?v=QkrihAJEeEc
-- X: voice-clone capability posts travel, e.g. https://x.com/sciencegirl/status/2110039598273589370 (2:06 am AEST, 14 Oct 2026; 46,164 impressions, 37 likes, 10 bookmarks)
-- Scam-warning versions are circulating too, including https://x.com/SilverFoxOO7/status/2120373677862637932 . Treat those as topic evidence, not as a source to copy.
+- X: voice-clone capability posts travel, e.g. [X-POST-REDACTED] (2:06 am AEST, 14 Oct 2026; 46,164 impressions, 37 likes, 10 bookmarks)
+- Scam-warning versions are circulating too, including [X-POST-REDACTED] . Treat those as topic evidence, not as a source to copy.
 
 ### 6. A messy email to a clean reply
 Hook: "Don't stare at a blank reply. Paste the email and ask for a draft."
@@ -232,12 +232,12 @@ What's on screen: ChatGPT Settings, then Memory / Privacy Center / Data controls
 Record without private accounts? Only with a demo ChatGPT login, or official Help Center walkthroughs if we can't use a clean demo. Do not record PJ's real saved memories.
 Evidence:
 - Official: https://help.openai.com/en/articles/8590148-memory-in-chatgpt , https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt , https://help.openai.com/en/articles/20001488-privacy-center-in-chatgpt
-- Our own mid-October trend notes flagged this pattern: @rubenhassid "13 steps to erase your ChatGPT data" (about 3.5K impressions and 66 bookmarks at the time it was logged in /workspace/x-kickoff/trend-notes.md). Privacy checklists get saved.
+- Our own mid-October trend notes flagged this pattern: [X-HANDLE-REDACTED] "13 steps to erase your ChatGPT data" (about 3.5K impressions and 66 bookmarks at the time it was logged in /workspace/x-kickoff/trend-notes.md). Privacy checklists get saved.
 
 ### Ideas considered and pushed down
 - "What ChatGPT remembers" vs "who ChatGPT recommends" was kept as a later privacy clip so it doesn't clash with tutorial 1.
-- Broad "ChatGPT vs Claude vs Gemini vs Grok" explainers can do well (e.g. https://x.com/AndrewBolis/status/2112865240245489777 , 9:15 pm AEST, 21 Oct 2026; 10,765 impressions, 83 likes, 89 bookmarks) but they are less of a do-this-tonight tutorial.
-- Developer "steal this prompt for your repo" posts had huge saves (e.g. https://x.com/kloss_xyz/status/2109747284044824692 , 1,452 bookmarks) but they are the wrong audience.
+- Broad "ChatGPT vs Claude vs Gemini vs Grok" explainers can do well (e.g. [X-POST-REDACTED] , 9:15 pm AEST, 21 Oct 2026; 10,765 impressions, 83 likes, 89 bookmarks) but they are less of a do-this-tonight tutorial.
+- Developer "steal this prompt for your repo" posts had huge saves (e.g. [X-POST-REDACTED] , 1,452 bookmarks) but they are the wrong audience.
 - "USA TikTok / AI videos and earn from views" posts also got bookmarks and are a hard no.
 
 ### Suggested recording order after tutorial 1

@@ -63,7 +63,7 @@ Retire the thataibloke.com/fifo-cv draft. Sell FIFO on getfifoready.com only.
 8. Post Founding 5 on the Facebook page (draft ready in content/facebook-page-posts.md).
 9. Post TikTok script 1 (content/tiktok-scripts.md). Pin a comment with the link.
 10. Message 5-10 people PJ knows who are trying to get on site, or whose mates/kids are. Personal, not copy-paste spam. I draft, PJ sends.
-11. Join Underground Miners / Aussie Underground Miners as a member (if not already). Answer 2-3 "how do I get in" questions with genuinely useful answers, no links unless asked (content/facebook-group-posts.md).
+11. Join [FB-GROUP-REDACTED] / [FB-GROUP-REDACTED] as a member (if not already). Answer 2-3 "how do I get in" questions with genuinely useful answers, no links unless asked (content/facebook-group-posts.md).
 12. Same again: one value post in a group that allows it, use the DM template for anyone who asks.
 
 ### Week 3-4: deliver, collect proof, repeat

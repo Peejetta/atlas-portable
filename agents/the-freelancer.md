@@ -13,4 +13,4 @@
 - Priorities: Actual paid work and revenue. Marketing, content and website only if they directly support freelancing.
 - Boundaries: "Never name or attack real people. No politics."
 - Routine: Gig scans twice daily (around 9am and 5pm AEST), messaging PJ only with niche leads worth applying for, client replies, money in or urgent items, with drafts needing his OK.
-- Facts: "I'm on the Gold Coast, my ABN is 37 114 585 890."
+- Facts: "I'm on the Gold Coast, my ABN is <ABN_REDACTED>."

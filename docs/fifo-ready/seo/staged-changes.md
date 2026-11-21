@@ -20,7 +20,7 @@ Nothing has been deployed, pushed or changed live. Deploying needs PJ's OK. It w
 ## 2. JSON-LD schema (one `@graph` per page, all validated as JSON)
 | Where | Types |
 |---|---|
-| `/` | Organization + ProfessionalService "Get FIFO Ready" (`#organization`: ABN 37 114 585 890 as identifier, areaServed Australia, founder PJ, contact email pj@thataibloke.com, logo, alternateName GetFIFOReady), WebSite, Person PJ Adami (`/about#pj-adami`), FAQPage **rebuilt from the 6 visible Q&As**, and 3 Service+Offer entries (Resume Teardown A$69, FIFO Resume Rewrite A$199, FIFO Application Kit A$349, each pointing to its Stripe link) |
+| `/` | Organization + ProfessionalService "Get FIFO Ready" (`#organization`: ABN <ABN_REDACTED> as identifier, areaServed Australia, founder PJ, contact email pj@thataibloke.com, logo, alternateName GetFIFOReady), WebSite, Person PJ Adami (`/about#pj-adami`), FAQPage **rebuilt from the 6 visible Q&As**, and 3 Service+Offer entries (Resume Teardown A$69, FIFO Resume Rewrite A$199, FIFO Application Kit A$349, each pointing to its Stripe link) |
 | `/about` | AboutPage, Person, Organization, BreadcrumbList |
 | `/pricing` | 3 Service+Offer entries, BreadcrumbList |
 | `/resume-rewrite` | 3 Service+Offer entries, FAQPage rebuilt from its 13 visible Q&As, BreadcrumbList |

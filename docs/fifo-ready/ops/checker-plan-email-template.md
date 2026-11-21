@@ -68,7 +68,7 @@ getfifoready.com
 
 [P.S. LINE: optional, see below]
 
-*You're getting this because you asked for your FIFO plan at getfifoready.com. If you don't want any more emails from me, just reply "stop". Get FIFO Ready, a registered business name of Peter James Adami, ABN 37 114 585 890.*
+*You're getting this because you asked for your FIFO plan at getfifoready.com. If you don't want any more emails from me, just reply "stop". Get FIFO Ready, a registered business name of Peter James Adami, ABN <ABN_REDACTED>.*
 
 ---
 

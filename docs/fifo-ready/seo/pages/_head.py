@@ -76,7 +76,7 @@ def page(slug,title,desc,h1,eyebrow,body,crumb,faqs=None):
       <a href="/refunds">Refunds</a>
     </div>
 __GUIDES__
-    <p class="footer-disclaimer">GetFIFOReady is practical worker-side guidance, not recruiting, HR, migration, legal, financial, training or job-placement advice. No job outcomes are guaranteed. Independent and not affiliated with or endorsed by any employer or mining company. Get FIFO Ready is a registered business name of Peter James Adami, ABN 37 114 585 890.</p>
+    <p class="footer-disclaimer">GetFIFOReady is practical worker-side guidance, not recruiting, HR, migration, legal, financial, training or job-placement advice. No job outcomes are guaranteed. Independent and not affiliated with or endorsed by any employer or mining company. Get FIFO Ready is a registered business name of Peter James Adami, ABN <ABN_REDACTED>.</p>
   </div>
 </footer>
 </body>

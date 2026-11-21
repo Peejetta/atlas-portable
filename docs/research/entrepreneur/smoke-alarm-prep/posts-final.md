@@ -78,49 +78,49 @@ Services for Hire is for advertising a service, not selling leftover alarms. Pol
 
 Community groups first (8), then a few buy-swap-sell (rules are usually tighter). Member counts were not independently verified this turn. Self-promo rules were not visible without joining, so each line says that.
 
-1. Palm Beach and Currumbin and Elanora Residents Community Group Official
-   https://www.facebook.com/groups/palmbeachandcurrumbinandelanoraresidents/
+1. [FB-GROUP-REDACTED]
+   [FB-GROUP-REDACTED]
    Rules: not visible without joining. Read them before posting.
 
-2. Mermaid - Nobbys and Miami Community.
-   https://www.facebook.com/groups/1207579756058189/
+2. [FB-GROUP-REDACTED]
+   [FB-GROUP-REDACTED]
    Rules: not visible without joining. This group has had local business intros, but check current rules.
 
-3. BURLEIGH WATERS RESIDENTS
-   https://www.facebook.com/groups/3067294346828213/
+3. [FB-GROUP-REDACTED]
+   [FB-GROUP-REDACTED]
    Rules: not visible without joining.
 
-4. Burleigh Heads Social Community
-   https://www.facebook.com/groups/462922303916007/
+4. [FB-GROUP-REDACTED]
+   [FB-GROUP-REDACTED]
    Rules: not visible without joining. People do ask for local tradies here.
 
-5. Southport, Labrador, Arundel, Biggera Waters, Runaway Bay Community Hub
-   https://www.facebook.com/groups/southportlabradorarundelbiggerawaters/
+5. [FB-GROUP-REDACTED]
+   [FB-GROUP-REDACTED]
    Rules: not visible without joining.
 
-6. Gold Coast Community
-   https://www.facebook.com/groups/thegold.coast.community/
+6. [FB-GROUP-REDACTED]
+   [FB-GROUP-REDACTED]
    Rules: not visible without joining.
 
-7. Tweed / Kingscliff / Banora / Terranora / Coolangatta Community Page
-   https://www.facebook.com/groups/680543189594419/
+7. [FB-GROUP-REDACTED]
+   [FB-GROUP-REDACTED]
    Rules: not visible without joining. Southern end of the Coast, still in range.
 
-8. Gold Coast Community Network Australia
-   https://www.facebook.com/groups/2610285699290291/
+8. [FB-GROUP-REDACTED]
+   [FB-GROUP-REDACTED]
    Rules: not visible without joining.
 
-9. Varsity Lakes Robina Burleigh Heads Reedy Creek Mudgeeraba BUY SELL SWAP
-   https://www.facebook.com/groups/206440456682777/
+9. [FB-GROUP-REDACTED]
+   [FB-GROUP-REDACTED]
    Rules: not visible without joining. Buy-swap-sell groups often ban service ads or require a paid promo. Check first, skip if they say no businesses.
 
-10. GOLD COAST BUY, SWAP, SELL, GIVEAWAY'S EVERY FORTNIGHT
+10. [FB-GROUP-REDACTED]
     Listed on a public group directory (mygroupfinder.com/buy-sell-swap-gold-coast/). Search the exact name in Facebook. The directory blurb mentions business advertising, which usually means a paid or admin-approved post. Do not post a cold service ad until you read the rules.
 
-11. Buy and Sell Marketplace Gold Coast
+11. [FB-GROUP-REDACTED]
     Same directory as above. Search the exact name in Facebook. Likely the same tight marketplace rules.
 
-12. Coomera To Tweed Buy sell swap
+12. [FB-GROUP-REDACTED]
     Same directory. Search the exact name in Facebook. Check rules before posting.
 
 Suggested first wave (after you join and read the rules): groups 1, 2, 3, 4 and 5, using variant A. Leave buy-swap-sell until you know they allow it.

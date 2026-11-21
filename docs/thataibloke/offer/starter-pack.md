@@ -4,7 +4,7 @@ Status: v1 approved by PJ on 22 Oct 2026 (Never Miss a Job Setup $1,490; foundin
 
 Positioning: "I set up the tools you already pay for so every call, enquiry and quote gets a fast reply while you're on the tools — done for you, online, in a week."
 
-All prices AUD and GST-free (PJ Adami, ABN 37 114 585 890, not registered for GST). Pricing is PJ's proposed pricing, benchmarked against competitors in research/competitors.md — not market-tested yet.
+All prices AUD and GST-free (PJ Adami, ABN <ABN_REDACTED>, not registered for GST). Pricing is PJ's proposed pricing, benchmarked against competitors in research/competitors.md — not market-tested yet.
 
 ## The Starter Pack: "Never Miss a Job Setup"
 Setup: $1,490 one-off (Founding rate $990 for first 5 clients in exchange for a testimonial + before/after numbers)

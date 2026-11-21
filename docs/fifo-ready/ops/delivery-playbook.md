@@ -133,7 +133,7 @@ Length, fonts, file name, phone-friendly, remove DOB and address, PDF vs Word.
 **9. Want it done for you?**
 "If you'd rather I rewrite it, your $69 comes off the Rewrite or the Application Kit if you upgrade within 14 days. Your code: [CODE], valid until [date]."
 
-**Footer:** "This is honest feedback from someone who works underground, not a recruiter. Nobody can guarantee a job, and I don't. Get FIFO Ready, a registered business name of Peter James Adami, ABN 37 114 585 890."
+**Footer:** "This is honest feedback from someone who works underground, not a recruiter. Nobody can guarantee a job, and I don't. Get FIFO Ready, a registered business name of Peter James Adami, ABN <ABN_REDACTED>."
 
 ### B. Rewrite (or Kit) delivery email
 

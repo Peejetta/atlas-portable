@@ -9,9 +9,9 @@ Date: 16 Nov 2026 (Brisbane). Light pass: Spotify + limitless.fm show notes and 
 - **Website / episodes / transcripts:** https://limitless.fm/ and https://limitless.fm/episodes (transcripts at `/transcript` on each episode page)
 - **Spotify:** https://open.spotify.com/show/5oV29YUL8AzzwXkxEXlRMQ
 - **Apple:** https://podcasts.apple.com/us/podcast/limitless-podcast/id1813210890
-- **YouTube:** https://www.youtube.com/@Limitless-FM (channel ID `UCCRxYlYOmLE2l5wxs3ckJtg`)
-- **Host X:** https://x.com/cryptopunk7213
-- **Show X:** https://x.com/LimitlessFT
+- **YouTube:** https://www.youtube.com/[X-HANDLE-REDACTED]-FM (channel ID `UCCRxYlYOmLE2l5wxs3ckJtg`)
+- **Host X:** [X-PROFILE-REDACTED]
+- **Show X:** [X-PROFILE-REDACTED]
 - **Newsletter (older show notes):** https://limitlessft.substack.com/ — listed historically; this pass did not get a usable feed, so treat as maybe dormant.
 
 ## Episodes checked (short extracts)
@@ -55,7 +55,7 @@ He runs a same-day briefing, not a weekly magazine. Lead with one breaking story
 | 12 | Apollo / similar sell-side or research notes on AI ROI | E260 | Search for the named report, then WebFetch if a public page or PDF exists. |
 | 13 | Artificial Analysis (implied "number one model" claims) | E258, and wider coverage of Fable 5.2 vs Gemini Carbon | WebFetch https://artificialanalysis.ai/ |
 | 14 | Long-form interviews (Dwarkesh and other podcasts) | E259 notes; Jensen "on countless podcasts" | Use only when a clip or transcript is the actual source of a quote. |
-| 15 | Host / show X, as a scout only | He posts and invites DMs | https://x.com/cryptopunk7213 and https://x.com/LimitlessFT — useful to notice a story, never to cite as the source. |
+| 15 | Host / show X, as a scout only | He posts and invites DMs | [X-PROFILE-REDACTED] and [X-PROFILE-REDACTED] — useful to notice a story, never to cite as the source. |
 
 Optional cheap scout, not a source: the latest episode blurb on https://limitless.fm/ . If we use it, we still have to open the primary link before anything is handed on.
 

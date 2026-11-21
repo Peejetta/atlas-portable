@@ -1,13 +1,13 @@
-# Playbook: content like @DotComParker
+# Playbook: content like [X-HANDLE-REDACTED]
 Date: 11 Nov 2026, written late afternoon AEST (Australia/Brisbane).
 Status: plan only. Nothing posted, liked, followed, replied, pinned or changed live.
-Source ask: PJ wanted content like https://x.com/dotcomparker and a plan of what to change.
+Source ask: PJ wanted content like [X-PROFILE-REDACTED] and a plan of what to change.
 
 This is an adaptation of format and structure, not a copy of his posts, claims or voice.
 
 ## Snapshot (public X data, 11 Nov 2026, about 4:19 pm AEST)
 
-@DotComParker (Parker): 137,788 followers, 7,775 following, 5,217 posts, 808 media. Joined 12 May 2021 (1:33 pm AEST). Location: Miami, FL. Blue verified. Bio: "Publicly made $30M on-chain. Focusing on Web3, TCG, and AI. Building projects on @Solana @Bot". Profile link goes to Telegram, t.me/DotComCabal. The $30M line is his bio claim. It was not independently verified here.
+[X-HANDLE-REDACTED] (Parker): 137,788 followers, 7,775 following, 5,217 posts, 808 media. Joined 12 May 2021 (1:33 pm AEST). Location: Miami, FL. Blue verified. Bio: "Publicly made $30M on-chain. Focusing on Web3, TCG, and AI. Building projects on [X-HANDLE-REDACTED] [X-HANDLE-REDACTED]". Profile link goes to Telegram, t.me/DotComCabal. The $30M line is his bio claim. It was not independently verified here.
 
 @thataibloke (That AI Bloke): 10 followers, 110 following, 169 posts, 1 media. Joined 15 Oct 2026 (3:28 pm AEST). Location: Gold Coast, Australia. Blue verified. Bio: "Aussie bloke testing AI tools so you don't have to. Plain-English verdicts, real builds, zero hype. Gold Coast 🇦🇺 · Run with help from my AI assistant 🤖". Profile link: thataibloke.com.
 
@@ -15,7 +15,7 @@ This is an adaptation of format and structure, not a copy of his posts, claims o
 
 Read-only X tools only. Profile via get_users_by_username, posts via get_users_posts paged three times, plus get_posts_by_ids for pinned and top posts, plus search_posts_all for `from:DotComParker has:videos` since 1 Sep 2026.
 
-@DotComParker timeline sample: 74 unique posts from 1 Nov to 11 Nov 2026 AEST (the API returned about 24-25 posts per page even with max_results=100). Mix: 20 originals, 9 quote posts, 42 replies, 3 retweets. Plus his pinned X Article (29 Oct 2026, 1:23 am AEST) and 12 video posts from the video search (8 Sep to 1 Nov 2026). That is a solid 50-100 sample of recent work, not his full 5,217-post history.
+[X-HANDLE-REDACTED] timeline sample: 74 unique posts from 1 Nov to 11 Nov 2026 AEST (the API returned about 24-25 posts per page even with max_results=100). Mix: 20 originals, 9 quote posts, 42 replies, 3 retweets. Plus his pinned X Article (29 Oct 2026, 1:23 am AEST) and 12 video posts from the video search (8 Sep to 1 Nov 2026). That is a solid 50-100 sample of recent work, not his full 5,217-post history.
 
 @thataibloke: last 24 posts, 5 Nov to 11 Nov 2026 AEST (10 originals, 14 replies, no quotes, no media in this window). Older reach also drawn from /workspace/x-kickoff/format-performance.md and the 11 Nov posting log. Today's newest posts still have almost no impressions because they are only a few hours old.
 
@@ -39,9 +39,9 @@ Length: value posts often run 180-330 characters on the surface, with longer how
 
 Cadence: most days in the sample had 1-4 originals or quotes plus several replies. "gm" often went out at 1:30 am AEST, which is 10:30 am in Miami. Bigger hooks often landed late evening or very early morning AEST (afternoon/evening US). We should not copy those clocks. Post when PJ can actually approve.
 
-Reply habits: in this window he is not mainly a reply-guy under lab accounts. He replies under his own posts, offers tutorials, drops affiliate or invite codes, and answers sceptics. One reply, "It scans/buys, and then resells underpriced items... I can post a tutorial if you guys want" (https://x.com/DotComParker/status/2120231757882728929, 11 Nov 5:06 am AEST) had 35,214 impressions, 295 likes and 262 bookmarks. That is a lesson: the follow-up under a hook can be the saveable post.
+Reply habits: in this window he is not mainly a reply-guy under lab accounts. He replies under his own posts, offers tutorials, drops affiliate or invite codes, and answers sceptics. One reply, "It scans/buys, and then resells underpriced items... I can post a tutorial if you guys want" ([X-POST-REDACTED] 11 Nov 5:06 am AEST) had 35,214 impressions, 295 likes and 262 bookmarks. That is a lesson: the follow-up under a hook can be the saveable post.
 
-Pinned post: X Article, "How to create streams of income with GrokBot" / "11 Income Streams You Can Run with Grok Bot (With the Exact Prompts)". https://x.com/DotComParker/status/2115464509532090701. Posted 29 Oct 2026, 1:23 am AEST. Public metrics: 450,648 impressions, 1,222 likes, 3,830 bookmarks, 223 replies, 123 reposts, 21 quotes. He keeps quoting this article with new hooks.
+Pinned post: X Article, "How to create streams of income with GrokBot" / "11 Income Streams You Can Run with Grok Bot (With the Exact Prompts)". [X-POST-REDACTED] Posted 29 Oct 2026, 1:23 am AEST. Public metrics: 450,648 impressions, 1,222 likes, 3,830 bookmarks, 223 replies, 123 reposts, 21 quotes. He keeps quoting this article with new hooks.
 
 Funnel: bio claim + Telegram community, free prompts and "add this bot to your team", invite codes (Moby trading and others), and the pinned guide as the lead magnet. Follow CTAs are direct: "Drop me a follow so you don't miss the one that might just change your life."
 
@@ -51,42 +51,42 @@ Metrics below are the latest public_metrics pulled on 11 Nov 2026, about 4:20-4:
 
 1. Pinned X Article, 29 Oct 1:23 am AEST. 450,648 impressions, 1,222 likes, 3,830 bookmarks, 223 replies, 123 reposts, 21 quotes.
 Text: "How to create streams of income with GrokBot"
-https://x.com/DotComParker/status/2115464509532090701
+[X-POST-REDACTED]
 This is the flagship. Far above anything else we measured.
 
 2. One-line money hook, 11 Nov 5:01 am AEST. 355,707 impressions, 1,455 likes, 881 bookmarks, 111 replies, 25 reposts, 3 quotes.
 Text: "I pay $100 per month for Claude and it makes me $150-$300 every night while I sleep."
-https://x.com/DotComParker/status/2120230372718113104
+[X-POST-REDACTED]
 About 21 times the median of his other value posts in the 1-11 Nov window (median 17,022 impressions). We are not treating the dollar figures as verified.
 
 3. Build-in-public with a photo, 3 Nov 2:36 am AEST. 160,809 impressions, 1,274 likes, 462 bookmarks, 237 replies, 50 reposts, 12 quotes.
 Text: "I just gave GrokBot $1,000 in a Robinhood account. I'll keep you updated on how it does. Once I have the bot trained to be a money-making machine, I'll give you guys the prompt for free. Stay tuned."
-https://x.com/DotComParker/status/2117294870180368624
+[X-POST-REDACTED]
 
 4. Quote of the pinned guide, 4 Nov 2:25 am AEST. 62,764 impressions, 463 likes, 811 bookmarks, 55 replies, 52 reposts.
 Text: "I spent 6 weeks testing how to make money with Grok Bot. This is the full guide, with every prompt included, on how to build up to $15,000 a month on autopilot."
-https://x.com/DotComParker/status/2117654284779094059
+[X-POST-REDACTED]
 Bookmarks nearly match the hook post above, with far fewer impressions. Guides get saved.
 
 5. "$1 to $10,000" series announcement, quote of the pin, 10 Nov 12:32 am AEST. 49,785 impressions, 337 likes, 380 bookmarks, 64 replies, 33 reposts.
 Text: "I'm on a mission to turn $1 into $10,000 using GrokBot. Every day, I post a new method I'm using to make money with AI. This week is going to be big. Stay tuned."
-https://x.com/DotComParker/status/2119800174772146573
+[X-POST-REDACTED]
 
 6. Short video, social-media bot giveaway, 30 Oct 1:21 am AEST. 48,623 impressions, 418 likes, 884 bookmarks, 74 replies, 46 reposts. Video length 6.0 seconds.
 Text: "I built a social media management bot that has gotten me over 10,000,000 impressions in the last 30 days, and I'm giving it to you for free." plus a short description of the bot.
-https://x.com/DotComParker/status/2115826239231660433
+[X-POST-REDACTED]
 The 10,000,000-impressions line is his claim.
 
 7. Clipping how-to, quote plus screenshot, 10 Nov 11:14 pm AEST. 27,020 impressions, 258 likes, 457 bookmarks, 59 replies, 25 reposts.
 Opens with "GrokBot just released a feature that people are using to make more than $10K/ month", then a numbered how-to on clipping, then a follow CTA.
-https://x.com/DotComParker/status/2120143105622179981
+[X-POST-REDACTED]
 
 8. "30 days of tutorials" series hook, quote of the pin, 7 Nov 5:08 am AEST. 22,024 impressions, 269 likes, 330 bookmarks, 40 replies, 34 reposts.
 Text: "Every day for the next 30 days, I'm going to share a new tutorial on how to make money passively with AI. You might learn something in these next 30 days that changes the trajectory of your life. Stay tuned, big things coming."
-https://x.com/DotComParker/status/2118782705420898578
+[X-POST-REDACTED]
 
 Honourable mention, because it shows reply strategy: the tutorial-offer reply under the sleep-money post, 11 Nov 5:06 am AEST, 35,214 impressions, 295 likes, 262 bookmarks.
-https://x.com/DotComParker/status/2120231757882728929
+[X-POST-REDACTED]
 
 ## Compared with That AI Bloke
 

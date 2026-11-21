@@ -25,4 +25,4 @@ Sources: gumroad.com `/products`, `/dashboard`, `/dashboard/sales`, `/checkout/d
 
 ## 2026-11-16 Facebook (optional)
 
-Box browser hit a Facebook login wall at https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F469564783217562%2F (offers “Continue Pj Adami,” “Use another profile,” and “Log in”). Stopped without signing in. Could not confirm WA FIFO Communities membership or the Tradies in Australia pending kit post. Planner promo not posted.
+Box browser hit a Facebook login wall at [FB-GROUP-REDACTED] (offers “Continue Pj Adami,” “Use another profile,” and “Log in”). Stopped without signing in. Could not confirm WA FIFO Communities membership or the Tradies in Australia pending kit post. Planner promo not posted.

@@ -4,7 +4,7 @@
 
 Version: draft 0.1, 16 Oct 2026
 
-**Who we are:** PJ Adami trading as That AI Bloke, ABN 37 114 585 890, Gold Coast QLD. Email pj@thataibloke.com.
+**Who we are:** PJ Adami trading as That AI Bloke, ABN <ABN_REDACTED>, Gold Coast QLD. Email pj@thataibloke.com.
 **You:** the business named on your scope email or payment.
 
 ## 1. What these terms cover

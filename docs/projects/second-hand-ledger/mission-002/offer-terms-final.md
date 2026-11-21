@@ -30,7 +30,7 @@ The earlier planning note in `payment-flow.md` mentioned CSV export for Concept 
 
 ### 1. Who you are buying from
 
-The seller is **Peter James Adami**, a sole trader in Queensland, Australia, ABN **37 114 585 890**.
+The seller is **Peter James Adami**, a sole trader in Queensland, Australia, ABN **<ABN_REDACTED>**.
 
 He is **not registered for GST**. The prices below are the full prices. GST is not added, and receipts are not tax invoices.
 
@@ -150,7 +150,7 @@ Do not switch payments on until these copy and product points match the approved
 1. Replace the current early-access paragraph (“no confirmed release date”, “what we plan to provide if early access goes ahead”) with the approved offer: price, what is delivered, when, how long, what is excluded, the 30-day refund, and the consumer-guarantee sentence.
 2. State clearly whether the calculators remain free, or describe the paid-only benefit if one has been built.
 3. Do not promise CSV export, marketplace imports, live pricing, or cross-device sync unless they exist.
-4. Show the seller as Peter James Adami, ABN 37 114 585 890, and the GST position (no GST charged).
+4. Show the seller as Peter James Adami, ABN <ABN_REDACTED>, and the GST position (no GST charged).
 5. Link these terms and the privacy notice from the pricing section and from checkout (Stripe Payment Links can include a terms link).
 6. Add `[CONTACT EMAIL]` as the support and refund address, and have someone monitoring it.
 7. Keep the interest-list button only while payments are off; when payments are on, the button should go to Stripe and must not imply that payment has been taken before Stripe confirms it.

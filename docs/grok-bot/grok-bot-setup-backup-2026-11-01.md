@@ -18,7 +18,7 @@ Made 1 Nov 2026, 9:00 AM AEST (Brisbane) by Grokbot Scout. No passwords, tokens,
     - Priorities: Actual paid work and revenue. Marketing, content and website only if they directly support freelancing.
     - Boundaries: "Never name or attack real people. No politics."
     - Routine: "One clear morning update with progress against the goal, the best opportunities and ready drafts needing my OK."
-    - Facts: "I'm on the Gold Coast, my ABN is 37 114 585 890."
+    - Facts: "I'm on the Gold Coast, my ABN is <ABN_REDACTED>."
 
 - Routines: not readable from this bot (each bot's routines are only visible to that bot). Ask the bot to list them, or copy from its Routines panel.
 

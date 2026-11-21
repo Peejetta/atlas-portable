@@ -4,7 +4,7 @@ Researched 13 Nov 2026, about 6:21pm Australia/Brisbane. Research only: nothing 
 
 - **URL:** https://youtu.be/G3i2k6DdI0o (canonical: https://www.youtube.com/watch?v=G3i2k6DdI0o)
 - **Title:** Claude Fable 5.2: How I'd Make Money With It
-- **Channel:** Greg Isenberg (@GregIsenberg)
+- **Channel:** Greg Isenberg ([X-HANDLE-REDACTED])
 - **Published:** 10 Nov 2026 (TubeAlfred date)
 - **Duration:** 19:35
 - **Public counts as at about 6:21pm Australia/Brisbane, 13 Nov 2026:** 78,005 views, 1,756 likes, 89 comments

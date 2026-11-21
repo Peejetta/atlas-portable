@@ -5,7 +5,7 @@
 ## Video
 
 - Title: People Are Using AI to Hack Everything They Own
-- Channel: Slop Architect ([@SlopArchitect](https://www.youtube.com/@SlopArchitect))
+- Channel: Slop Architect ([[X-HANDLE-REDACTED]](https://www.youtube.com/[X-HANDLE-REDACTED]))
 - URL: https://youtu.be/YtBrjCXQUkg (id `YtBrjCXQUkg`)
 - Published: 26 Oct 2026 (third-party mirrors; one copy lists 25 Oct, likely a timezone split)
 - Length: about 15 minutes 46 seconds (third-party summaries)

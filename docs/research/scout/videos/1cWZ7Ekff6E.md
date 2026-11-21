@@ -4,8 +4,8 @@ Researched 12 Nov 2026, evening, Australia/Brisbane. Research only: nothing was 
 
 - **URL:** https://youtu.be/1cWZ7Ekff6E (canonical: https://www.youtube.com/watch?v=1cWZ7Ekff6E)
 - **Title:** Use Grok Bot Better Than 99% of People (Full Course)
-- **Channel:** Greg Isenberg (@GregIsenberg)
-- **Guest:** Ras Mic (X: @Rasmic, YouTube: @rasmic). Auto-captions often write this as "Ross Mike".
+- **Channel:** Greg Isenberg ([X-HANDLE-REDACTED])
+- **Guest:** Ras Mic (X: [X-HANDLE-REDACTED], YouTube: [X-HANDLE-REDACTED]). Auto-captions often write this as "Ross Mike".
 - **Published:** 11 Nov 2026 (TubeAlfred date)
 - **Duration:** 48:31
 - **Public counts as at about 10:10pm Australia/Brisbane, 12 Nov 2026:** 35,387 views, 624 likes, 40 comments

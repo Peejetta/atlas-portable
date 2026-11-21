@@ -11,7 +11,7 @@ Applied for heaps of FIFO jobs and heard nothing back? I'm PJ, I work in an unde
 
 ---
 
-## B. Facebook value post (groups that allow it: FIFO Australia, ENTRY LEVEL)
+## B. Facebook value post (groups that allow it: [FB-GROUP-REDACTED], ENTRY LEVEL)
 
 Rules: don't open with "I work in an underground mine". End with the DM line.
 
@@ -31,7 +31,7 @@ Rules: don't open with "I work in an underground mine". End with the DM line.
 
 ---
 
-## C. Short version for no-self-promo groups (Mining FIFO jobs and advice., FIFO Mining Jobs WA)
+## C. Short version for no-self-promo groups ([FB-GROUP-REDACTED]., FIFO Mining Jobs WA)
 
 Rules: no link, no price, no offer. Value only. End with the "get stuck" line. Works as a standalone post or as a comment reply on someone's "no replies" post.
 
@@ -67,7 +67,7 @@ Notes for PJ before sending any of these:
 
 ### D3. Reece (Messenger, first message, only if he engages first)
 
-> G'day Reece, PJ here from the Mining FIFO jobs and advice group. I work in an underground mine in QLD and I help people with their FIFO applications. 3 years of FIFO and DIDO TA work plus forklift and EWP is good stuff, it just needs to be up front where it gets seen.
+> G'day Reece, PJ here from the [FB-GROUP-REDACTED] group. I work in an underground mine in QLD and I help people with their FIFO applications. 3 years of FIFO and DIDO TA work plus forklift and EWP is good stuff, it just needs to be up front where it gets seen.
 >
 > If you want it done for you, I do a $199 FIFO Resume Rewrite. You send me 3 TA ads you'd actually go for, I match what they ask for against what you've really done, mark any gaps, and rewrite every line using only your real numbers. Nothing made up, and if I'm not sure of something I ask you. Word and PDF in 5 business days, plus your agency call script: getfifoready.com/resume-rewrite
 >

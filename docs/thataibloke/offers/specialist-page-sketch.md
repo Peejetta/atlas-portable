@@ -66,7 +66,7 @@ GUARANTEE
 
 CTA
  [ Book a free 15-min chat ] -> https://calendar.app.google/4WCCZy7TttXJ6reEA
- Small print: Set up by That AI Bloke (PJ Adami, ABN 37 114 585 890). AI-powered; you approve the wording before it goes live.
+ Small print: Set up by That AI Bloke (PJ Adami, ABN <ABN_REDACTED>). AI-powered; you approve the wording before it goes live.
 ```
 
 ---

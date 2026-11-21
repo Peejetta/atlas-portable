@@ -1,6 +1,6 @@
 # Quick offers (direct, paid by Stripe link)
 
-Created 18 Oct 2026. AUD, one-time, no GST added (not registered). ABN 37 114 585 890.
+Created 18 Oct 2026. AUD, one-time, no GST added (not registered). ABN <ABN_REDACTED>.
 All three checkouts collect: **email, full name, phone, and a required "Job you're going for" field.** After payment, Stripe redirects to https://thataibloke.com/thanks.html (same as the existing links).
 
 | Offer | Price | Stripe link | Turnaround | Includes |
