@@ -7,18 +7,20 @@ import sqlite3
 import sys
 from collections.abc import Sequence
 from contextlib import closing
-from importlib import import_module
 from pathlib import Path
 from typing import TextIO
 
+from ._fixtures import recorded_transports
 from .approvals import STATUSES, ApprovalError, ApprovalQueue
 from .clock import Clock, SystemClock, brisbane_day_key, brisbane_month_key
 from .config import ConfigError, load_allowlist, load_job, load_limits, load_models
+from .fetch import SafeFetcher, https_connector, system_resolver
+from .jobs import JobConfig, gather_sources, run_job
 from .ledger import connect
 from .limits import BudgetBlocked, BudgetGuard
 from .money import from_micro
 from .reconcile import reconcile_uncertain
-from .transport import MockTransport
+from .transport import MockTransport, OpenRouterTransport
 
 _ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,7 +45,10 @@ def _parser(out: TextIO) -> _Parser:
     set_output(parser)
     parser.add_argument("--db", type=Path, default=_ROOT / "data" / "atlas.sqlite")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("run").add_argument("job_yaml", type=Path)
+    run = commands.add_parser("run")
+    run.add_argument("job_yaml", type=Path)
+    run.add_argument("--mock-fixtures", type=Path, metavar="DIR", help="offline dry-run fixtures")
+    run.add_argument("--out-dir", type=Path, default=_ROOT / "out")
     approvals = commands.add_parser("approvals")
     actions = approvals.add_subparsers(dest="action", required=True)
     actions.add_parser("list").add_argument("--status", choices=STATUSES)
@@ -127,7 +132,9 @@ def main(
 def _dispatch(args: argparse.Namespace, clock: Clock, out: TextIO) -> int:
     command = args.command
     live_enabled = os.getenv("ATLAS_ALLOW_LIVE") == "1"
-    if command == "reconcile" and not live_enabled:
+    if not live_enabled and (command == "reconcile" or (
+        command == "run" and args.mock_fixtures is None
+    )):
         print("live transport disabled", file=out)
         return 3
 
@@ -136,20 +143,14 @@ def _dispatch(args: argparse.Namespace, clock: Clock, out: TextIO) -> int:
         models = load_models(_ROOT / "config" / "models.yaml")
     if command == "run":
         job = load_job(args.job_yaml, limits, models)
-        allowlist = load_allowlist(_ROOT / "config" / "allowlist.yaml")
-        try:
-            jobs = import_module(".jobs", __package__)
-        except ModuleNotFoundError as exc:
-            if exc.name != "atlas.jobs":
-                raise
-            jobs = None
-        run_job = getattr(jobs, "run_job", None)
-        if not callable(run_job):
-            print("run not implemented until M5", file=out)
-            return 2
-        if not live_enabled:
-            print("live transport disabled", file=out)
-            return 3
+        config = JobConfig(limits, models, load_allowlist(_ROOT / "config" / "allowlist.yaml"), _ROOT)
+        domains, _ = gather_sources(job, config)
+        if args.mock_fixtures is None:
+            transport = OpenRouterTransport("OPENROUTER_API_KEY")
+            resolver, connector = system_resolver, https_connector
+        else:
+            transport, resolver, connector = recorded_transports(args.mock_fixtures)
+        fetcher = SafeFetcher(domains, resolver, connector, clock)
 
     if args.db == _ROOT / "data" / "atlas.sqlite":
         args.db.parent.mkdir(exist_ok=True)
@@ -170,5 +171,10 @@ def _dispatch(args: argparse.Namespace, clock: Clock, out: TextIO) -> int:
             reconcile_uncertain(guard, MockTransport(), clock)
             print("mock reconciliation complete", file=out)
         elif command == "run":
-            run_job(job, guard=guard, allowlist=allowlist, transport=MockTransport(), clock=clock)
+            result = run_job(job, config=config, conn=conn, transport=transport,
+                             fetcher=fetcher, clock=clock, out_dir=args.out_dir)
+            print(result.status + (f" ({result.reason})" if result.reason else ""), file=out)
+            if result.output_path is not None:
+                print(result.output_path, file=out)
+            return 0 if result.status == "ok" else 3
     return 0

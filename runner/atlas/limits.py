@@ -147,7 +147,7 @@ class BudgetGuard:
     def _blocked_reason(
         self, run_id: str, tier: str, model: str, cost: int, now: datetime
     ) -> Reason | None:
-        if self._flag("pause") == "1":
+        if self.is_paused():
             return "paused"
         entry = self.models.tiers.get(tier)
         if (
@@ -278,6 +278,19 @@ class BudgetGuard:
         if row is None:
             raise ValueError(f"unknown call {call_id}")
         return row
+
+    def is_paused(self) -> bool:
+        return self._flag("pause") == "1"
+
+    def finish_run(self, run_id: str, status: str) -> int:
+        with immediate(self.conn):
+            total = self.total_run(run_id)
+            # Settlement maintains the consumed total separately from uncertain holds.
+            self.conn.execute(
+                "UPDATE runs SET status = ?, ended_at = ? WHERE id = ?",
+                (status, _timestamp(self.clock.now()), run_id),
+            )
+        return total
 
     def set_pause(self) -> None:
         with immediate(self.conn):

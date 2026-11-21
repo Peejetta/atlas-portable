@@ -1,7 +1,7 @@
-# PJ must review feeds before M5 live use.
+# UNVERIFIED offline. PJ must review and approve these feeds before the first live run.
 tradie_ai:
-  domains: []
-  feeds: []
+  domains: [techcrunch.com]
+  feeds: [https://techcrunch.com/category/artificial-intelligence/feed/]
 real_estate_ai:
-  domains: []
-  feeds: []
+  domains: [www.housingwire.com]
+  feeds: [https://www.housingwire.com/feed/]

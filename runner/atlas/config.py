@@ -186,8 +186,8 @@ def load_job(path: str | Path, limits: Limits, models: Models | None = None) -> 
     output = _mapping(data["output"], "output", "type path")
     caps = _mapping(data["limits"], "job limits", "max_tool_calls max_fetch_bytes", "per_run_usd")
     approval = _mapping(data["approval"], "approval", "external_actions")
-    if output["type"] != "markdown" or approval["external_actions"] != "require":
-        raise ConfigError("MVP jobs require markdown output and external-action approval")
+    if output["type"] != "markdown" or approval["external_actions"] not in ("require", "none"):
+        raise ConfigError("MVP jobs require markdown output and a valid external-action policy")
     cap = _cap(caps["per_run_usd"], "per_run_usd") if "per_run_usd" in caps else limits.per_run_micro
     if cap > limits.per_run_micro:
         raise ConfigError("job per_run_usd exceeds global per-run cap")

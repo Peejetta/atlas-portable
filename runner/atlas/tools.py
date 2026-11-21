@@ -59,7 +59,7 @@ def _digest(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8", errors="surrogatepass")).hexdigest()
 
 
-def _wrap(source: str, value: str) -> str:
+def wrap_untrusted(source: str, value: str) -> str:
     return f'<untrusted_data source="{escape(source, quote=True)}">{_MARKER.sub("&lt;", value)}</untrusted_data>'
 
 
@@ -70,6 +70,7 @@ class ToolRegistry:
         self, job: Job, run_id: str, conn: sqlite3.Connection, fetcher: SafeFetcher,
         root: Path, *, feeds: tuple[str, ...] = (), step: Step | None = None,
         clock: Clock | None = None, max_file_bytes: int = 1_000_000,
+        cumulative_rss_bytes: bool = False,
     ):
         if step is not None and step not in job.steps:
             raise ValueError("step must belong to job")
@@ -84,6 +85,7 @@ class ToolRegistry:
         if max_file_bytes < 0:
             raise ValueError("invalid file size limit")
         self.max_file_bytes = max_file_bytes
+        self._rss_bytes_remaining = job.max_fetch_bytes if cumulative_rss_bytes else None
 
     def call(self, tool: str, **args: Any) -> str:
         hops: list[str] = []
@@ -111,7 +113,7 @@ class ToolRegistry:
             handler = {
                 "rss_read": self._rss_read, "fetch_url": self._fetch_url, "read_file": self._read_file,
             }[tool]
-            output = _wrap(tool, handler(hops, **args))
+            output = wrap_untrusted(tool, handler(hops, **args))
             reason = None
             return output
         except FetchBlocked as exc:
@@ -153,7 +155,19 @@ class ToolRegistry:
             raise FetchBlocked(str(exc)) from None
         if url not in self.feeds:
             raise FetchBlocked("feed_denied")
-        result = self.fetcher.fetch(url, max_bytes=self.job.max_fetch_bytes, hops=hops)
+        remaining = self._rss_bytes_remaining
+        if remaining == 0:
+            raise FetchBlocked("size")
+        try:
+            result = self.fetcher.fetch(
+                url, max_bytes=self.job.max_fetch_bytes if remaining is None else remaining, hops=hops,
+            )
+        except FetchBlocked as exc:
+            if remaining is not None and exc.reason == "size":
+                self._rss_bytes_remaining = 0
+            raise
+        if remaining is not None:
+            self._rss_bytes_remaining = remaining - len(result.body)
         entries = feedparser.parse(result.body).entries
         return json.dumps([
             {

@@ -5,7 +5,6 @@ import sys
 from contextlib import closing
 from datetime import timedelta
 from io import StringIO
-from types import ModuleType
 
 import pytest
 
@@ -91,34 +90,15 @@ approval: {external_actions: require}
     return job
 
 
-def test_usage_and_missing_m5(cli_ledger, job_yaml):
+def test_usage(cli_ledger, job_yaml, monkeypatch):
     invoke, _, _ = cli_ledger
-    assert invoke("run", str(job_yaml)) == (2, "run not implemented until M5\n")
-    assert invoke("run", str(job_yaml.with_name("missing.yaml")))[0] == 1
+    monkeypatch.delenv("ATLAS_ALLOW_LIVE", raising=False)
+    assert invoke("run", str(job_yaml)) == (3, "live transport disabled\n")
+    assert invoke("run", str(job_yaml.with_name("missing.yaml")),
+                  "--mock-fixtures", "tests/fixtures")[0] == 1
     assert invoke("approvals", "list", "--status", "invalid")[0] == 1
     assert invoke("run")[0] == 1
     assert invoke()[0] == 1
-
-
-def test_run_guard_and_future_hook(cli_ledger, job_yaml, monkeypatch):
-    invoke, _, clock = cli_ledger
-    invocations = []
-    jobs = ModuleType("atlas.jobs")
-
-    def run_job(job, **options):
-        invocations.append((job, options))
-
-    jobs.run_job = run_job
-    monkeypatch.setitem(sys.modules, "atlas.jobs", jobs)
-    monkeypatch.delenv("ATLAS_ALLOW_LIVE", raising=False)
-    assert invoke("run", str(job_yaml)) == (3, "live transport disabled\n")
-    assert invocations == []
-    monkeypatch.setenv("ATLAS_ALLOW_LIVE", "1")
-    assert invoke("run", str(job_yaml))[0] == 0
-    (job, options), = invocations
-    assert job.name == "brief"
-    assert options["clock"] is clock
-    assert isinstance(options["transport"], MockTransport)
 
 
 def test_reconcile_guard_then_mock(cli_ledger, monkeypatch):

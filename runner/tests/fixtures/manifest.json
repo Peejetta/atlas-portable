@@ -1,0 +1,14 @@
+{
+  "http": {
+    "https://techcrunch.com/category/artificial-intelligence/feed/": {
+      "file": "tradie.xml", "content_type": "application/rss+xml"
+    },
+    "https://www.housingwire.com/feed/": {
+      "file": "weekly_property.xml", "content_type": "application/rss+xml"
+    }
+  },
+  "chat": [
+    {"file": "weekly_triage.json", "prompt_tokens": 400, "completion_tokens": 100, "cost_micro": 40},
+    {"file": "weekly_brief.md", "prompt_tokens": 500, "completion_tokens": 300, "cost_micro": 1650}
+  ]
+}
