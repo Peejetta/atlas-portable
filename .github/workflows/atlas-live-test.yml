@@ -1,0 +1,150 @@
+name: atlas-live-test
+
+# Manual execution only. No push, pull_request, schedule, or other automatic triggers.
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: ATLAS job to run (fixed allowlist)
+        type: choice
+        required: true
+        default: tai_weekly_tradie_ai_brief
+        options:
+          - tai_weekly_tradie_ai_brief
+
+# Read-only permissions. contents: read for checkout; actions: read only so the
+# 24-hour guard can list earlier runs of this workflow via github.token.
+# No write permission of any kind is granted.
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: atlas-live
+  cancel-in-progress: false
+
+jobs:
+  live-test:
+    name: Manual ATLAS live test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Guard branch
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          set +x
+          set -euo pipefail
+          if [ "${GITHUB_REF}" != "refs/heads/atlas-mvp" ]; then
+            echo "Refused: this workflow may only run on atlas-mvp (got ${GITHUB_REF})." >&2
+            exit 1
+          fi
+
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        with:
+          persist-credentials: false
+
+      # Runs after checkout so the reviewed, unit-tested script is present, and
+      # before setup-python, pip, or any step that receives the OpenRouter secret.
+      # ubuntu-latest already has Python 3; the script is stdlib-only.
+      - name: Guard one live run per 24 hours
+        timeout-minutes: 1
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ATLAS_WORKFLOW_FILE: atlas-live-test.yml
+        run: |
+          set +x
+          set -euo pipefail
+          python3 .github/scripts/live_guard.py
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        timeout-minutes: 3
+        with:
+          python-version: "3.13"
+
+      - name: Install hashed dependencies
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set +x
+          set -euo pipefail
+          python -m pip install --require-hashes -r runner/requirements-ci.txt
+
+      - name: Run offline test suite
+        timeout-minutes: 5
+        working-directory: runner
+        shell: bash
+        env:
+          PYTHONPATH: ${{ github.workspace }}/runner
+        run: |
+          set +x
+          set -euo pipefail
+          python -m pytest --disable-socket --cov=atlas --cov-fail-under=85 -q
+
+      - name: Guard secret and run ATLAS job
+        timeout-minutes: 6
+        working-directory: runner
+        shell: bash
+        env:
+          PYTHONPATH: ${{ github.workspace }}/runner
+          ATLAS_ALLOW_LIVE: "1"
+          OPENROUTER_API_KEY: ${{ secrets.ATLAS_OPENROUTER_DEV_KEY }}
+          ATLAS_JOB: ${{ inputs.job }}
+          ATLAS_DB: ${{ runner.temp }}/atlas.sqlite
+          ATLAS_OUT: ${{ runner.temp }}/atlas-out
+          ATLAS_ARTIFACT: ${{ runner.temp }}/atlas-artifact
+        run: |
+          set +x
+          set -euo pipefail
+          if [ -z "${OPENROUTER_API_KEY}" ]; then
+            echo "Refused: repository secret ATLAS_OPENROUTER_DEV_KEY is empty or unset." >&2
+            exit 1
+          fi
+          case "${ATLAS_JOB}" in
+            tai_weekly_tradie_ai_brief)
+              JOB_PATH="jobs/tai_weekly_tradie_ai_brief.yaml"
+              ;;
+            *)
+              echo "Refused: job is not on the allowlist." >&2
+              exit 1
+              ;;
+          esac
+          mkdir -p "${ATLAS_OUT}" "${ATLAS_ARTIFACT}"
+          set +e
+          python -m atlas --db "${ATLAS_DB}" run "${JOB_PATH}" --out-dir "${ATLAS_OUT}"
+          status=$?
+          set -e
+          python -m atlas --db "${ATLAS_DB}" spend > "${ATLAS_ARTIFACT}/ledger-summary.txt"
+          if compgen -G "${ATLAS_OUT}/*.md" > /dev/null; then
+            cp "${ATLAS_OUT}"/*.md "${ATLAS_ARTIFACT}/"
+          fi
+          {
+            echo "## ATLAS live-test output"
+            echo
+            echo "### Ledger summary"
+            echo
+            echo '```'
+            cat "${ATLAS_ARTIFACT}/ledger-summary.txt"
+            echo '```'
+            if compgen -G "${ATLAS_ARTIFACT}/*.md" > /dev/null; then
+              echo
+              echo "### Brief"
+              echo
+              cat "${ATLAS_ARTIFACT}"/*.md
+            fi
+          } >> "${GITHUB_STEP_SUMMARY}"
+          exit "${status}"
+
+      - name: Upload brief and ledger summary
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        timeout-minutes: 2
+        with:
+          name: atlas-live-test
+          path: ${{ runner.temp }}/atlas-artifact/
+          retention-days: 7
+          if-no-files-found: ignore
