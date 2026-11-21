@@ -162,7 +162,18 @@ def file_exclude_reason(path: Path, src_root_name: str) -> str | None:
     return None
 
 
+def sanitize_path(p: str) -> str:
+    """Keep paths auditable without leaking client identifiers in filenames."""
+    import re
+    p = re.sub(r"/clients/[^/]+", "/clients/<CLIENT_REDACTED>", p)
+    p = re.sub(r"(lead-tracker[^`\|]*)", lambda m: re.sub(r"bak-.*", "bak-<SUFFIX_REDACTED>", m.group(1), count=1), p)
+    p = re.sub(r"(warm-list[^`\|]*|warm-messages[^`\|]*)", "<LEADFILE_REDACTED>", p)
+    p = re.sub(r"bookkeeper-[^/`\|]+", "bookkeeper-<SUFFIX_REDACTED>", p)
+    return p
+
+
 def write_excluded() -> None:
+
     dir_exclusions: list[tuple[str, int, str]] = []
     file_exclusions: list[tuple[str, str]] = []
     included_expected = 0
@@ -285,14 +296,14 @@ def write_excluded() -> None:
     def fmt_dirs(items):
         lines = []
         for path, n, reason in sorted(items, key=lambda x: x[0].lower()):
-            lines.append(f"| `{path}` | {n} | {reason} |")
+            lines.append(f"| `{sanitize_path(path)}` | {n} | {reason} |")
         return "\n".join(lines)
 
     # group files by reason for readability, still one row per file
     def fmt_files(items):
         lines = []
         for path, reason in sorted(items, key=lambda x: (x[1], x[0].lower())):
-            lines.append(f"| `{path}` | {reason} |")
+            lines.append(f"| `{sanitize_path(path)}` | {reason} |")
         return "\n".join(lines)
 
     redaction_table = "\n".join(
@@ -300,7 +311,7 @@ def write_excluded() -> None:
         for r in redaction_rows
     )
     missing_table = "\n".join(
-        f"| `{p}` | {reason} |" for p, reason in sorted(missing_from_repo)
+        f"| `{sanitize_path(p)}` | {reason} |" for p, reason in sorted(missing_from_repo)
     ) or "| (none) | |"
 
     md = f"""# EXCLUDED.md — exact inventory (generated)
