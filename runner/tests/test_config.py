@@ -85,3 +85,22 @@ def test_money_rounds_up():
     assert format(250001) == "US$0.250001"
     with pytest.raises(ValueError):
         to_micro(0.1)
+
+
+@pytest.mark.parametrize(("fields", "expected"), [
+    ("", (None, False)),
+    ("max_tier: t2\nallow_fallback: true\n", ("t2", True)),
+    ("max_tier: missing\n", None),
+    ("allow_fallback: 'true'\n", None),
+])
+def test_job_routing_options(tmp_path, fields, expected):
+    path = tmp_path / "job.yaml"
+    path.write_text(JOB + fields)
+    limits = load_limits(CONFIG / "limits.yaml")
+    models = load_models(CONFIG / "models.yaml")
+    if expected is None:
+        with pytest.raises(ConfigError):
+            load_job(path, limits, models)
+    else:
+        job = load_job(path, limits, models)
+        assert (job.max_tier, job.allow_fallback) == expected

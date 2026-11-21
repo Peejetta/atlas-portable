@@ -76,6 +76,22 @@ class BudgetGuard:
                 if job.per_run_micro > self.limits.per_run_micro:
                     raise ValueError("job per-run cap exceeds global per-run cap")
                 self._set_flag(f"run_cap:{run_id}", str(job.per_run_micro))
+                if job.max_tier is not None:
+                    if job.max_tier not in self.models.tiers:
+                        raise ValueError("unknown max_tier")
+                    self._set_flag(f"max_tier:{run_id}", job.max_tier)
+                if job.allow_fallback:
+                    self._set_flag(f"allow_fallback:{run_id}", "1")
+
+    def can_fallback(self, run_id: str) -> bool:
+        return self._flag(f"allow_fallback:{run_id}") == "1"
+
+    def tier_allowed(self, run_id: str, tier: str) -> bool:
+        tiers = list(self.models.tiers)
+        maximum = self._flag(f"max_tier:{run_id}")
+        return tier in tiers and (
+            maximum is None or (maximum in tiers and tiers.index(tier) <= tiers.index(maximum))
+        )
 
     def total_run(self, run_id: str) -> int:
         return self.conn.execute(_TOTAL + " WHERE c.run_id = ?", (run_id,)).fetchone()[0]
@@ -93,11 +109,12 @@ class BudgetGuard:
 
     def reserve(
         self, run_id: str, step_id: str, tier: str, model: str,
-        worst_case_micro: int, client_request_id: str,
+        worst_case_micro: int, client_request_id: str, *,
+        retry_request_id: str | None = None, clock: Clock | None = None,
     ) -> int:
         _nonnegative(worst_case_micro)
         with immediate(self.conn):
-            now = self.clock.now()
+            now = (clock or self.clock).now()
             reason = self._blocked_reason(run_id, tier, model, worst_case_micro, now)
             if reason is None:
                 ts = _timestamp(now)
@@ -115,6 +132,8 @@ class BudgetGuard:
                        VALUES (?, ?, ?, 'held', ?)""",
                     (run_id, call_id, worst_case_micro, ts),
                 )
+                if retry_request_id is not None:
+                    self._set_flag(f"retry_request_id:{call_id}", retry_request_id)
                 return call_id
             self.conn.execute(
                 "UPDATE runs SET status = 'blocked_budget', ended_at = ? WHERE id = ?",
@@ -128,9 +147,11 @@ class BudgetGuard:
         if self._flag("pause") == "1":
             return "paused"
         entry = self.models.tiers.get(tier)
-        if entry is None or entry.model != model or any(
-            type(price) is not int or price < 0
-            for price in (entry.price_in_micro, entry.price_out_micro)
+        if (
+            not model or entry is None or entry.model != model
+            or not self.tier_allowed(run_id, tier)
+            or any(type(price) is not int or price < 0
+                   for price in (entry.price_in_micro, entry.price_out_micro))
         ):
             return "unknown_model"
         run = self.conn.execute("SELECT status FROM runs WHERE id = ?", (run_id,)).fetchone()
@@ -150,10 +171,14 @@ class BudgetGuard:
             return "month"
         return None
 
-    def consume(self, call_id: int, actual_micro: int) -> None:
+    def consume(
+        self, call_id: int, actual_micro: int, *,
+        usage: tuple[int, int, str | None] | None = None,
+    ) -> None:
         _nonnegative(actual_micro)
         with immediate(self.conn):
             self._settle(self._call(call_id), "reserved", "ok", actual_micro)
+            self._record_usage(call_id, usage)
 
     def release(self, call_id: int) -> None:
         """Release a confirmed uncharged call or an operator-cleared hold."""
@@ -163,31 +188,65 @@ class BudgetGuard:
             self._settle(call, previous, "failed", 0)
             self._clear_flag(f"needs_review:{call_id}")
 
-    def mark_uncertain(self, call_id: int) -> None:
+    def mark_uncertain(
+        self, call_id: int, generation_id: str | None = None, *, clock: Clock | None = None,
+    ) -> None:
         with immediate(self.conn):
             status = self._call(call_id)["status"]
             if status == "uncertain":
                 return
             if status != "reserved":
                 raise ValueError(f"cannot mark a {status} call uncertain")
-            self.conn.execute("UPDATE calls SET status = 'uncertain' WHERE id = ?", (call_id,))
-            self._set_flag(f"uncertain_since:{call_id}", _timestamp(self.clock.now()))
+            self.conn.execute(
+                "UPDATE calls SET status = 'uncertain', provider_generation_id = ? WHERE id = ?",
+                (generation_id, call_id),
+            )
+            self._set_flag(f"uncertain_since:{call_id}", _timestamp((clock or self.clock).now()))
 
-    def reconcile(self, call_id: int, actual_micro: int | None) -> None:
+    def uncertain_calls(self) -> list[sqlite3.Row]:
+        return self.conn.execute(
+            """SELECT c.id, c.provider_generation_id,
+                      COALESCE(f.value, c.client_request_id) AS client_request_id
+               FROM calls c LEFT JOIN flags f ON f.key = 'retry_request_id:' || c.id
+               WHERE c.status = 'uncertain' ORDER BY c.id"""
+        ).fetchall()
+
+    def reconcile(
+        self, call_id: int, actual_micro: int | None, *,
+        usage: tuple[int, int, str | None] | None = None,
+        now: datetime | None = None, skip_settled: bool = False,
+    ) -> None:
         with immediate(self.conn):
             call = self._call(call_id)
+            if skip_settled and call["status"] != "uncertain":
+                return
             if actual_micro is not None:
                 _nonnegative(actual_micro)
-                self._settle(call, "uncertain", "reconciled", actual_micro)
+                self._settle(call, "uncertain", "reconciled", actual_micro, now=now)
+                self._record_usage(call_id, usage)
                 self._clear_flag(f"needs_review:{call_id}")
                 return
             if call["status"] != "uncertain":
                 raise ValueError("not-found handling requires an uncertain call")
             since = self._flag(f"uncertain_since:{call_id}") or call["ts"]
-            if self.clock.now() - datetime.fromisoformat(since) >= timedelta(hours=24):
+            current = now if now is not None else self.clock.now()
+            if current - datetime.fromisoformat(since) >= timedelta(hours=24):
                 self._set_flag(f"needs_review:{call_id}", "1")
 
-    def _settle(self, call: sqlite3.Row, previous: str, status: str, actual: int) -> None:
+    def _record_usage(self, call_id: int, usage: tuple[int, int, str | None] | None) -> None:
+        if usage is not None:
+            prompt, completion, generation_id = usage
+            _nonnegative(prompt, completion)
+            self.conn.execute(
+                """UPDATE calls SET in_tokens = ?, out_tokens = ?,
+                   provider_generation_id = COALESCE(?, provider_generation_id) WHERE id = ?""",
+                (prompt, completion, generation_id, call_id),
+            )
+
+    def _settle(
+        self, call: sqlite3.Row, previous: str, status: str, actual: int,
+        *, now: datetime | None = None,
+    ) -> None:
         if call["status"] == status and call["usd_micro"] == actual:
             return
         if call["status"] != previous:
@@ -201,7 +260,7 @@ class BudgetGuard:
                WHERE call_id = ?""",
             (reserved if status == "failed" else min(actual, reserved),
              "released" if status == "failed" else "consumed",
-             _timestamp(self.clock.now()), call_id),
+             _timestamp(now if now is not None else self.clock.now()), call_id),
         )
         self.conn.execute("UPDATE calls SET status = ?, usd_micro = ? WHERE id = ?",
                           (status, actual, call_id))

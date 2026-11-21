@@ -75,6 +75,8 @@ class Job:
     max_tool_calls: int
     max_fetch_bytes: int
     external_actions: str
+    max_tier: str | None = None
+    allow_fallback: bool = False
 
 
 def _read(path: str | Path) -> Any:
@@ -159,7 +161,10 @@ def load_models(path: str | Path) -> Models:
 
 
 def load_job(path: str | Path, limits: Limits, models: Models | None = None) -> Job:
-    data = _mapping(_read(path), "job", "name schedule tier steps output limits approval")
+    data = _mapping(
+        _read(path), "job", "name schedule tier steps output limits approval",
+        "max_tier allow_fallback",
+    )
     tier = _string(data["tier"], "tier")
     if not isinstance(data["steps"], list) or not data["steps"]:
         raise ConfigError("steps must be a nonempty list")
@@ -185,9 +190,16 @@ def load_job(path: str | Path, limits: Limits, models: Models | None = None) -> 
     cap = _cap(caps["per_run_usd"], "per_run_usd") if "per_run_usd" in caps else limits.per_run_micro
     if cap > limits.per_run_micro:
         raise ConfigError("job per_run_usd exceeds global per-run cap")
+    max_tier = _string(data["max_tier"], "max_tier") if "max_tier" in data else None
+    if models is not None and max_tier is not None and max_tier not in models.tiers:
+        raise ConfigError("unknown max_tier")
+    allow_fallback = data.get("allow_fallback", False)
+    if type(allow_fallback) is not bool:
+        raise ConfigError("allow_fallback must be a boolean")
     return Job(
         _string(data["name"], "name"), _string(data["schedule"], "schedule"),
         tier, tuple(steps), output["type"], _string(output["path"], "output path"),
         cap, _integer(caps["max_tool_calls"], "max_tool_calls"),
         _integer(caps["max_fetch_bytes"], "max_fetch_bytes"), approval["external_actions"],
+        max_tier, allow_fallback,
     )
