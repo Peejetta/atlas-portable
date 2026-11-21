@@ -12,12 +12,11 @@ on:
         options:
           - tai_weekly_tradie_ai_brief
 
-# contents: read is the approved minimum. actions: write is required to upload
-# the 7-day brief + ledger artifact once a permissions block is present.
+# contents: read only (approved minimum). upload-artifact authenticates with the
+# runner's own runtime token, not GITHUB_TOKEN, so no actions: write is needed.
 # No contents: write, so this workflow cannot push commits.
 permissions:
   contents: read
-  actions: write
 
 concurrency:
   group: atlas-live

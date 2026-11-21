@@ -176,8 +176,8 @@ a separate approval. The first live run itself is still not approved.
 
 - Trigger: `workflow_dispatch` only, with a fixed job-name allowlist
   (no free-text reaching the shell).
-- Permissions: `contents: read` plus `actions: write` only so the
-  brief and ledger summary can be uploaded as a 7-day artifact.
+- Permissions: `contents: read` only. upload-artifact uses the runner's
+  runtime token, so no `actions: write` is needed.
 - Concurrency group `atlas-live` with `cancel-in-progress: false`
   (a second live run waits; it does not cancel the first).
 - Job timeout 10 minutes, plus shorter step timeouts.

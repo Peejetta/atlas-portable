@@ -47,9 +47,7 @@ def test_triggers_are_workflow_dispatch_only():
 def test_permissions_timeout_and_concurrency():
     _text, data = _load()
     assert data["permissions"]["contents"] == "read"
-    assert set(data["permissions"]) <= {"contents", "actions"}
-    if "actions" in data["permissions"]:
-        assert data["permissions"]["actions"] == "write"
+    assert data["permissions"] == {"contents": "read"}
     assert data["concurrency"] == {
         "group": "atlas-live",
         "cancel-in-progress": False,
