@@ -18,7 +18,7 @@ from .limits import BudgetBlocked, BudgetGuard
 from .netsafe import DomainRule
 from .router import Router
 from .tools import ToolRegistry, wrap_untrusted
-from .transport import ProviderError, Transport, UnknownOutcome
+from .transport import EmptyModelAnswer, ProviderError, Transport, UnknownOutcome, describe_model_failure
 
 _SCHEME = re.compile(r"https?://", re.IGNORECASE)
 _LINK = re.compile(r"(?<!!)\[[^\[\]\n]+\]\((?:<([^<>\s]+)>|([^()<>\s]+))\)")
@@ -232,8 +232,8 @@ def run_job(
         reason = exc.reason
     except _JobFailed as exc:
         reason = str(exc)
-    except (ProviderError, UnknownOutcome):
-        reason = "model request failed"
+    except (EmptyModelAnswer, ProviderError, UnknownOutcome) as exc:
+        reason = describe_model_failure(exc)
     except (OSError, UnicodeError):
         reason = "could not read a prompt or write the brief"
     finally:

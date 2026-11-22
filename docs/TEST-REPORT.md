@@ -174,3 +174,19 @@ Static checks: `runner/tests/test_live_workflow.py` asserts triggers, exact read
 This work did **not** store a GitHub secret, trigger the workflow, merge to `main`, deploy, or enable scheduling.
 
 Official constraint: a `workflow_dispatch` workflow must exist on the default branch (`main`) before the Run workflow button or the first API/`gh` dispatch will work. See `docs/LIVE-TEST-SETUP.md`. Changing the default branch is not recommended or approved.
+
+## Mission 006 — Model response fix (empty answers and reasoning)
+
+Date: 22 November 2026 (Australia/Brisbane). Branch: `atlas-mvp` only. No live API calls, no merge to `main`, no schedule, no deployment, and no change to the 24-hour guard or spending caps (US$0.30 / US$1 / US$20). `max_out` values were not raised; reservations remain worst-case on the full output budget.
+
+| Run | Result |
+|---|---|
+| `python -m pytest -q --disable-socket -p no:cacheprovider --cov=atlas --cov-fail-under=85` | **294 passed**, 0 failed, 0 skipped |
+| Same suite inside a network-less namespace (`unshare -rn`) | **294 passed**, 0 failed, 0 skipped |
+| Coverage | **92.83%** of `atlas` (goal 85%) |
+| `actionlint` v1.7.12 on `.github/workflows/atlas-live-test.yml` | No findings |
+| `gitleaks detect` (working tree and `359ce6f..HEAD`) | No leaks found |
+
+Changes: each model tier now sends OpenRouter's unified `reasoning` parameter with a safe default of `{effort: low}` (about 20% of `max_tokens` for reasoning, leaving the rest for the visible answer; configurable per tier in `models.yaml`). HTTP 200 replies with null or empty `content` are a distinct `EmptyModelAnswer` (including `finish_reason=length` with reasoning-token exhaustion). A billed empty reply is settled at the actual `usage.cost` (or the token-price estimate if cost is omitted), not left uncertain. Job/CLI reasons now include HTTP status, OpenRouter error code/message excerpt, `finish_reason`, token counts, model slug and generation id. API keys, Authorization headers, prompts and response bodies are not included; redaction is tested.
+
+The first live run's opaque `model request failed` is still only the leading hypothesis for that run (its log did not record OpenRouter usage). A later debug call with `max_tokens: 5` did confirm reasoning-token exhaustion on that request (`completion_tokens=2`, `reasoning_tokens=2`, `content=null`).

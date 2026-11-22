@@ -92,3 +92,179 @@ def test_openrouter_missing_stats_and_incomplete_chat(monkeypatch):
     with pytest.raises(UnknownOutcome) as exc:
         transport.chat(ChatRequest("mock/model", [], 12, "request-id", 3))
     assert exc.value.generation_id == "gen"
+
+
+from atlas.transport import (
+    EmptyModelAnswer, ProviderError, describe_model_failure, redact_secret, safe_excerpt,
+)
+
+KEY = "sk-or-v1-fixturekeyvalueforredactiontests"
+
+
+def _live_transport(handler, monkeypatch, key=KEY):
+    monkeypatch.setenv("ATLAS_ALLOW_LIVE", "1")
+    return OpenRouterTransport(
+        "OPENROUTER_API_KEY", http_transport=httpx.MockTransport(handler),
+        credential_reader=lambda _: key,
+    )
+
+
+def _chat(reasoning=None):
+    return ChatRequest(
+        "google/gemini-3.8-flash", [{"role": "user", "content": "hello"}],
+        5, "request-id", 3, reasoning,
+    )
+
+
+def test_reasoning_parameter_is_sent_in_request_body(monkeypatch):
+    bodies = []
+
+    def handler(request):
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json={
+            "id": "gen-1",
+            "choices": [{"message": {"content": "answer"}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 2, "completion_tokens": 4, "cost": 0.0000031},
+        })
+
+    transport = _live_transport(handler, monkeypatch)
+    response = transport.chat(_chat({"effort": "low"}))
+    assert response.text == "answer"
+    assert response.finish_reason == "stop"
+    assert bodies == [{
+        "model": "google/gemini-3.8-flash",
+        "messages": [{"role": "user", "content": "hello"}],
+        "max_tokens": 5,
+        "metadata": {"client_request_id": "request-id"},
+        "reasoning": {"effort": "low"},
+    }]
+
+
+@pytest.mark.parametrize(("content", "finish_reason", "details"), [
+    (None, "length", {"reasoning_tokens": 2}),
+    ("", "length", {"reasoning_tokens": 2}),
+    ("   ", "stop", None),
+])
+def test_empty_or_null_content_raises_empty_answer(monkeypatch, content, finish_reason, details):
+    usage = {"prompt_tokens": 8, "completion_tokens": 2, "cost": 0.000012}
+    if details is not None:
+        usage["completion_tokens_details"] = details
+
+    def handler(request):
+        return httpx.Response(200, json={
+            "id": "gen-empty",
+            "choices": [{"message": {"content": content}, "finish_reason": finish_reason}],
+            "usage": usage,
+        })
+
+    transport = _live_transport(handler, monkeypatch)
+    with pytest.raises(EmptyModelAnswer) as exc:
+        transport.chat(_chat({"effort": "low"}))
+    error = exc.value
+    assert error.generation_id == "gen-empty"
+    assert error.prompt_tokens == 8
+    assert error.completion_tokens == 2
+    assert error.cost_micro == 12
+    assert error.finish_reason == finish_reason
+    assert error.http_status == 200
+    assert error.model == "google/gemini-3.8-flash"
+    if details is not None:
+        assert error.reasoning_tokens == 2
+        assert "reasoning_tokens=2" in str(error)
+        assert "finish_reason=length" in str(error)
+    assert str(error).startswith("model returned no answer")
+    assert KEY not in str(error)
+
+
+def test_length_finish_with_reasoning_exhaustion(monkeypatch):
+    def handler(request):
+        return httpx.Response(200, json={
+            "id": "gen-think",
+            "choices": [{"message": {"content": None}, "finish_reason": "length"}],
+            "usage": {
+                "prompt_tokens": 3, "completion_tokens": 2, "cost": 0.0000001,
+                "completion_tokens_details": {"reasoning_tokens": 2},
+            },
+        })
+
+    transport = _live_transport(handler, monkeypatch)
+    with pytest.raises(EmptyModelAnswer) as exc:
+        transport.chat(_chat())
+    assert exc.value.reasoning_tokens == 2
+    assert exc.value.completion_tokens == 2
+    assert "finish_reason=length" in str(exc.value)
+    assert "generation_id=gen-think" in str(exc.value)
+
+
+@pytest.mark.parametrize(("status", "body"), [
+    (402, {"error": {"code": 402, "message": f"Payment required for key {KEY}"}}),
+    (400, {"error": {"code": "no_endpoints", "message": "No endpoints match your data policy"}}),
+    (500, {"error": "upstream failed"}),
+])
+def test_http_errors_surface_safe_excerpt(monkeypatch, caplog, status, body):
+    def handler(request):
+        return httpx.Response(status, json=body)
+
+    transport = _live_transport(handler, monkeypatch)
+    with caplog.at_level("DEBUG"):
+        with pytest.raises(ProviderError) as exc:
+            transport.chat(_chat())
+    error = exc.value
+    assert error.status == status
+    assert error.model == "google/gemini-3.8-flash"
+    reason = describe_model_failure(error, KEY)
+    assert reason.startswith("model request failed")
+    assert f"http_status={status}" in reason
+    assert "google/gemini-3.8-flash" in reason
+    if status == 402:
+        assert "error_code=402" in reason
+        assert "Payment required for key [redacted]" in reason
+    elif status == 400:
+        assert "error_code=no_endpoints" in reason
+        assert "No endpoints match your data policy" in reason
+    else:
+        assert "upstream failed" in reason
+    assert KEY not in reason
+    assert KEY not in error.body_excerpt
+    assert "Authorization" not in reason
+    assert KEY not in caplog.text
+    assert "hello" not in reason
+
+
+def test_key_never_appears_in_failure_output(monkeypatch, caplog):
+    def handler(request):
+        return httpx.Response(401, json={
+            "error": {
+                "code": 401,
+                "message": f"Unauthorized Bearer {KEY} and Authorization: Bearer {KEY}",
+            }
+        })
+
+    transport = _live_transport(handler, monkeypatch)
+    with caplog.at_level("DEBUG"):
+        with pytest.raises(ProviderError) as exc:
+            transport.chat(_chat())
+    reason = describe_model_failure(exc.value, KEY)
+    for blob in (reason, str(exc.value), exc.value.body_excerpt or "", caplog.text):
+        assert KEY not in blob
+        assert "Bearer sk-or-v1-" not in blob
+    assert "[redacted]" in reason
+
+
+def test_incomplete_usage_stays_unknown(monkeypatch):
+    def handler(request):
+        return httpx.Response(200, json={"id": "gen", "choices": [{"message": {"content": None}}]})
+
+    transport = _live_transport(handler, monkeypatch)
+    with pytest.raises(UnknownOutcome) as exc:
+        transport.chat(_chat())
+    assert type(exc.value) is UnknownOutcome
+    assert exc.value.generation_id == "gen"
+    assert "invalid provider response" in describe_model_failure(exc.value)
+
+
+def test_redact_helpers():
+    raw = f"Bearer {KEY} leaked and sk-or-v1-othersecret too"
+    assert KEY not in redact_secret(raw, KEY)
+    assert "sk-or-v1-othersecret" not in redact_secret(raw)
+    assert "\n" not in safe_excerpt("err\nsecret", KEY)

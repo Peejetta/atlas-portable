@@ -15,7 +15,7 @@ from atlas.fetch import FetchLimits, SafeFetcher
 from atlas.jobs import JobConfig, gather_sources, run_job
 from atlas.ledger import connect
 from atlas.limits import BudgetGuard
-from atlas.transport import MockTransport
+from atlas.transport import EmptyModelAnswer, MockTransport, ProviderError
 from test_approvals import FixedClock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -298,3 +298,55 @@ def test_hanging_fetch_does_not_reserve(setup):
     conn = options["conn"]
     assert conn.execute("SELECT COUNT(*) FROM calls").fetchone()[0] == 0
     assert conn.execute("SELECT COUNT(*) FROM reservations").fetchone()[0] == 0
+
+
+def test_empty_model_answer_is_reported_and_settled(setup):
+    job, options = setup
+    options["transport"] = MockTransport([
+        EmptyModelAnswer(
+            generation_id="gen-empty", prompt_tokens=8, completion_tokens=2,
+            cost_micro=7, finish_reason="length", reasoning_tokens=2,
+            model="deepseek/deepseek-v4.1-flash",
+        )
+    ])
+    result = run_job(job, **options)
+    assert result.status == "failed"
+    assert result.reason is not None
+    assert result.reason.startswith("model returned no answer")
+    assert "finish_reason=length" in result.reason
+    assert "reasoning_tokens=2" in result.reason
+    assert "model=deepseek/deepseek-v4.1-flash" in result.reason
+    assert "generation_id=gen-empty" in result.reason
+    assert "http_status=200" in result.reason
+    calls = list(map(tuple, options["conn"].execute(
+        "SELECT status, usd_micro, in_tokens, out_tokens, provider_generation_id FROM calls"
+    )))
+    assert calls == [("ok", 7, 8, 2, "gen-empty")]
+    assert result.total_micro == 7
+
+
+def test_provider_error_reason_is_specific_and_redacts_secrets(setup):
+    key = "sk-or-v1-supersecretfixturekey"
+    options_job, options = setup
+    options["transport"] = MockTransport([
+        ProviderError(
+            402, f"Payment required for {key}",
+            error_code="402", error_message=f"Payment required for {key}",
+            model="deepseek/deepseek-v4.1-flash",
+        )
+    ])
+    result = run_job(options_job, **options)
+    assert result.status == "failed"
+    assert result.reason is not None
+    assert result.reason.startswith("model request failed")
+    assert "http_status=402" in result.reason
+    assert "error_code=402" in result.reason
+    assert "Payment required for [redacted]" in result.reason
+    assert "model=deepseek/deepseek-v4.1-flash" in result.reason
+    assert key not in result.reason
+    assert "Authorization" not in result.reason
+    # Definite HTTP error releases the reservation; nothing was billed.
+    assert list(map(tuple, options["conn"].execute("SELECT status, usd_micro FROM calls"))) == [
+        ("failed", 0),
+    ]
+    assert result.total_micro == 0

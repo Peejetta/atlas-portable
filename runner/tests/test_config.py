@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from atlas.config import ConfigError, Limits, load_job, load_limits, load_models
+from atlas.config import ConfigError, Limits, ReasoningConfig, load_job, load_limits, load_models
 from atlas.money import format, from_micro, to_micro
 
 CONFIG = Path(__file__).resolve().parents[1] / "config"
@@ -28,13 +28,13 @@ def test_defaults():
     models = load_models(CONFIG / "models.yaml")
     assert models.fallbacks == {"t1": "t2", "t2": "t1"}
     assert [
-        (tier.model, tier.price_in_micro, tier.price_out_micro, tier.max_out, tier.manual_only)
+        (tier.model, tier.price_in_micro, tier.price_out_micro, tier.max_out, tier.manual_only, tier.reasoning)
         for tier in models.tiers.values()
     ] == [
-        ("deepseek/deepseek-v4.1-flash", 50000, 200000, 1500, False),
-        ("google/gemini-3.8-flash", 825000, 4125000, 3000, False),
-        ("anthropic/claude-sonnet-5.5", 2000000, 10000000, 4000, False),
-        ("anthropic/claude-opus-5.5", 4000000, 20000000, 4000, True),
+        ("deepseek/deepseek-v4.1-flash", 50000, 200000, 1500, False, ReasoningConfig(effort="low")),
+        ("google/gemini-3.8-flash", 825000, 4125000, 3000, False, ReasoningConfig(effort="low")),
+        ("anthropic/claude-sonnet-5.5", 2000000, 10000000, 4000, False, ReasoningConfig(effort="low")),
+        ("anthropic/claude-opus-5.5", 4000000, 20000000, 4000, True, ReasoningConfig(effort="low")),
     ]
 
 
@@ -76,6 +76,39 @@ def test_invalid_models(tmp_path, price_fields):
     path.write_text(f"tiers:\n  t1: {{model: test/model, max_out: 10, {price_fields}}}\nfallbacks: {{}}\n")
     with pytest.raises(ConfigError):
         load_models(path)
+
+
+@pytest.mark.parametrize("reasoning", [
+    "{effort: low, max_tokens: 128}",
+    "{effort: extreme}",
+    "{exclude: true}",
+    "{enabled: maybe}",
+    "{}",
+    "low",
+])
+def test_invalid_reasoning(tmp_path, reasoning):
+    path = tmp_path / "models.yaml"
+    path.write_text(
+        "tiers:\n  t1: {model: test/model, in: 5, out: 10, max_out: 10, "
+        f"reasoning: {reasoning}}}\nfallbacks: {{}}\n"
+    )
+    with pytest.raises(ConfigError):
+        load_models(path)
+
+
+def test_reasoning_defaults_and_overrides(tmp_path):
+    path = tmp_path / "models.yaml"
+    path.write_text(
+        "tiers:\n"
+        "  t1: {model: test/a, in: 5, out: 10, max_out: 10}\n"
+        "  t2: {model: test/b, in: 5, out: 10, max_out: 10, reasoning: {effort: none}}\n"
+        "  t3: {model: test/c, in: 5, out: 10, max_out: 20, reasoning: {max_tokens: 128, enabled: true}}\n"
+        "fallbacks: {}\n"
+    )
+    models = load_models(path)
+    assert models.tiers["t1"].reasoning == ReasoningConfig(effort="low")
+    assert models.tiers["t2"].reasoning.as_payload() == {"effort": "none"}
+    assert models.tiers["t3"].reasoning.as_payload() == {"max_tokens": 128, "enabled": True}
 
 
 def test_money_rounds_up():

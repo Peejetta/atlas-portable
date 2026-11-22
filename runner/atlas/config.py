@@ -40,6 +40,37 @@ class Limits:
     per_month_micro: int
 
 
+# OpenRouter unified `reasoning` parameter. Source:
+# https://openrouter.ai/docs/guides/best-practices/reasoning-tokens
+# effort "low" uses about 20% of max_tokens for reasoning, leaving the rest
+# for the visible answer. "none" or enabled=false disables reasoning where
+# the model allows it. effort and max_tokens are mutually exclusive.
+REASONING_EFFORTS = frozenset({"max", "xhigh", "high", "medium", "low", "minimal", "none"})
+
+
+@dataclass(frozen=True)
+class ReasoningConfig:
+    effort: str | None = None
+    max_tokens: int | None = None
+    enabled: bool | None = None
+    exclude: bool | None = None
+
+    def as_payload(self) -> dict[str, object]:
+        payload: dict[str, object] = {}
+        if self.effort is not None:
+            payload["effort"] = self.effort
+        if self.max_tokens is not None:
+            payload["max_tokens"] = self.max_tokens
+        if self.enabled is not None:
+            payload["enabled"] = self.enabled
+        if self.exclude is not None:
+            payload["exclude"] = self.exclude
+        return payload
+
+
+DEFAULT_REASONING = ReasoningConfig(effort="low")
+
+
 @dataclass(frozen=True)
 class ModelTier:
     model: str
@@ -47,6 +78,7 @@ class ModelTier:
     price_out_micro: int
     max_out: int
     manual_only: bool = False
+    reasoning: ReasoningConfig = DEFAULT_REASONING
 
 
 @dataclass(frozen=True)
@@ -149,16 +181,18 @@ def load_models(path: str | Path) -> Models:
     tiers = {}
     for name, raw in _named_mapping(data["tiers"], "tiers").items():
         _string(name, "tier name")
-        row = _mapping(raw, name, "model in out max_out", "manual_only")
+        row = _mapping(raw, name, "model in out max_out", "manual_only reasoning")
         manual = row.get("manual_only", False)
         if type(manual) is not bool:
             raise ConfigError("manual_only must be a boolean")
+        reasoning = _reasoning(row["reasoning"], name) if "reasoning" in row else DEFAULT_REASONING
         tiers[name] = ModelTier(
             _string(row["model"], "model"),
             _integer(row["in"], "in"),
             _integer(row["out"], "out"),
             _integer(row["max_out"], "max_out", 1),
             manual,
+            reasoning,
         )
     if not tiers:
         raise ConfigError("at least one model tier is required")
@@ -167,6 +201,27 @@ def load_models(path: str | Path) -> Models:
         if source not in tiers or _string(target, "fallback tier") not in tiers or source == target:
             raise ConfigError(f"invalid fallback for {source}")
     return Models(tiers, fallbacks)
+
+
+def _reasoning(value: Any, where: str) -> ReasoningConfig:
+    row = _mapping(value, f"{where}.reasoning", "", "effort max_tokens enabled exclude")
+    if "effort" in row and "max_tokens" in row:
+        raise ConfigError("reasoning.effort and reasoning.max_tokens cannot both be set")
+    if not any(field in row for field in ("effort", "max_tokens", "enabled")):
+        raise ConfigError(f"{where}.reasoning must set effort, max_tokens or enabled")
+    effort = row.get("effort")
+    if "effort" in row and effort not in REASONING_EFFORTS:
+        raise ConfigError("reasoning.effort is invalid")
+    max_tokens = _integer(row["max_tokens"], "reasoning.max_tokens", 1) if "max_tokens" in row else None
+    for flag in ("enabled", "exclude"):
+        if flag in row and type(row[flag]) is not bool:
+            raise ConfigError(f"reasoning.{flag} must be a boolean")
+    return ReasoningConfig(
+        effort if "effort" in row else None,
+        max_tokens,
+        row.get("enabled") if "enabled" in row else None,
+        row.get("exclude") if "exclude" in row else None,
+    )
 
 
 def load_job(path: str | Path, limits: Limits, models: Models | None = None) -> Job:

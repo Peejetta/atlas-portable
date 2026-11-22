@@ -12,7 +12,7 @@ from atlas.limits import BudgetBlocked, BudgetGuard
 from atlas.reconcile import reconcile_uncertain
 from atlas.router import Router
 from atlas.transport import (
-    ChatResponse, GenStats, MockTransport, PreSendError, ProviderError,
+    ChatResponse, EmptyModelAnswer, GenStats, MockTransport, PreSendError, ProviderError,
     TimeoutAfterSend, UnknownOutcome,
 )
 
@@ -320,3 +320,61 @@ def test_failed_stats_lookup_preserves_hold(guard):
     assert guard.conn.execute(
         "SELECT value FROM flags WHERE key = 'needs_review:1'",
     ).fetchone() is None
+
+
+def _empty_answer(**overrides):
+    fields = dict(
+        generation_id="gen-empty", prompt_tokens=8, completion_tokens=2,
+        cost_micro=15, finish_reason="length", reasoning_tokens=2,
+        model="mock/first",
+    )
+    fields.update(overrides)
+    return EmptyModelAnswer(**fields)
+
+
+def test_empty_answer_settles_actual_cost(guard):
+    transport = MockTransport([_empty_answer()])
+    with pytest.raises(EmptyModelAnswer, match="model returned no answer") as exc:
+        call(guard, transport)
+    assert "finish_reason=length" in str(exc.value)
+    assert "reasoning_tokens=2" in str(exc.value)
+    assert rows(guard, "status, usd_micro, in_tokens, out_tokens, provider_generation_id") == [
+        ("ok", 15, 8, 2, "gen-empty"),
+    ]
+    assert guard.total_run("run") == 15
+    assert tuple(guard.conn.execute("SELECT state, usd_micro FROM reservations").fetchone()) == (
+        "consumed", 15,
+    )
+    assert len(transport.requests) == 1
+    assert transport.requests[0].reasoning == {"effort": "low"}
+
+
+def test_empty_answer_without_usage_cost_uses_token_price(guard):
+    transport = MockTransport([_empty_answer(cost_micro=None)])
+    with pytest.raises(EmptyModelAnswer):
+        call(guard, transport)
+    # 8 * 50_000 + 2 * 200_000_000 = 400_400_000 / 1_000_000 rounded up = 401
+    assert rows(guard, "status, usd_micro") == [("ok", 401)]
+
+
+def test_empty_answer_fallback_once(guard):
+    start_job(guard)
+    transport = MockTransport([_empty_answer(), SUCCESS])
+    assert call(guard, transport, run="job") == SUCCESS
+    assert [request.model for request in transport.requests] == ["mock/first", "mock/second"]
+    assert rows(guard, "status, usd_micro, model") == [
+        ("ok", 15, "mock/first"),
+        ("ok", 10, "mock/second"),
+    ]
+    assert guard.total_run("job") == 25
+
+
+def test_empty_answer_fallback_respects_cap(guard):
+    # t2 worst-case reservation for this call is US$0.25 (250_000 micro).
+    # Settling the empty t1 reply at 15 micro leaves too little headroom.
+    start_job(guard, cap=250_010)
+    transport = MockTransport([_empty_answer(cost_micro=15), SUCCESS])
+    with pytest.raises(BudgetBlocked, match="run"):
+        call(guard, transport, run="job")
+    assert len(transport.requests) == 1
+    assert rows(guard, "status, usd_micro") == [("ok", 15)]
