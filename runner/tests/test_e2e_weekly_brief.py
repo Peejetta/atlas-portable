@@ -331,17 +331,17 @@ def test_provider_error_reason_is_specific_and_redacts_secrets(setup):
     options["transport"] = MockTransport([
         ProviderError(
             402, f"Payment required for {key}",
-            error_code="402", error_message=f"Payment required for {key}",
-            model="deepseek/deepseek-v4.1-flash",
+            error_code=402, model="deepseek/deepseek-v4.1-flash",
         )
     ])
     result = run_job(options_job, **options)
     assert result.status == "failed"
     assert result.reason is not None
     assert result.reason.startswith("model request failed")
+    assert "category=insufficient_credits" in result.reason
     assert "http_status=402" in result.reason
     assert "error_code=402" in result.reason
-    assert "Payment required for [redacted]" in result.reason
+    assert "Payment required" not in result.reason
     assert "model=deepseek/deepseek-v4.1-flash" in result.reason
     assert key not in result.reason
     assert "Authorization" not in result.reason

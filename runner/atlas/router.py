@@ -7,7 +7,7 @@ from .clock import Clock
 from .config import Models
 from .limits import BudgetGuard, worst_case_micro
 from .money import MICRO_PER_USD
-from .transport import ChatRequest, ChatResponse, EmptyModelAnswer, PreSendError, ProviderError, Transport, UnknownOutcome
+from .transport import ChatRequest, ChatResponse, EmptyModelAnswer, PreSendError, ProviderError, Transport, UnknownOutcome, safe_generation_id
 
 
 class Router:
@@ -98,7 +98,7 @@ class Router:
                     self.guard.mark_uncertain(call_id, exc.generation_id, clock=self.clock)
                 raise
             except UnknownOutcome as exc:
-                self.guard.mark_uncertain(call_id, exc.generation_id, clock=self.clock)
+                self.guard.mark_uncertain(call_id, safe_generation_id(exc.generation_id), clock=self.clock)
                 raise
             except BaseException:
                 self.guard.mark_uncertain(call_id, clock=self.clock)
@@ -118,6 +118,7 @@ class Router:
             actual = (numerator + MICRO_PER_USD - 1) // MICRO_PER_USD
         self.guard.consume(
             call_id, actual, usage=(
-                response.prompt_tokens, response.completion_tokens, response.generation_id,
+                response.prompt_tokens, response.completion_tokens,
+                safe_generation_id(response.generation_id),
             ),
         )

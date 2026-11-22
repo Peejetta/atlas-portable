@@ -17,6 +17,37 @@ _SECRET_PATTERN = re.compile(
     r"(?i)(?:bearer\s+[a-z0-9._\-]+|sk-or-v1-[a-z0-9]+|sk-[a-z0-9]{8,})"
 )
 _CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f]+")
+_GENERATION_ID = re.compile(r"^gen-[A-Za-z0-9_-]{1,64}$")
+_MODEL_SLUG = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,79}$")
+
+# Allowlisted diagnostic categories only. Provider message text is never logged.
+ERROR_CATEGORIES = frozenset({
+    "auth", "insufficient_credits", "rate_limited", "bad_request",
+    "model_unavailable", "provider_error", "timeout", "empty_answer",
+    "invalid_response", "unknown",
+})
+FINISH_REASONS = frozenset({
+    "stop", "length", "content_filter", "tool_calls", "function_call", "error",
+})
+_STATUS_CATEGORY = {
+    400: "bad_request",
+    401: "auth",
+    403: "auth",
+    402: "insufficient_credits",
+    404: "model_unavailable",
+    408: "timeout",
+    413: "bad_request",
+    415: "bad_request",
+    422: "bad_request",
+    429: "rate_limited",
+}
+# String provider codes inform the category only; they are never printed.
+_CODE_CATEGORY = {
+    "invalid_api_key": "auth",
+    "no_endpoints": "model_unavailable",
+    "model_not_found": "model_unavailable",
+    "payload_too_large": "bad_request",
+}
 
 
 @dataclass(frozen=True)
@@ -57,10 +88,12 @@ class UnknownOutcome(RuntimeError):
     def __init__(
         self, message: str = "", *, generation_id: str | None = None,
         model: str | None = None, http_status: int | None = None,
+        category: str | None = None,
     ):
-        self.generation_id = generation_id
-        self.model = model
-        self.http_status = http_status
+        self.generation_id = safe_generation_id(generation_id)
+        self.model = safe_model_slug(model)
+        self.http_status = _http_status(http_status)
+        self.category = category if category in ERROR_CATEGORIES else "unknown"
         super().__init__(message)
 
 
@@ -69,26 +102,39 @@ class PreSendError(UnknownOutcome):
 
 
 class TimeoutAfterSend(UnknownOutcome):
-    pass
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("category", "timeout")
+        super().__init__(*args, **kwargs)
 
 
 class ProviderError(RuntimeError):
     def __init__(
-        self, status: int, body_excerpt: str, *, generation_id: str | None = None,
-        model: str | None = None, error_code: str | None = None,
-        error_message: str | None = None,
+        self, status: int, body: str | None = None, *, generation_id: str | None = None,
+        model: str | None = None, error_code: object = None,
+        definite: bool | None = None, category: str | None = None,
     ):
+        # `body` is accepted only to decide whether the HTTP error is definite,
+        # then discarded so it cannot appear in str/repr or logs.
         self.status = status
-        self.body_excerpt = body_excerpt
-        self.generation_id = generation_id
-        self.model = model
-        self.error_code = error_code
-        self.error_message = error_message
-        super().__init__(f"provider HTTP {status}")
+        self.generation_id = safe_generation_id(generation_id)
+        self.model = safe_model_slug(model)
+        self.error_code = error_code if _is_int(error_code) else None
+        self.category = (
+            category if category in ERROR_CATEGORIES
+            else classify_provider_error(status, error_code)
+        )
+        if definite is None:
+            self._definite = 400 <= status < 600 and bool((body or "").strip())
+        else:
+            self._definite = bool(definite)
+        super().__init__(format_diagnostic(self))
+
+    def __repr__(self) -> str:
+        return f"ProviderError({format_diagnostic(self)})"
 
     @property
     def definite(self) -> bool:
-        return 400 <= self.status < 600 and bool(self.body_excerpt.strip())
+        return self._definite
 
 
 class EmptyModelAnswer(RuntimeError):
@@ -100,15 +146,19 @@ class EmptyModelAnswer(RuntimeError):
         finish_reason: str | None = None, reasoning_tokens: int | None = None,
         model: str | None = None, http_status: int = 200,
     ):
-        self.generation_id = generation_id
+        self.generation_id = safe_generation_id(generation_id)
         self.prompt_tokens = prompt_tokens
         self.completion_tokens = completion_tokens
         self.cost_micro = cost_micro
-        self.finish_reason = finish_reason
+        self.finish_reason = safe_finish_reason(finish_reason)
         self.reasoning_tokens = reasoning_tokens
-        self.model = model
-        self.http_status = http_status
-        super().__init__(message or format_empty_answer(self))
+        self.model = safe_model_slug(model)
+        self.http_status = _http_status(http_status) or 200
+        self.category = "empty_answer"
+        super().__init__(format_diagnostic(self))
+
+    def __repr__(self) -> str:
+        return f"EmptyModelAnswer({format_diagnostic(self)})"
 
     def as_response(self) -> ChatResponse:
         return ChatResponse(
@@ -139,63 +189,103 @@ class MockTransport:
         return self.stats.get(generation_id)
 
 
+def _is_int(value: object) -> bool:
+    return type(value) is int and not isinstance(value, bool)
+
+
+def _http_status(value: object) -> int | None:
+    if _is_int(value) and 100 <= value <= 599:
+        return value
+    return None
+
+
+def safe_generation_id(value: object) -> str | None:
+    if isinstance(value, str) and _GENERATION_ID.fullmatch(value):
+        return value
+    return None
+
+
+def safe_model_slug(value: object) -> str | None:
+    if isinstance(value, str) and _MODEL_SLUG.fullmatch(value):
+        return value
+    return None
+
+
+def safe_finish_reason(value: object) -> str | None:
+    if isinstance(value, str) and value in FINISH_REASONS:
+        return value
+    return None
+
+
+def classify_provider_error(status: object, error_code: object = None) -> str:
+    if isinstance(error_code, str) and error_code in _CODE_CATEGORY:
+        return _CODE_CATEGORY[error_code]
+    if _is_int(error_code) and error_code in _STATUS_CATEGORY:
+        return _STATUS_CATEGORY[error_code]
+    if _is_int(status):
+        if status in _STATUS_CATEGORY:
+            return _STATUS_CATEGORY[status]
+        if 500 <= status <= 599:
+            return "provider_error"
+    return "unknown"
+
+
 def redact_secret(text: str, key: str | None = None) -> str:
     if key:
         text = text.replace(key, "[redacted]")
     return _SECRET_PATTERN.sub("[redacted]", text)
 
 
-def safe_excerpt(value: object, key: str | None = None, limit: int = 160) -> str:
-    text = redact_secret(str(value), key)
-    text = _CONTROL_CHARS.sub(" ", text).strip()
-    return text[:limit]
-
-
-def format_empty_answer(exc: EmptyModelAnswer) -> str:
-    parts = [
-        f"finish_reason={exc.finish_reason}",
-        f"reasoning_tokens={exc.reasoning_tokens}",
-        f"completion_tokens={exc.completion_tokens}",
-        f"prompt_tokens={exc.prompt_tokens}",
-    ]
-    if exc.model:
-        parts.append(f"model={safe_excerpt(exc.model, limit=80)}")
-    if exc.generation_id:
-        parts.append(f"generation_id={safe_excerpt(exc.generation_id, limit=80)}")
-    parts.append(f"http_status={exc.http_status}")
-    return "model returned no answer (" + ", ".join(parts) + ")"
+def format_diagnostic(exc: object) -> str:
+    """Allowlisted fields only: no provider message, headers, prompts or bodies."""
+    if isinstance(exc, EmptyModelAnswer):
+        prefix = "model returned no answer"
+        category = "empty_answer"
+        status = exc.http_status
+    elif isinstance(exc, ProviderError):
+        prefix = "model request failed"
+        category = exc.category if exc.category in ERROR_CATEGORIES else "unknown"
+        status = exc.status
+    elif isinstance(exc, TimeoutAfterSend):
+        prefix = "model request failed"
+        category = "timeout"
+        status = getattr(exc, "http_status", None)
+    elif isinstance(exc, UnknownOutcome):
+        prefix = "model request failed"
+        category = exc.category if exc.category in ERROR_CATEGORIES else "unknown"
+        if category == "unknown" and str(exc) == "invalid provider response":
+            category = "invalid_response"
+        status = getattr(exc, "http_status", None)
+    else:
+        prefix = "model request failed"
+        category = "unknown"
+        status = getattr(exc, "http_status", None)
+    parts = [f"category={category}"]
+    status = _http_status(status)
+    if status is not None:
+        parts.append(f"http_status={status}")
+    code = getattr(exc, "error_code", None)
+    if _is_int(code):
+        parts.append(f"error_code={code}")
+    reason = safe_finish_reason(getattr(exc, "finish_reason", None))
+    if reason is not None:
+        parts.append(f"finish_reason={reason}")
+    for name in ("prompt_tokens", "completion_tokens", "reasoning_tokens"):
+        value = getattr(exc, name, None)
+        if _is_int(value) and value >= 0:
+            parts.append(f"{name}={value}")
+    model = safe_model_slug(getattr(exc, "model", None))
+    if model is not None:
+        parts.append(f"model={model}")
+    generation_id = safe_generation_id(getattr(exc, "generation_id", None))
+    if generation_id is not None:
+        parts.append(f"generation_id={generation_id}")
+    return prefix + " (" + ", ".join(parts) + ")"
 
 
 def describe_model_failure(exc: BaseException, key: str | None = None) -> str:
-    """User-facing reason: status, error excerpt, tokens, model and id. Never the key."""
-    if isinstance(exc, EmptyModelAnswer):
-        return redact_secret(str(exc), key)
-    model = getattr(exc, "model", None)
-    generation_id = getattr(exc, "generation_id", None)
-    http_status = getattr(exc, "http_status", None)
-    parts: list[str] = []
-    if isinstance(exc, ProviderError):
-        parts.append(f"http_status={exc.status}")
-        if exc.error_code:
-            parts.append(f"error_code={safe_excerpt(exc.error_code, key, 64)}")
-        if exc.error_message:
-            parts.append(f"error={safe_excerpt(exc.error_message, key)}")
-        elif exc.body_excerpt.strip():
-            parts.append(f"error={safe_excerpt(exc.body_excerpt, key)}")
-    else:
-        if http_status is not None:
-            parts.append(f"http_status={http_status}")
-        message = safe_excerpt(exc, key)
-        if message:
-            parts.append(f"reason={message}")
-    if model:
-        parts.append(f"model={safe_excerpt(model, key, 80)}")
-    if generation_id:
-        parts.append(f"generation_id={safe_excerpt(generation_id, key, 80)}")
-    detail = ", ".join(parts)
-    return redact_secret(
-        "model request failed" + (f" ({detail})" if detail else ""), key,
-    )
+    """User-facing reason built from allowlisted fields only."""
+    return redact_secret(format_diagnostic(exc), key)
 
 
 def _count(value: object) -> int:
@@ -226,26 +316,15 @@ def _reasoning_tokens(usage: object) -> int | None:
         return None
 
 
-def _provider_error_fields(
-    text: str, key: str | None,
-) -> tuple[str, str | None, str | None]:
-    excerpt = safe_excerpt(text, key, 256)
-    code = message = None
+def _provider_error_code(text: str) -> object:
     try:
         data = json.loads(text)
     except (ValueError, TypeError):
-        return excerpt, None, None
+        return None
     error = data.get("error") if isinstance(data, dict) else None
     if isinstance(error, dict):
-        raw_code = error.get("code", error.get("type"))
-        raw_message = error.get("message")
-        if isinstance(raw_code, (str, int)):
-            code = safe_excerpt(raw_code, key, 64)
-        if isinstance(raw_message, str):
-            message = safe_excerpt(raw_message, key)
-    elif isinstance(error, str):
-        message = safe_excerpt(error, key)
-    return excerpt, code or None, message or None
+        return error.get("code", error.get("type"))
+    return None
 
 
 def _chat_body(request: ChatRequest) -> dict[str, object]:
@@ -299,10 +378,10 @@ class OpenRouterTransport:
         except httpx.HTTPError:
             raise UnknownOutcome("provider request failed", model=model) from None
         if not response.is_success:
-            excerpt, code, message = _provider_error_fields(response.text, key)
             raise ProviderError(
-                response.status_code, excerpt, model=model,
-                error_code=code, error_message=message,
+                response.status_code, response.text, model=model,
+                error_code=_provider_error_code(response.text),
+                definite=bool(response.text.strip()),
             )
         return response
 
@@ -336,8 +415,7 @@ def _parse_chat_response(response: httpx.Response, model: str | None) -> ChatRes
     try:
         data = json.loads(response.content, parse_float=Decimal)
         identifier = data.get("id")
-        if isinstance(identifier, str) and identifier:
-            generation_id = identifier
+        generation_id = safe_generation_id(identifier)
         usage = data["usage"]
         prompt_tokens = _count(usage["prompt_tokens"])
         completion_tokens = _count(usage["completion_tokens"])
@@ -352,9 +430,7 @@ def _parse_chat_response(response: httpx.Response, model: str | None) -> ChatRes
             "finish_reason": None,
         }
         choice = data["choices"][0]
-        finish_reason = choice.get("finish_reason")
-        if finish_reason is not None and type(finish_reason) is not str:
-            raise ValueError("invalid finish_reason")
+        finish_reason = safe_finish_reason(choice.get("finish_reason"))
         billed["finish_reason"] = finish_reason
         content = choice["message"]["content"]
         if isinstance(content, str) and content.strip():
@@ -371,6 +447,7 @@ def _parse_chat_response(response: httpx.Response, model: str | None) -> ChatRes
         raise UnknownOutcome(
             "invalid provider response", generation_id=generation_id,
             model=model, http_status=response.status_code,
+            category="invalid_response",
         ) from None
 
 

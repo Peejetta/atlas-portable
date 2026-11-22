@@ -190,3 +190,19 @@ Date: 22 November 2026 (Australia/Brisbane). Branch: `atlas-mvp` only. No live A
 Changes: each model tier now sends OpenRouter's unified `reasoning` parameter with a safe default of `{effort: low}` (about 20% of `max_tokens` for reasoning, leaving the rest for the visible answer; configurable per tier in `models.yaml`). HTTP 200 replies with null or empty `content` are a distinct `EmptyModelAnswer` (including `finish_reason=length` with reasoning-token exhaustion). A billed empty reply is settled at the actual `usage.cost` (or the token-price estimate if cost is omitted), not left uncertain. Job/CLI reasons now include HTTP status, OpenRouter error code/message excerpt, `finish_reason`, token counts, model slug and generation id. API keys, Authorization headers, prompts and response bodies are not included; redaction is tested.
 
 The first live run's opaque `model request failed` is still only the leading hypothesis for that run (its log did not record OpenRouter usage). A later debug call with `max_tokens: 5` did confirm reasoning-token exhaustion on that request (`completion_tokens=2`, `reasoning_tokens=2`, `content=null`).
+
+## Mission 006 — Diagnostic hardening (local, not pushed)
+
+Date: 22 November 2026 (Australia/Brisbane). Local commit on `atlas-mvp` only; not pushed pending review. No live API calls, no merge to `main`, no schedule, no deployment, no change to the 24-hour guard or spending caps (US$0.30 / US$1 / US$20). Token limits and `max_out` are unchanged.
+
+| Run | Result |
+|---|---|
+| `python -m pytest -q --disable-socket -p no:cacheprovider --cov=atlas --cov-fail-under=85` | **303 passed**, 0 failed, 0 skipped |
+| Same suite inside a network-less namespace (`unshare -rn`) | **303 passed**, 0 failed, 0 skipped |
+| Coverage | **92.72%** of `atlas` (goal 85%) |
+| `actionlint` v1.7.12 on `.github/workflows/atlas-live-test.yml` | No findings |
+| `gitleaks detect` (working tree and `359ce6f..HEAD`) | No leaks found |
+
+Logging now uses allowlisted diagnostic fields only: `category` (fixed enum), HTTP status, integer OpenRouter error code, allowlisted `finish_reason`, integer token counts, the model slug from our config, and a generation id that matches `^gen-[A-Za-z0-9_-]{1,64}$`. Provider message text, headers, prompts and response bodies are not stored on exceptions or written to the job reason, CLI output, ledger or step-summary text. Regression tests use deliberately sensitive mock bodies.
+
+`origin/atlas-mvp` remains `7a1138c` and `origin/main` remains `309d124` (this hardening was not pushed).

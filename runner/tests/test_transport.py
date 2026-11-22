@@ -23,7 +23,7 @@ def test_openrouter_guard_and_request_shape(monkeypatch, caplog):
         assert request.headers["Authorization"].startswith("Bearer ")
         if request.method == "GET":
             assert request.url.path == "/api/v1/generation"
-            assert request.url.params["id"] == "gen"
+            assert request.url.params["id"] == "gen-test"
             return httpx.Response(200, json={"data": {
                 "native_tokens_prompt": 2, "native_tokens_completion": 4, "total_cost": 0.0000041,
             }})
@@ -35,7 +35,7 @@ def test_openrouter_guard_and_request_shape(monkeypatch, caplog):
         }
         assert request.extensions["timeout"]["read"] == 3
         return httpx.Response(200, json={
-            "id": "gen", "choices": [{"message": {"content": "answer"}}],
+            "id": "gen-test", "choices": [{"message": {"content": "answer"}}],
             "usage": {"prompt_tokens": 2, "completion_tokens": 4, "cost": 0.0000031},
         })
 
@@ -50,8 +50,8 @@ def test_openrouter_guard_and_request_shape(monkeypatch, caplog):
     assert requests == credentials_read == []
     monkeypatch.setenv("ATLAS_ALLOW_LIVE", "1")
     with caplog.at_level("DEBUG"):
-        assert transport.chat(chat) == ChatResponse("answer", "gen", 2, 4, 4)
-        assert transport.generation_stats("gen") == GenStats(2, 4, 5, "gen")
+        assert transport.chat(chat) == ChatResponse("answer", "gen-test", 2, 4, 4)
+        assert transport.generation_stats("gen-test") == GenStats(2, 4, 5, "gen-test")
     assert len(requests) == 2
     assert credentials_read == ["OPENROUTER_API_KEY"] * 2
     assert fixture_credential not in caplog.text
@@ -91,11 +91,11 @@ def test_openrouter_missing_stats_and_incomplete_chat(monkeypatch):
     assert transport.generation_stats("gen") is None
     with pytest.raises(UnknownOutcome) as exc:
         transport.chat(ChatRequest("mock/model", [], 12, "request-id", 3))
-    assert exc.value.generation_id == "gen"
+    assert exc.value.generation_id is None
 
 
 from atlas.transport import (
-    EmptyModelAnswer, ProviderError, describe_model_failure, redact_secret, safe_excerpt,
+    EmptyModelAnswer, ProviderError, describe_model_failure, redact_secret,
 )
 
 KEY = "sk-or-v1-fixturekeyvalueforredactiontests"
@@ -196,12 +196,12 @@ def test_length_finish_with_reasoning_exhaustion(monkeypatch):
     assert "generation_id=gen-think" in str(exc.value)
 
 
-@pytest.mark.parametrize(("status", "body"), [
-    (402, {"error": {"code": 402, "message": f"Payment required for key {KEY}"}}),
-    (400, {"error": {"code": "no_endpoints", "message": "No endpoints match your data policy"}}),
-    (500, {"error": "upstream failed"}),
+@pytest.mark.parametrize(("status", "body", "category", "code"), [
+    (402, {"error": {"code": 402, "message": f"Payment required for key {KEY}"}}, "insufficient_credits", 402),
+    (400, {"error": {"code": "no_endpoints", "message": "No endpoints match your data policy"}}, "model_unavailable", None),
+    (500, {"error": "upstream failed"}, "provider_error", None),
 ])
-def test_http_errors_surface_safe_excerpt(monkeypatch, caplog, status, body):
+def test_http_errors_use_allowlisted_fields(monkeypatch, caplog, status, body, category, code):
     def handler(request):
         return httpx.Response(status, json=body)
 
@@ -212,23 +212,24 @@ def test_http_errors_surface_safe_excerpt(monkeypatch, caplog, status, body):
     error = exc.value
     assert error.status == status
     assert error.model == "google/gemini-3.8-flash"
+    assert error.category == category
+    assert error.error_code == code
     reason = describe_model_failure(error, KEY)
     assert reason.startswith("model request failed")
+    assert f"category={category}" in reason
     assert f"http_status={status}" in reason
     assert "google/gemini-3.8-flash" in reason
-    if status == 402:
-        assert "error_code=402" in reason
-        assert "Payment required for key [redacted]" in reason
-    elif status == 400:
-        assert "error_code=no_endpoints" in reason
-        assert "No endpoints match your data policy" in reason
+    if code is not None:
+        assert f"error_code={code}" in reason
     else:
-        assert "upstream failed" in reason
-    assert KEY not in reason
-    assert KEY not in error.body_excerpt
-    assert "Authorization" not in reason
+        assert "error_code=" not in reason
+    for leaked in (KEY, "Payment required", "No endpoints", "upstream failed", "hello", "Authorization"):
+        assert leaked not in reason
+        assert leaked not in str(error)
+        assert leaked not in repr(error)
     assert KEY not in caplog.text
-    assert "hello" not in reason
+    assert not hasattr(error, "body_excerpt")
+    assert not hasattr(error, "error_message")
 
 
 def test_key_never_appears_in_failure_output(monkeypatch, caplog):
@@ -245,10 +246,11 @@ def test_key_never_appears_in_failure_output(monkeypatch, caplog):
         with pytest.raises(ProviderError) as exc:
             transport.chat(_chat())
     reason = describe_model_failure(exc.value, KEY)
-    for blob in (reason, str(exc.value), exc.value.body_excerpt or "", caplog.text):
+    for blob in (reason, str(exc.value), repr(exc.value), caplog.text):
         assert KEY not in blob
         assert "Bearer sk-or-v1-" not in blob
-    assert "[redacted]" in reason
+    assert "category=auth" in reason
+    assert "error_code=401" in reason
 
 
 def test_incomplete_usage_stays_unknown(monkeypatch):
@@ -259,12 +261,13 @@ def test_incomplete_usage_stays_unknown(monkeypatch):
     with pytest.raises(UnknownOutcome) as exc:
         transport.chat(_chat())
     assert type(exc.value) is UnknownOutcome
-    assert exc.value.generation_id == "gen"
-    assert "invalid provider response" in describe_model_failure(exc.value)
+    assert exc.value.generation_id is None
+    reason = describe_model_failure(exc.value)
+    assert "category=invalid_response" in reason
+    assert "invalid provider response" not in reason
 
 
 def test_redact_helpers():
     raw = f"Bearer {KEY} leaked and sk-or-v1-othersecret too"
     assert KEY not in redact_secret(raw, KEY)
     assert "sk-or-v1-othersecret" not in redact_secret(raw)
-    assert "\n" not in safe_excerpt("err\nsecret", KEY)

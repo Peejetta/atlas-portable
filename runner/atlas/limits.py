@@ -6,6 +6,7 @@ from typing import Literal
 
 from .clock import BRISBANE, Clock, SystemClock
 from .config import Job, Limits, Models
+from .transport import safe_generation_id
 from .ledger import immediate
 
 Reason = Literal["run", "day", "month", "paused", "unknown_model"]
@@ -202,7 +203,7 @@ class BudgetGuard:
                 raise ValueError(f"cannot mark a {status} call uncertain")
             self.conn.execute(
                 "UPDATE calls SET status = 'uncertain', provider_generation_id = ? WHERE id = ?",
-                (generation_id, call_id),
+                (safe_generation_id(generation_id), call_id),
             )
             self._set_flag(f"uncertain_since:{call_id}", _timestamp((clock or self.clock).now()))
 
@@ -240,6 +241,7 @@ class BudgetGuard:
         if usage is not None:
             prompt, completion, generation_id = usage
             _nonnegative(prompt, completion)
+            generation_id = safe_generation_id(generation_id)
             self.conn.execute(
                 """UPDATE calls SET in_tokens = ?, out_tokens = ?,
                    provider_generation_id = COALESCE(?, provider_generation_id) WHERE id = ?""",

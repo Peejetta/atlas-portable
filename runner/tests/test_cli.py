@@ -68,7 +68,7 @@ def test_pause_resume_and_spend(cli_ledger):
     assert invoke("resume") == (0, "resumed\n")
     guard.start_run("r2", "brief")
     call = guard.reserve("r2", "gather", "t1", model, 80_000, "current-month")
-    guard.mark_uncertain(call, "generation")
+    guard.mark_uncertain(call, "gen-cli")
     assert invoke("spend") == (0,
         "Today 2026-12-01 US$0.0800 (uncertain US$0.0800)\n"
         "Month 2026-12 US$0.0800 (uncertain US$0.0800)\n"
@@ -103,17 +103,17 @@ def test_usage(cli_ledger, job_yaml, monkeypatch):
 
 def test_reconcile_guard_then_mock(cli_ledger, monkeypatch):
     invoke, guard, _ = cli_ledger
-    transport = MockTransport(stats={"generation": GenStats(1, 2, 30_000, "generation")})
+    transport = MockTransport(stats={"gen-cli": GenStats(1, 2, 30_000, "gen-cli")})
     monkeypatch.setattr(cli, "MockTransport", lambda: transport)
     model = guard.models.tiers["t1"].model
     call = guard.reserve("r1", "brief", "t1", model, 80_000, "request")
-    guard.mark_uncertain(call, "generation")
+    guard.mark_uncertain(call, "gen-cli")
     monkeypatch.delenv("ATLAS_ALLOW_LIVE", raising=False)
     assert invoke("reconcile") == (3, "live transport disabled\n")
     assert transport.stats_requests == []
     monkeypatch.setenv("ATLAS_ALLOW_LIVE", "1")
     assert invoke("reconcile") == (0, "mock reconciliation complete\n")
-    assert transport.stats_requests == ["generation"]
+    assert transport.stats_requests == ["gen-cli"]
     assert guard.total_run("r1") == 30_000
     assert guard.uncertain_calls() == []
 

@@ -24,7 +24,7 @@ MODELS = Models({
 }, {"t1": "t2", "t2": "t3"})
 DEFAULT = Limits(300_000, 1_000_000, 20_000_000)
 MESSAGES = [{"role": "user", "content": ""}]
-SUCCESS = ChatResponse("answer", "gen", 20, 1, 10)
+SUCCESS = ChatResponse("answer", "gen-test", 20, 1, 10)
 
 
 @dataclass
@@ -66,11 +66,11 @@ def test_usage_and_reservation(guard, cost, expected):
             assert guard.total_run("run") == 200_000
             return super().chat(request)
 
-    response = ChatResponse("answer", "gen", 20, 1, cost)
+    response = ChatResponse("answer", "gen-test", 20, 1, cost)
     transport = InspectHold([response])
     assert call(guard, transport) == response
     assert rows(guard, "status, usd_micro, in_tokens, out_tokens, provider_generation_id") == [
-        ("ok", expected, 20, 1, "gen"),
+        ("ok", expected, 20, 1, "gen-test"),
     ]
     assert guard.total_run("run") == expected
     assert tuple(guard.conn.execute("SELECT state, usd_micro FROM reservations").fetchone()) == (
@@ -90,10 +90,10 @@ def test_definite_provider_error_releases(guard, status):
 
 
 @pytest.mark.parametrize("error", [
-    TimeoutAfterSend("timeout", generation_id="gen"),
-    UnknownOutcome("unknown", generation_id="gen"),
-    PreSendError("contradictory provider ID", generation_id="gen"),
-    ProviderError(503, "", generation_id="gen"),
+    TimeoutAfterSend("timeout", generation_id="gen-test"),
+    UnknownOutcome("unknown", generation_id="gen-test"),
+    PreSendError("contradictory provider ID", generation_id="gen-test"),
+    ProviderError(503, "", generation_id="gen-test"),
     KeyboardInterrupt(),
 ])
 def test_uncertain_never_resends_and_reduces_headroom(guard, error):
@@ -214,7 +214,7 @@ def test_direct_call_obeys_max_tier(guard):
 
 
 def test_reconcile_missing_then_found(guard):
-    transport = MockTransport([TimeoutAfterSend("timeout", generation_id="gen")])
+    transport = MockTransport([TimeoutAfterSend("timeout", generation_id="gen-test")])
     with pytest.raises(TimeoutAfterSend):
         call(guard, transport)
     clock = FixedClock(guard.clock.now() + timedelta(hours=24, microseconds=-1))
@@ -225,15 +225,15 @@ def test_reconcile_missing_then_found(guard):
     reconcile_uncertain(guard, transport, clock)
     assert guard.conn.execute(flag).fetchone()[0] == "1"
     assert guard.total_run("run") == 200_000
-    transport.stats["gen"] = GenStats(15, 2, 50)
+    transport.stats["gen-test"] = GenStats(15, 2, 50, "gen-test")
     reconcile_uncertain(guard, transport, clock)
     reconcile_uncertain(guard, transport, clock)
     assert guard.conn.execute(flag).fetchone() is None
     assert rows(guard, "status, usd_micro, in_tokens, out_tokens, provider_generation_id") == [
-        ("reconciled", 50, 15, 2, "gen"),
+        ("reconciled", 50, 15, 2, "gen-test"),
     ]
     assert guard.total_run("run") == 50
-    assert transport.stats_requests == ["gen"] * 3
+    assert transport.stats_requests == ["gen-test"] * 3
     assert len(transport.requests) == 1
 
 
@@ -241,7 +241,7 @@ def test_reconcile_by_client_request_id_after_retry(guard):
     class LookupTransport(MockTransport):
         def lookup_by_client_request_id(self, client_request_id):
             assert client_request_id == transport.requests[0].client_request_id
-            return GenStats(2, 3, 500, "recovered")
+            return GenStats(2, 3, 500, "gen-recovered")
 
     transport = LookupTransport([PreSendError(), TimeoutAfterSend()])
     with pytest.raises(TimeoutAfterSend):
@@ -250,7 +250,7 @@ def test_reconcile_by_client_request_id_after_retry(guard):
     assert guard.total_run("run") == 200_000
     reconcile_uncertain(guard, transport, guard.clock)
     assert rows(guard, "status, provider_generation_id") == [
-        ("failed", None), ("reconciled", "recovered"),
+        ("failed", None), ("reconciled", "gen-recovered"),
     ]
     assert guard.total_run("run") == 500
 
@@ -310,7 +310,7 @@ def test_failed_stats_lookup_preserves_hold(guard):
         def generation_stats(self, generation_id):
             raise ProviderError(503, "unavailable")
 
-    transport = UnavailableStats([TimeoutAfterSend(generation_id="gen")])
+    transport = UnavailableStats([TimeoutAfterSend(generation_id="gen-test")])
     with pytest.raises(TimeoutAfterSend):
         call(guard, transport)
     clock = FixedClock(guard.clock.now() + timedelta(hours=25))
