@@ -1,0 +1,26 @@
+{
+  "http": {
+    "https://masterbuilders.com.au/feed/": {
+      "file": "tradie.xml", "content_type": "application/rss+xml"
+    },
+    "https://architectureau.com/news/rss.xml": {
+      "file": "feed_architectureau.xml", "content_type": "application/rss+xml"
+    },
+    "https://sourceable.net/feed/": {
+      "file": "feed_sourceable.xml", "content_type": "application/rss+xml"
+    },
+    "https://eliteagent.com/feed/": {
+      "file": "weekly_property.xml", "content_type": "application/rss+xml"
+    },
+    "https://www.api.org.au/feed/": {
+      "file": "feed_api.xml", "content_type": "application/rss+xml"
+    },
+    "https://thefifthestate.com.au/feed/": {
+      "file": "feed_thefifthestate.xml", "content_type": "application/rss+xml"
+    }
+  },
+  "chat": [
+    {"file": "weekly_triage.json", "prompt_tokens": 400, "completion_tokens": 100, "cost_micro": 40},
+    {"file": "weekly_brief.md", "prompt_tokens": 500, "completion_tokens": 300, "cost_micro": 1650}
+  ]
+}

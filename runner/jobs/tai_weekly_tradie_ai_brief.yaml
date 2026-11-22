@@ -1,0 +1,64 @@
+name: tai_weekly_tradie_ai_brief
+schedule: "Mon 07:00 Australia/Brisbane"
+tier: t2
+max_tier: t2
+steps:
+  - id: gather
+    tools: [rss_read]
+    sources: [config/allowlist.yaml#tradie_ai, config/allowlist.yaml#real_estate_ai]
+  - id: triage
+    tier: t1
+    prompt: prompts/tai_triage.md
+  - id: write
+    tier: t2
+    prompt: prompts/tai_brief.md
+output: {type: markdown, path: 'out/tai-weekly-brief-{date}.md'}
+# eliteagent.com/feed/ is ~990 KB, so the run budget must cover that plus the
+# smaller Australian feeds (about 1.3 MB together when last tested).
+limits: {per_run_usd: 0.30, max_tool_calls: 6, max_fetch_bytes: 2000000}
+approval: {external_actions: none}
+priorities:
+  max_items: 20
+  per_feed: 40
+  terms:
+    - ai
+    - artificial intelligence
+    - machine learning
+    - generative ai
+    - ai adoption
+    - automation
+    - chatbot
+    - llm
+    - admin
+    - administrative
+    - administration
+    - paperwork
+    - bottleneck
+    - back office
+    - missed lead
+    - missed leads
+    - missed call
+    - missed calls
+    - after-hours
+    - after hours
+    - customer communication
+    - follow-up
+    - follow up
+    - crm
+    - enquiry
+    - enquiries
+    - inquiry
+    - inquiries
+    - quoting
+    - quotes
+    - tender
+    - scheduling
+    - scheduler
+    - roster
+    - rostering
+    - property management
+    - property manager
+    - property managers
+    - landlord
+    - tenancy
+    - strata

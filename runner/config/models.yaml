@@ -1,0 +1,13 @@
+# in and out are integer micro-USD per million tokens.
+# reasoning is OpenRouter's unified request parameter
+# (https://openrouter.ai/docs/guides/best-practices/reasoning-tokens).
+# effort "low" uses about 20% of max_tokens for reasoning so the visible
+# answer has room; "none" or enabled: false disables reasoning where the
+# model allows it. max_out is unchanged: reservations stay worst-case on
+# the full output budget, which already covers reasoning tokens.
+tiers:
+  t1: {model: deepseek/deepseek-v4.1-flash, in: 50000, out: 200000, max_out: 1500, reasoning: {effort: low}}
+  t2: {model: google/gemini-3.8-flash, in: 825000, out: 4125000, max_out: 3000, reasoning: {effort: low}}
+  t3: {model: anthropic/claude-sonnet-5.5, in: 2000000, out: 10000000, max_out: 4000, reasoning: {effort: low}}
+  t4: {model: anthropic/claude-opus-5.5, in: 4000000, out: 20000000, max_out: 4000, manual_only: true, reasoning: {effort: low}}
+fallbacks: {t1: t2, t2: t1}

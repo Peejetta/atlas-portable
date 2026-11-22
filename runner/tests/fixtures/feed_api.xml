@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Australian Property Institute</title>
+    <link>https://www.api.org.au/feed/</link>
+    <description>Sanitised recorded sample. Not a live feed.</description>
+    <item>
+      <title>Top and worst performing industries in each state revealed</title>
+      <link>https://www.api.org.au/professional-development/knowledge-hub/top-and-worst-performing-industries-in-each-state-revealed/</link>
+      <pubDate>Wed, 18 Nov 2026 21:18:48 +0000</pubDate>
+      <description>The Australian Bureau of Statistics has released the 2025-26 economic growth rates for all states and territories, including an industry breakdown. The results again point to a multi-speed Australian economy, with some states growing notabl</description>
+    </item>
+    <item>
+      <title>Upcoming releases from the API Standards Team</title>
+      <link>https://www.api.org.au/professional-development/knowledge-hub/upcoming-releases-from-the-api-standards-team/</link>
+      <pubDate>Wed, 18 Nov 2026 05:54:49 +0000</pubDate>
+      <description>Release of Exposure Draft document – The Responsible use of Artificial Intelligence in Valuation Services The latest Valuation Protocol prepared by the API standards team is intended to provide guidance to API Valuers when using artificial </description>
+    </item>
+    <item>
+      <title>Housing loans plummet amid tax reforms and higher interest rates</title>
+      <link>https://www.api.org.au/professional-development/knowledge-hub/housing-loans-plummet-amid-tax-reforms-and-higher-interest-rates/</link>
+      <pubDate>Wed, 11 Nov 2026 23:40:25 +0000</pubDate>
+      <description>The Australian Bureau of Statistics’ housing loan data for the September quarter of 2026 provide a clear picture of how the residential property market has reacted to the series of RBA interest rate hikes (since February 2026) and the Feder</description>
+    </item>
+  </channel>
+</rss>
